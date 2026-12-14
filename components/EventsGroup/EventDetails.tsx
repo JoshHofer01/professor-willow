@@ -57,9 +57,9 @@ const EventDetails = ({ event }: { event: GameEvent }) => {
           </div>
         </CardContent>
         <CardFooter className="flex flex-col items-start space-y-4 py-4 border-t">
-          <div className="text-sm text-gray-600">
+          <div className="text-sm text-muted-foreground">
             <div className="flex-col">
-              <h3 className="text-lg font-semibold pb-2">
+              <h3 className="text-base font-semibold pb-2 text-foreground">
                 LeekDuck may contain more information about {event.name}
               </h3>
               <p>

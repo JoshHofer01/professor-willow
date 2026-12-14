@@ -13,7 +13,10 @@ import { ChevronsUpDown } from "lucide-react";
 import { RaidBossImages } from "./RaidsDash";
 
 interface RaidProps {
+  /** Raid tier number; also the number of raid icons shown. */
   tier: string;
+  /** Heading text, e.g. "Mega"; defaults to "Tier N". */
+  label?: string;
   items: RaidPokemon[];
 }
 
@@ -24,11 +27,11 @@ interface BattleProps {
 
 // Accordion pattern: a heading containing the toggle button, so the tier
 // stays a heading and the toggle works from the keyboard.
-const TierTrigger = ({ tier }: { tier: string }) => {
+const TierTrigger = ({ tier, label }: { tier: string; label?: string }) => {
   return (
     <h2 className="mb-4">
       <CollapsibleTrigger className="flex justify-between items-center w-full rounded-lg p-2 border-b-8 border-r-6 hover:border-muted-foreground hover:bg-linear-to-tr to-accent/75 from-primary/75 hover:cursor-pointer text-left">
-        <span className="text-3xl font-bold">{`Tier ${tier}`}</span>
+        <span className="text-3xl font-bold">{label ?? `Tier ${tier}`}</span>
         <span className="inline-flex gap-2">
           <RaidBossImages imageCount={tier} />
           <ChevronsUpDown className="ml-auto" aria-hidden="true" />
@@ -45,7 +48,7 @@ export const MapRaidLists = ({ tiers }: { tiers: RaidProps[] }) => {
         (tier) =>
           tier.items.length > 0 && (
             <Collapsible key={`Tier ${tier.tier}`} defaultOpen>
-              <TierTrigger tier={tier.tier} />
+              <TierTrigger tier={tier.tier} label={tier.label} />
               <CollapsibleContent>
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
                   {tier.items.map((raidBoss) => (
@@ -113,16 +116,18 @@ export const MapBattleLists = ({ tiers }: { tiers: BattleProps[] }) => {
                       raidBoss={battleBoss}
                     >
                       <>
-                        {/* Shiny Image (Click to open) */}
+                        {/* Shiny Image (Click to open), the same button as on raid cards */}
                         {battleBoss.shiny && (
-                          <PokemonPopout
-                            pokemonName={`Shiny ${battleBoss.names.English}`}
-                            shinyImage={battleBoss.assets.shinyImage}
-                          >
-                            <button type="button" className="text-primary underline-offset-4 hover:underline text-sm font-semibold mt-2 cursor-pointer">
-                              View Shiny
-                            </button>
-                          </PokemonPopout>
+                          <div className="flex justify-center my-2">
+                            <PokemonPopout
+                              pokemonName={`Shiny ${battleBoss.names.English}`}
+                              shinyImage={battleBoss.assets.shinyImage}
+                            >
+                              <Button variant="outline" size="sm">
+                                Shiny
+                              </Button>
+                            </PokemonPopout>
+                          </div>
                         )}
 
                         {/* CP Range */}

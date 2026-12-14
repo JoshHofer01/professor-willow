@@ -43,7 +43,7 @@ export const EventPageCard = ({
       {/* Content Container */}
       <div className="flex flex-col justify-center not-lg:grow order-1 lg:order-2">
         <CardHeader className="px-4">
-          <CardTitle className="text-base lg:text-base leading-tight not-lg:truncate">
+          <CardTitle className="text-base lg:text-base leading-tight not-lg:line-clamp-2">
             {event.name}
           </CardTitle>
         </CardHeader>
@@ -99,7 +99,7 @@ export const OverviewPageCard = ({
             />
           )}
           <CardHeader className="pt-3 px-4 lg:pt-0">
-            <CardTitle className="text-base lg:text-base leading-tight not-lg:truncate">
+            <CardTitle className="text-base lg:text-base leading-tight not-lg:line-clamp-2">
               {event.name}
             </CardTitle>
           </CardHeader>

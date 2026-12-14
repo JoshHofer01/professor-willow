@@ -73,15 +73,15 @@ describe("RaidsDisplay", () => {
   it("shows tiers from hardest to easiest", async () => {
     mockFetch({ [RAIDS_URL]: json(raidFixture) });
     render(await RaidsDisplay());
-    expect(tierHeadings()).toEqual(["Tier 5", "Tier 4", "Tier 3", "Tier 1"]);
+    expect(tierHeadings()).toEqual(["Tier 5", "Mega", "Tier 3", "Tier 1"]);
   });
 
   it("lists the bosses in each tier", async () => {
     mockFetch({ [RAIDS_URL]: json(raidFixture) });
     render(await RaidsDisplay());
 
-    const tier4 = screen.getByRole("heading", { name: "Tier 4" }).closest("[data-slot=collapsible]")!;
-    expect(within(tier4 as HTMLElement).getByText("Mega Sableye")).toBeInTheDocument();
+    const mega = screen.getByRole("heading", { name: "Mega" }).closest("[data-slot=collapsible]")!;
+    expect(within(mega as HTMLElement).getByText("Mega Sableye")).toBeInTheDocument();
   });
 
   it("hides empty tiers", async () => {
@@ -93,9 +93,36 @@ describe("RaidsDisplay", () => {
     expect(tierHeadings()).not.toContain("Tier 3");
   });
 
-  it("renders nothing when the API fails", async () => {
+  it("shows the error message when the API fails", async () => {
     mockFetch({ [RAIDS_URL]: new Response("nope", { status: 500 }) });
-    expect(await RaidsDisplay()).toBeNull();
+    render(await RaidsDisplay());
+    expect(screen.getByText(/Something went wrong/)).toBeInTheDocument();
+  });
+
+  it("says so when there are no raid bosses", async () => {
+    mockFetch({ [RAIDS_URL]: json({ currentList: {} }) });
+    render(await RaidsDisplay());
+    expect(screen.getByText("No raid bosses right now")).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Key" })).not.toBeInTheDocument();
+  });
+
+  it("explains the card icons in a key", async () => {
+    mockFetch({ [RAIDS_URL]: json(raidFixture) });
+    render(await RaidsDisplay());
+    const key = screen.getByRole("region", { name: "Key" });
+    expect(within(key).getAllByRole("definition").map((dd) => dd.textContent)).toEqual([
+      "Weather that boosts this boss",
+      "Can be shiny",
+      "Shadow raid",
+      "Perfect (100% IV) CP when weather boosted",
+    ]);
+  });
+
+  it("still shows four raid icons for Mega", async () => {
+    mockFetch({ [RAIDS_URL]: json(raidFixture) });
+    render(await RaidsDisplay());
+    const heading = screen.getByRole("heading", { name: "Mega" });
+    expect(heading.querySelectorAll('img[src*="RaidBoss"]')).toHaveLength(4);
   });
 
   it("gives every boss a unique React key", async () => {
@@ -122,8 +149,8 @@ describe("tier sections", () => {
     mockFetch({ [RAIDS_URL]: json(raidFixture) });
     render(await RaidsDisplay());
 
-    const toggle = within(screen.getByRole("heading", { name: "Tier 4" })).getByRole("button", {
-      name: "Tier 4",
+    const toggle = within(screen.getByRole("heading", { name: "Mega" })).getByRole("button", {
+      name: "Mega",
     });
     expect(toggle).toHaveAttribute("aria-expanded", "true");
     expect(screen.getByText("Mega Sableye")).toBeInTheDocument();
@@ -135,12 +162,12 @@ describe("tier sections", () => {
     expect(screen.queryByText("Mega Sableye")).not.toBeInTheDocument();
   });
 
-  it("opens a battle boss's shiny from a View Shiny button", async () => {
+  it("opens a battle boss's shiny from a Shiny button, like raid cards", async () => {
     const user = userEvent.setup();
     mockFetch({ [MAX_URL]: json(maxBattlesFixture) });
     render(await BattlesDisplay());
 
-    await user.click(screen.getAllByRole("button", { name: "View Shiny" })[0]);
+    await user.click(screen.getAllByRole("button", { name: "Shiny" })[0]);
 
     expect(screen.getByRole("dialog", { name: /^Shiny / })).toBeInTheDocument();
   });
@@ -153,8 +180,26 @@ describe("BattlesDisplay", () => {
     expect(tierHeadings()).toEqual(["Tier 6", "Tier 5", "Tier 3", "Tier 2", "Tier 1"]);
   });
 
-  it("renders nothing when the API fails", async () => {
+  it("shows the error message when the API fails", async () => {
     mockFetch({ [MAX_URL]: new TypeError("fetch failed") });
-    expect(await BattlesDisplay()).toBeNull();
+    render(await BattlesDisplay());
+    expect(screen.getByText(/Something went wrong/)).toBeInTheDocument();
+  });
+
+  it("says so when no Max Battles are on (the API sends an empty list)", async () => {
+    mockFetch({ [MAX_URL]: json({ currentList: [] }) });
+    render(await BattlesDisplay());
+    expect(screen.getByText(/No Max Battles right now/)).toBeInTheDocument();
+    expect(screen.queryAllByRole("heading", { level: 2 })).toEqual([]);
+  });
+
+  it("explains the card marks in a key", async () => {
+    mockFetch({ [MAX_URL]: json(maxBattlesFixture) });
+    render(await BattlesDisplay());
+    const key = screen.getByRole("region", { name: "Key" });
+    expect(within(key).getAllByRole("definition").map((dd) => dd.textContent)).toEqual([
+      "Can be shiny",
+      "The CP of a perfect (100% IV) catch",
+    ]);
   });
 });

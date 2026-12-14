@@ -53,9 +53,18 @@ describe("EventDisplay", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Upcoming Events" })).toBeInTheDocument();
   });
 
+  it.each([
+    ["live", /happening right now/],
+    ["upcoming", /coming up, soonest first/],
+    ["completed", /have finished/],
+  ] as const)("describes the %s page", (status, description) => {
+    render(<EventDisplay events={events} status={status} />);
+    expect(screen.getByText(description)).toBeInTheDocument();
+  });
+
   it("shows an empty state", () => {
     render(<EventDisplay events={[]} status="live" />);
-    expect(screen.getByText("No live events found.")).toBeInTheDocument();
+    expect(screen.getByText("No live events right now")).toBeInTheDocument();
   });
 
   it("renders placeholders, not events, on the server", () => {
