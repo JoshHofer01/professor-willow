@@ -92,4 +92,11 @@ ProfessorWillow is designed as a Fair Use project to become a Pokemon GO compani
 #### APIs
 
 - [ScrapedDuck](https://github.com/bigfoott/ScrapedDuck/): Event Data
+- [leak-duck](https://github.com/pokelitee/leak-duck): Event bonus text, used to find Pokemon with boosted shiny odds
 - [pokemon-go-api](https://github.com/pokemon-go-api/pokemon-go-api): Pokemon & Pokedex Data
+
+Event data from ScrapedDuck and leak-duck comes from [LeekDuck.com](https://leekduck.com).
+
+#### Boosted shinies
+
+The Boosted Shinies card reads boosts from the event feeds: Community Day spawns, and every event bonus such as "Increased chance to encounter Shiny Blitzle". `data/boostedShinies.json` ships empty. Add an entry there only for a boost the feeds miss, with `dexNr`, `name`, `startDate` and `endDate` (offset-less dates are the player's local time).

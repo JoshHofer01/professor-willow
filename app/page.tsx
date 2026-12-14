@@ -6,6 +6,7 @@ import { BoostedShinies } from "@/components/PokemonGroup/BoostedShinies";
 import RaidsDash from "@/components/RaidsGroup/RaidsDash";
 import { Button } from "@/components/shadcn/button";
 import { getEvents } from "@/utils/getEvents";
+import { getLeakDuckEvents } from "@/utils/leakDuck";
 import { CalendarDays } from "lucide-react";
 import { Metadata } from "next";
 import Image from "next/image";
@@ -58,7 +59,7 @@ export const metadata: Metadata = {
 };
 
 export default async function DashboardPage() {
-  const events = await getEvents();
+  const [events, leakDuck] = await Promise.all([getEvents(), getLeakDuckEvents()]);
   return (
     <PageContainer>
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4 md:gap-6 ">
@@ -106,8 +107,12 @@ export default async function DashboardPage() {
         </DashboardCard>
 
         {/* Boosted Shiny Spawns */}
-        <DashboardCard title="Boosted Shinies">
-          <BoostedShinies events={events} />
+        {/* Takes two columns when it lists many shinies (see LiveShiniesDisplay). */}
+        <DashboardCard
+          title="Boosted Shinies"
+          className="sm:has-data-[widget-span=wide]:col-span-2"
+        >
+          <BoostedShinies events={events} leakDuck={leakDuck} />
         </DashboardCard>
 
         {/* Boosted Spawns */}

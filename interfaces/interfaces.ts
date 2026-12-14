@@ -204,6 +204,34 @@ export interface ShiniesProps {
   href: string | null;
   startDate: string;
   endDate: string;
+  /** The event giving the boost, used to group tiles. */
+  eventName?: string;
+}
+
+/** A Pokémon listed in one of a leak-duck event's sections. */
+export interface LeakDuckPokemon {
+  name: string;
+  asset_url: string | null;
+  shiny_available: boolean;
+}
+
+/** An event from leak-duck's events.json, which mirrors LeekDuck event pages. */
+export interface LeakDuckEvent {
+  title: string;
+  category: string;
+  article_url: string;
+  banner_url: string;
+  description: string;
+  /** False for events at one instant worldwide, which are in-person city events. */
+  is_local_time: boolean;
+  /** Unix seconds when `is_local_time` is false, otherwise an offset-less ISO time. */
+  start_time: number | string;
+  end_time: number | string;
+  /** Page sections: `bonuses` is text, every other section lists Pokémon. */
+  details: {
+    bonuses?: string[];
+    [section: string]: LeakDuckPokemon[] | string[] | undefined;
+  };
 }
 
 export interface MaxBattle {

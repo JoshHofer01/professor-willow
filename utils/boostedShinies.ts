@@ -1,28 +1,25 @@
 import manualBoosts from "@/data/boostedShinies.json";
-import { CommunityDayPokemon, GameEvent, ShiniesProps } from "@/interfaces/interfaces";
-import { getPkmnImgUrl } from "./getPkmnImgUrl";
-import { findPokemonByDexNr, findPokemonByName, pokemonHref } from "./pokedex";
-import { weServTransformURL } from "./weServTransform";
+import {
+  CommunityDayPokemon,
+  GameEvent,
+  LeakDuckEvent,
+  ShiniesProps,
+} from "@/interfaces/interfaces";
+import { shinyBoostsFromLeakDuck } from "./leakDuck";
+import { findPokemonByName } from "./pokedex";
+import { shinyFromDex, shinyFromImage } from "./shinyTiles";
 
-/** A hand-maintained boost, for events ScrapedDuck doesn't describe. */
-interface ManualBoost {
+/**
+ * A hand-maintained boost, for anything the feeds miss. The file ships
+ * empty; add an entry only when a boost is announced in an unusual way.
+ */
+export interface ManualBoost {
   dexNr: number;
   name: string;
   /** ISO date; without an offset it means the player's local time. */
   startDate: string;
   endDate: string;
-}
-
-function shinyFromDex(dexNr: number, name: string, startDate: string, endDate: string): ShiniesProps {
-  const pokemon = findPokemonByDexNr(dexNr);
-  return {
-    id: `${dexNr}-${startDate}`,
-    name,
-    image: weServTransformURL(getPkmnImgUrl(dexNr, true), "pokedexImage"),
-    href: pokemon ? pokemonHref(pokemon.id) : null,
-    startDate,
-    endDate,
-  };
+  eventName?: string;
 }
 
 function shinyFromCommunityDay(
@@ -31,33 +28,17 @@ function shinyFromCommunityDay(
   event: GameEvent,
 ): ShiniesProps {
   const pokemon = findPokemonByName(spawn.name);
-  if (pokemon) return shinyFromDex(pokemon.dexNr, pokemon.name, event.start, event.end);
+  if (pokemon) {
+    return shinyFromDex(pokemon.dexNr, pokemon.name, event.start, event.end, event.name);
+  }
 
   // Not in the index (e.g. a regional form): use LeekDuck's shiny image.
   const shinyImage = shinies.find((shiny) => shiny.name === spawn.name)?.image ?? spawn.image;
-  return {
-    id: `${spawn.name}-${event.start}`,
-    name: spawn.name,
-    image: weServTransformURL(shinyImage, "pokedexImage"),
-    href: null,
-    startDate: event.start,
-    endDate: event.end,
-  };
+  return shinyFromImage(spawn.name, shinyImage, event.start, event.end, event.name);
 }
 
-/**
- * Pokémon with boosted shiny odds, from two sources:
- * - Community Days in the event feed: their featured spawns, for the
- *   event's window (evolutions in the shiny list aren't boosted).
- * - data/boostedShinies.json, for anything else.
- *
- * Returns every window; the client keeps the ones live for the viewer.
- */
-export function getBoostedShinies(
-  events: GameEvent[],
-  manual: ManualBoost[] = manualBoosts,
-): ShiniesProps[] {
-  const fromEvents = events.flatMap((event) => {
+function fromCommunityDays(events: GameEvent[]) {
+  return events.flatMap((event) => {
     const communityDay = event.extraData?.communityday;
     if (event.eventType !== "community-day" || !event.start || !event.end || !communityDay) {
       return [];
@@ -66,11 +47,31 @@ export function getBoostedShinies(
       shinyFromCommunityDay(spawn, communityDay.shinies ?? [], event),
     );
   });
+}
 
+/**
+ * Pokémon with boosted shiny odds, from three sources:
+ * - Community Days in the ScrapedDuck event feed: their featured spawns.
+ * - leak-duck: every event whose bonuses boost shiny odds, plus Community
+ *   Days ScrapedDuck has no detail for. Skipped when the feed is down.
+ * - data/boostedShinies.json, for anything both feeds miss.
+ *
+ * Returns every window; the client keeps the ones live for the viewer.
+ */
+export function getBoostedShinies(
+  events: GameEvent[],
+  {
+    leakDuck = null,
+    manual = manualBoosts,
+  }: { leakDuck?: LeakDuckEvent[] | null; manual?: ManualBoost[] } = {},
+): ShiniesProps[] {
   const fromManual = manual.map((boost) =>
-    shinyFromDex(boost.dexNr, boost.name, boost.startDate, boost.endDate),
+    shinyFromDex(boost.dexNr, boost.name, boost.startDate, boost.endDate, boost.eventName),
   );
 
-  const unique = new Map([...fromEvents, ...fromManual].map((shiny) => [shiny.id, shiny]));
+  // Ids are per Pokémon and window, so the same boost from two sources collapses.
+  const all = [...fromCommunityDays(events), ...shinyBoostsFromLeakDuck(leakDuck ?? []), ...fromManual];
+  const unique = new Map<string, ShiniesProps>();
+  for (const shiny of all) if (!unique.has(shiny.id)) unique.set(shiny.id, shiny);
   return [...unique.values()];
 }
