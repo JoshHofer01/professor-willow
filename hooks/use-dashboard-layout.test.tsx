@@ -34,9 +34,9 @@ describe("useDashboardLayout", () => {
 
   it("saves changes and re-renders with them", () => {
     const { result } = renderHook(() => useDashboardLayout());
-    act(() => result.current.setLayout(addWidget(DEFAULT_LAYOUT, "eggs")));
-    expect(result.current.layout.order.at(-1)).toBe("eggs");
-    expect(JSON.parse(localStorage.getItem(LAYOUT_STORAGE_KEY)!).order.at(-1)).toBe("eggs");
+    act(() => result.current.setLayout(addWidget(DEFAULT_LAYOUT, "raids")));
+    expect(result.current.layout.order.at(-1)).toBe("raids");
+    expect(JSON.parse(localStorage.getItem(LAYOUT_STORAGE_KEY)!).order.at(-1)).toBe("raids");
   });
 
   it("doesn't store the default layout", () => {

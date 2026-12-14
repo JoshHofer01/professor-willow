@@ -141,15 +141,16 @@ html {
 /*
  * A saved dashboard layout loads after hydration, so until then the grid
  * shows skeletons in the default layout's places instead of content in the
- * wrong order. data-pending is set before paint by the script in app/page.tsx
- * and removed by DashboardGrid. If that never happens, content shows after 2s.
+ * wrong order. <html data-dashboard-pending> is set before paint by the script
+ * in app/layout.tsx and removed by DashboardGrid. If that never happens,
+ * content shows after 2s.
  */
-[data-dashboard][data-pending] [data-widget-content] > :not([data-widget-skeleton]) {
+[data-dashboard-pending] [data-dashboard] [data-widget-content] > :not([data-widget-skeleton]) {
   visibility: hidden;
   animation: dashboard-reveal 0s 2s forwards;
 }
 
-[data-dashboard][data-pending] [data-widget-skeleton] {
+[data-dashboard-pending] [data-dashboard] [data-widget-skeleton] {
   visibility: visible;
   animation: dashboard-hide 0s 2s forwards;
 }

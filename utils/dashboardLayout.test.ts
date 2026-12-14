@@ -35,16 +35,8 @@ describe("WIDGET_SIZES", () => {
 });
 
 describe("DEFAULT_ORDER", () => {
-  it("starts with the original seven widgets in their original order", () => {
-    expect(DEFAULT_ORDER.slice(0, 7)).toEqual([
-      "live-events",
-      "upcoming",
-      "welcome",
-      "boosted-shinies",
-      "raids",
-      "discord",
-      "dev-log",
-    ]);
+  it("is the owner's chosen layout", () => {
+    expect(DEFAULT_ORDER).toEqual(["this-week", "live-events", "hundo", "eggs", "rocket", "spotlight", "dev-log"]);
   });
 
   it("only lists known widgets, once each", () => {
@@ -82,7 +74,7 @@ describe("sanitizeLayout", () => {
   });
 
   it("doesn't add new non-default widgets", () => {
-    const known = WIDGET_IDS.filter((id) => id !== "hundo");
+    const known = WIDGET_IDS.filter((id) => id !== "promo-codes");
     expect(sanitizeLayout(layout(["raids"], known)).order).toEqual(["raids"]);
   });
 
@@ -156,23 +148,30 @@ describe("moveWidget", () => {
 
 describe("removeWidget / addWidget / hiddenWidgets", () => {
   it("removes a widget and lists it as hidden", () => {
-    const removed = removeWidget(DEFAULT_LAYOUT, "welcome");
-    expect(removed.order).not.toContain("welcome");
-    expect(hiddenWidgets(removed)).toContain("welcome");
+    const removed = removeWidget(DEFAULT_LAYOUT, "eggs");
+    expect(removed.order).not.toContain("eggs");
+    expect(hiddenWidgets(removed)).toContain("eggs");
   });
 
   it("adds a widget at the end", () => {
-    const added = addWidget(DEFAULT_LAYOUT, "eggs");
-    expect(added.order.at(-1)).toBe("eggs");
-    expect(hiddenWidgets(added)).not.toContain("eggs");
+    const added = addWidget(DEFAULT_LAYOUT, "raids");
+    expect(added.order.at(-1)).toBe("raids");
+    expect(hiddenWidgets(added)).not.toContain("raids");
   });
 
   it("ignores adding a visible widget or removing a hidden one", () => {
-    expect(addWidget(DEFAULT_LAYOUT, "raids")).toBe(DEFAULT_LAYOUT);
-    expect(removeWidget(DEFAULT_LAYOUT, "eggs")).toBe(DEFAULT_LAYOUT);
+    expect(addWidget(DEFAULT_LAYOUT, "eggs")).toBe(DEFAULT_LAYOUT);
+    expect(removeWidget(DEFAULT_LAYOUT, "raids")).toBe(DEFAULT_LAYOUT);
   });
 
   it("hides the non-default widgets by default, in catalogue order", () => {
-    expect(hiddenWidgets(DEFAULT_LAYOUT)).toEqual(["hundo", "eggs", "rocket", "promo-codes"]);
+    expect(hiddenWidgets(DEFAULT_LAYOUT)).toEqual([
+      "upcoming",
+      "welcome",
+      "boosted-shinies",
+      "raids",
+      "discord",
+      "promo-codes",
+    ]);
   });
 });

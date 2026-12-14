@@ -33,6 +33,9 @@ export const WIDGETS: Record<WidgetId, WidgetInfo> = {
     description: "A carousel of every event happening right now.",
     icon: CalendarDays,
     size: "xl",
+    // One row tall on the widest screens, so it sits level with This Week
+    // and Hundo CPs in the default layout instead of stretching.
+    fitClassName: "2xl:row-span-1",
   },
   upcoming: {
     title: "Happening soon!",
@@ -77,6 +80,8 @@ export const WIDGETS: Record<WidgetId, WidgetInfo> = {
     description: "Everything starting in the next seven days, day by day.",
     icon: Zap,
     size: "md",
+    // Full width on laptops, where Live Events (two columns) can't sit beside it.
+    fitClassName: "lg:col-span-2 xl:col-span-1",
   },
   spotlight: {
     title: "Next Spotlight Hour",

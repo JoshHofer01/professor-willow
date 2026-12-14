@@ -4,8 +4,10 @@ import { SidebarInset, SidebarProvider } from "@/components/shadcn/sidebar";
 import { AppSidebar } from "@/components/Sidebar";
 import TopNav from "@/components/TopNav";
 import PageFooter from "@/components/PageFooter";
+import { DashboardEditProvider } from "@/components/Dashboard/DashboardEditProvider";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import type { Viewport, Metadata } from "next";
+import { LAYOUT_STORAGE_KEY } from "@/utils/dashboardLayout";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -93,22 +95,42 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    // suppressHydrationWarning: the script below may mark <html> before React hydrates.
+    <html lang="en" className="dark" suppressHydrationWarning>
+      <head>
+        {/*
+          Runs before the page paints, so a saved dashboard layout shows
+          skeletons instead of the default order (see globals.css and
+          DashboardGrid). In the layout, not the page, because layouts aren't
+          re-rendered on client-side navigation, where React won't run scripts.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem(${JSON.stringify(LAYOUT_STORAGE_KEY)}))document.documentElement.setAttribute("data-dashboard-pending","")}catch(e){}`,
+          }}
+        />
+      </head>
+      {/* suppressHydrationWarning: browser extensions (e.g. ColorZilla's
+          cz-shortcut-listen) add attributes to <body> before React loads. */}
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        suppressHydrationWarning
       >
         <GoogleAnalytics gaId="G-9FZ3MR1FFD" />
-        <TopNav />
-        <SidebarProvider>
-          <AppSidebar />
-          {/* SidebarInset is the page's <main> landmark. */}
-          <SidebarInset className="overflow-x-hidden">
-            <div>
-              {children}
-              <PageFooter />
-            </div>
-          </SidebarInset>
-        </SidebarProvider>
+        {/* Shares dashboard edit mode between the sidebar and the dashboard page. */}
+        <DashboardEditProvider>
+          <TopNav />
+          <SidebarProvider>
+            <AppSidebar />
+            {/* SidebarInset is the page's <main> landmark. */}
+            <SidebarInset className="overflow-x-hidden">
+              <div>
+                {children}
+                <PageFooter />
+              </div>
+            </SidebarInset>
+          </SidebarProvider>
+        </DashboardEditProvider>
       </body>
     </html>
   );

@@ -3,6 +3,7 @@
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
@@ -15,10 +16,14 @@ import {
   SidebarMenuSubItem,
 } from "@/components/shadcn/sidebar";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { pages, PageProps } from "@/utils/sitePages";
-import { ChevronDownIcon, Minus } from "lucide-react";
+import { Check, ChevronDownIcon, LayoutGrid, Minus } from "lucide-react";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./shadcn/collapsible";
+import { Button } from "./shadcn/button";
+import { useDashboardEdit } from "./Dashboard/DashboardEditProvider";
+import { useDashboardHint } from "@/hooks/use-dashboard-hint";
 
 function SidebarPage({ page }: { page: PageProps }) {
   const [open, setOpen] = useState(page.title === "Events");
@@ -62,6 +67,43 @@ function SidebarPage({ page }: { page: PageProps }) {
   );
 }
 
+/** The dashboard's Customize button, at the bottom of the sidebar on the dashboard only. */
+function CustomizeDashboardButton() {
+  const pathname = usePathname();
+  const { editing, openEditor, closeEditor } = useDashboardEdit();
+  const { showHint } = useDashboardHint();
+
+  if (pathname !== "/") return null;
+
+  return editing ? (
+    <Button data-customize-button className="w-full" onClick={closeEditor}>
+      <Check aria-hidden="true" />
+      Done customizing
+    </Button>
+  ) : (
+    <Button
+      data-customize-button
+      // The badge is decorative, so name the button in full while it shows.
+      aria-label={showHint ? "Customize dashboard (new)" : undefined}
+      className="relative w-full"
+      onClick={openEditor}
+    >
+      <LayoutGrid aria-hidden="true" />
+      Customize dashboard
+      {showHint && (
+        <>
+          <span
+            aria-hidden="true"
+            className="absolute -top-2 -right-2 rounded-full bg-accent px-1.5 text-[10px] font-bold uppercase text-accent-foreground shadow"
+          >
+            New
+          </span>
+        </>
+      )}
+    </Button>
+  );
+}
+
 export function AppSidebar() {
   return (
     <Sidebar>
@@ -89,6 +131,9 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
+      <SidebarFooter className="p-4">
+        <CustomizeDashboardButton />
+      </SidebarFooter>
     </Sidebar>
   );
 }

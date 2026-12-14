@@ -1,8 +1,10 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import { SidebarProvider } from "./shadcn/sidebar";
 import { AppSidebar } from "./Sidebar";
+import { DashboardEditProvider, useDashboardEdit } from "./Dashboard/DashboardEditProvider";
+import { setPathname } from "@/test/mocks/navigation";
 
 function renderSidebar() {
   return render(
@@ -59,5 +61,53 @@ describe("AppSidebar", () => {
     const sidebar = within(container);
     expect(sidebar.getAllByRole("link").length).toBeGreaterThan(0);
     expect(container.querySelector("a button, button a")).toBeNull();
+  });
+
+  describe("Customize dashboard button", () => {
+    beforeEach(() => localStorage.clear());
+
+    function EditingProbe() {
+      return <p>{useDashboardEdit().editing ? "editing" : "not editing"}</p>;
+    }
+
+    function renderWithEditor() {
+      return render(
+        <DashboardEditProvider>
+          <SidebarProvider>
+            <AppSidebar />
+          </SidebarProvider>
+          <EditingProbe />
+        </DashboardEditProvider>,
+      );
+    }
+
+    it("sits in the sidebar footer on the dashboard and opens the editor", async () => {
+      const user = userEvent.setup();
+      const { container } = renderWithEditor();
+      const button = screen.getByRole("button", { name: /customize dashboard/i });
+      expect(button.closest("[data-sidebar=footer]")).not.toBeNull();
+
+      await user.click(button);
+      expect(screen.getByText("editing")).toBeInTheDocument();
+      expect(container.querySelector("[data-sidebar=footer]")).toHaveTextContent("Done customizing");
+
+      await user.click(screen.getByRole("button", { name: /done customizing/i }));
+      expect(screen.getByText("not editing")).toBeInTheDocument();
+    });
+
+    it("shows a New badge until the editor has been opened", async () => {
+      const user = userEvent.setup();
+      renderWithEditor();
+      expect(screen.getByRole("button", { name: "Customize dashboard (new)" })).toBeInTheDocument();
+      await user.click(screen.getByRole("button", { name: /customize dashboard/i }));
+      await user.click(screen.getByRole("button", { name: /done customizing/i }));
+      expect(screen.getByRole("button", { name: /customize dashboard/i })).not.toHaveTextContent("New");
+    });
+
+    it("only appears on the dashboard", () => {
+      setPathname("/raids");
+      renderWithEditor();
+      expect(screen.queryByRole("button", { name: /customize dashboard/i })).not.toBeInTheDocument();
+    });
   });
 });

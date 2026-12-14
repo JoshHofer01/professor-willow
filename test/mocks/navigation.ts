@@ -16,6 +16,12 @@ export const router = {
 };
 
 let searchParams = new URLSearchParams();
+let pathname = "/";
+
+/** Sets the path returned by `usePathname()`; re-render to apply it. */
+export function setPathname(path: string) {
+  pathname = path;
+}
 
 /** Sets the query string returned by `useSearchParams()`. */
 export function setSearchParams(params: Record<string, string> | string) {
@@ -24,12 +30,13 @@ export function setSearchParams(params: Record<string, string> | string) {
 
 export function resetNavigation() {
   searchParams = new URLSearchParams();
+  pathname = "/";
 }
 
 export const navigationMock = {
   useRouter: () => router,
   useSearchParams: () => searchParams,
-  usePathname: () => "/",
+  usePathname: () => pathname,
   notFound: () => {
     throw new NotFoundError();
   },

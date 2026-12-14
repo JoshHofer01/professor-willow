@@ -34,20 +34,26 @@ export const WIDGET_SIZES = {
 
 export type WidgetSize = keyof typeof WIDGET_SIZES;
 
+/** Size names shown in the dashboard editor. */
+export const WIDGET_SIZE_NAMES: Record<WidgetSize, string> = {
+  sm: "Small",
+  md: "Medium",
+  lg: "Large",
+  xl: "Extra large",
+};
+
 /**
- * Today's layout, then two newer widgets. They go last, so they fill the
- * empty cells after Dev Log without moving any of the original cards.
+ * The layout new visitors (and anyone who hasn't customized) see. The
+ * other widgets are a tick away in the editor.
  */
 export const DEFAULT_ORDER: readonly WidgetId[] = [
-  "live-events",
-  "upcoming",
-  "welcome",
-  "boosted-shinies",
-  "raids",
-  "discord",
-  "dev-log",
   "this-week",
+  "live-events",
+  "hundo",
+  "eggs",
+  "rocket",
   "spotlight",
+  "dev-log",
 ];
 
 export const LAYOUT_STORAGE_KEY = "pw:dashboard-layout";
