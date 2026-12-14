@@ -1,0 +1,380 @@
+[
+  {
+    "name": "Bulbasaur",
+    "eggType": "1 km",
+    "isAdventureSync": false,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm1.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 637,
+      "max": 637
+    },
+    "isRegional": false,
+    "isGiftExchange": false,
+    "rarity": 4
+  },
+  {
+    "name": "Charmander",
+    "eggType": "1 km",
+    "isAdventureSync": false,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm4.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 560,
+      "max": 560
+    },
+    "isRegional": false,
+    "isGiftExchange": false,
+    "rarity": 4
+  },
+  {
+    "name": "Squirtle",
+    "eggType": "1 km",
+    "isAdventureSync": false,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm7.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 540,
+      "max": 540
+    },
+    "isRegional": false,
+    "isGiftExchange": false,
+    "rarity": 4
+  },
+  {
+    "name": "Elekid",
+    "eggType": "2 km",
+    "isAdventureSync": false,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm239.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 689,
+      "max": 689
+    },
+    "isRegional": false,
+    "isGiftExchange": false,
+    "rarity": 1
+  },
+  {
+    "name": "Magby",
+    "eggType": "2 km",
+    "isAdventureSync": false,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm240.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 756,
+      "max": 756
+    },
+    "isRegional": false,
+    "isGiftExchange": false,
+    "rarity": 1
+  },
+  {
+    "name": "Azurill",
+    "eggType": "2 km",
+    "isAdventureSync": false,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm298.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 208,
+      "max": 208
+    },
+    "isRegional": false,
+    "isGiftExchange": false,
+    "rarity": 1
+  },
+  {
+    "name": "Indeedee (Male)",
+    "eggType": "5 km",
+    "isAdventureSync": false,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm876.fMALE.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 1396,
+      "max": 1396
+    },
+    "isRegional": false,
+    "isGiftExchange": false,
+    "rarity": 1
+  },
+  {
+    "name": "Indeedee (Female)",
+    "eggType": "5 km",
+    "isAdventureSync": false,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm876.fFEMALE.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 1370,
+      "max": 1370
+    },
+    "isRegional": false,
+    "isGiftExchange": false,
+    "rarity": 1
+  },
+  {
+    "name": "Snom",
+    "eggType": "5 km",
+    "isAdventureSync": false,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm872.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 302,
+      "max": 302
+    },
+    "isRegional": false,
+    "isGiftExchange": false,
+    "rarity": 1
+  },
+  {
+    "name": "Chingling",
+    "eggType": "5 km",
+    "isAdventureSync": true,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm433.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 574,
+      "max": 574
+    },
+    "isRegional": false,
+    "isGiftExchange": false,
+    "rarity": 1
+  },
+  {
+    "name": "Happiny",
+    "eggType": "5 km",
+    "isAdventureSync": true,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm440.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 212,
+      "max": 212
+    },
+    "isRegional": false,
+    "isGiftExchange": false,
+    "rarity": 1
+  },
+  {
+    "name": "Sableye",
+    "eggType": "5 km",
+    "isAdventureSync": true,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm302.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 843,
+      "max": 843
+    },
+    "isRegional": false,
+    "isGiftExchange": false,
+    "rarity": 1
+  },
+  {
+    "name": "Galarian Meowth",
+    "eggType": "7 km",
+    "isAdventureSync": false,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm52.fGALARIAN.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 591,
+      "max": 591
+    },
+    "isRegional": false,
+    "isGiftExchange": false,
+    "rarity": 1
+  },
+  {
+    "name": "Galarian Zigzagoon",
+    "eggType": "7 km",
+    "isAdventureSync": false,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm263.fGALARIAN.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 290,
+      "max": 290
+    },
+    "isRegional": false,
+    "isGiftExchange": false,
+    "rarity": 1
+  },
+  {
+    "name": "Galarian Darumaka",
+    "eggType": "7 km",
+    "isAdventureSync": false,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm554.fGALARIAN.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 823,
+      "max": 823
+    },
+    "isRegional": false,
+    "isGiftExchange": false,
+    "rarity": 1
+  },
+  {
+    "name": "Galarian Corsola",
+    "eggType": "7 km",
+    "isAdventureSync": false,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm222.fGALARIAN.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 855,
+      "max": 855
+    },
+    "isRegional": false,
+    "isGiftExchange": true,
+    "rarity": 1
+  },
+  {
+    "name": "Galarian Slowpoke",
+    "eggType": "7 km",
+    "isAdventureSync": false,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm79.fGALARIAN.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 700,
+      "max": 700
+    },
+    "isRegional": false,
+    "isGiftExchange": true,
+    "rarity": 1
+  },
+  {
+    "name": "Hisuian Sneasel",
+    "eggType": "7 km",
+    "isAdventureSync": false,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm215.fHISUIAN.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 1172,
+      "max": 1172
+    },
+    "isRegional": false,
+    "isGiftExchange": true,
+    "rarity": 1
+  },
+  {
+    "name": "Charcadet",
+    "eggType": "10 km",
+    "isAdventureSync": false,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm935.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 418,
+      "max": 418
+    },
+    "isRegional": false,
+    "isGiftExchange": false,
+    "rarity": 1
+  },
+  {
+    "name": "Tinkatink",
+    "eggType": "10 km",
+    "isAdventureSync": false,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm957.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 491,
+      "max": 491
+    },
+    "isRegional": false,
+    "isGiftExchange": false,
+    "rarity": 1
+  },
+  {
+    "name": "Honedge",
+    "eggType": "10 km",
+    "isAdventureSync": false,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm679.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 794,
+      "max": 794
+    },
+    "isRegional": false,
+    "isGiftExchange": false,
+    "rarity": 1
+  },
+  {
+    "name": "Gible",
+    "eggType": "10 km",
+    "isAdventureSync": true,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm443.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 635,
+      "max": 635
+    },
+    "isRegional": false,
+    "isGiftExchange": false,
+    "rarity": 1
+  },
+  {
+    "name": "Toxel",
+    "eggType": "10 km",
+    "isAdventureSync": true,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm848.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 415,
+      "max": 415
+    },
+    "isRegional": false,
+    "isGiftExchange": false,
+    "rarity": 1
+  },
+  {
+    "name": "Druddigon",
+    "eggType": "10 km",
+    "isAdventureSync": true,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm621.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 1561,
+      "max": 1561
+    },
+    "isRegional": false,
+    "isGiftExchange": false,
+    "rarity": 1
+  },
+  {
+    "name": "Sandile",
+    "eggType": "12 km",
+    "isAdventureSync": false,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm551.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 592,
+      "max": 592
+    },
+    "isRegional": false,
+    "isGiftExchange": false,
+    "rarity": 1
+  },
+  {
+    "name": "Vullaby",
+    "eggType": "12 km",
+    "isAdventureSync": false,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm629.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 726,
+      "max": 726
+    },
+    "isRegional": false,
+    "isGiftExchange": false,
+    "rarity": 1
+  },
+  {
+    "name": "Shroodle",
+    "eggType": "12 km",
+    "isAdventureSync": false,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm944.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 531,
+      "max": 531
+    },
+    "isRegional": false,
+    "isGiftExchange": false,
+    "rarity": 1
+  }
+]

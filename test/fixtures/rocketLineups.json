@@ -1,0 +1,489 @@
+[
+  {
+    "name": "Giovanni",
+    "title": "Team GO Rocket Boss",
+    "type": "",
+    "firstPokemon": [
+      {
+        "name": "Persian",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm53.icon.png",
+        "types": [
+          "normal"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      }
+    ],
+    "secondPokemon": [
+      {
+        "name": "Kangaskhan",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm115.icon.png",
+        "types": [
+          "normal"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      },
+      {
+        "name": "Rhyperior",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm464.icon.png",
+        "types": [
+          "ground",
+          "rock"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      },
+      {
+        "name": "Machamp",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm68.icon.png",
+        "types": [
+          "fighting"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      }
+    ],
+    "thirdPokemon": [
+      {
+        "name": "Zekrom",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm644.icon.png",
+        "types": [
+          "dragon",
+          "electric"
+        ],
+        "isEncounter": true,
+        "canBeShiny": true
+      }
+    ]
+  },
+  {
+    "name": "Cliff",
+    "title": "Team GO Rocket Leader",
+    "type": "",
+    "firstPokemon": [
+      {
+        "name": "Cubone",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm104.icon.png",
+        "types": [
+          "ground"
+        ],
+        "isEncounter": true,
+        "canBeShiny": true
+      }
+    ],
+    "secondPokemon": [
+      {
+        "name": "Snorlax",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm143.icon.png",
+        "types": [
+          "normal"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      },
+      {
+        "name": "Golurk",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm623.icon.png",
+        "types": [
+          "ground",
+          "ghost"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      },
+      {
+        "name": "Galarian Weezing",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm110.fGALARIAN.icon.png",
+        "types": [
+          "poison",
+          "fairy"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      }
+    ],
+    "thirdPokemon": [
+      {
+        "name": "Tyranitar",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm248.icon.png",
+        "types": [
+          "rock",
+          "dark"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      },
+      {
+        "name": "Camerupt",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm323.icon.png",
+        "types": [
+          "fire",
+          "ground"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      },
+      {
+        "name": "Gallade",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm475.icon.png",
+        "types": [
+          "psychic",
+          "fighting"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      }
+    ]
+  },
+  {
+    "name": "Arlo",
+    "title": "Team GO Rocket Leader",
+    "type": "",
+    "firstPokemon": [
+      {
+        "name": "Alolan Grimer",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm88.fALOLA.icon.png",
+        "types": [
+          "poison",
+          "dark"
+        ],
+        "isEncounter": true,
+        "canBeShiny": true
+      }
+    ],
+    "secondPokemon": [
+      {
+        "name": "Steelix",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm208.icon.png",
+        "types": [
+          "steel",
+          "ground"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      },
+      {
+        "name": "Golurk",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm623.icon.png",
+        "types": [
+          "ground",
+          "ghost"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      },
+      {
+        "name": "Slowbro",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm80.icon.png",
+        "types": [
+          "water",
+          "psychic"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      }
+    ],
+    "thirdPokemon": [
+      {
+        "name": "Alakazam",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm65.icon.png",
+        "types": [
+          "psychic"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      },
+      {
+        "name": "Charizard",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm6.icon.png",
+        "types": [
+          "fire",
+          "flying"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      },
+      {
+        "name": "Scizor",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm212.icon.png",
+        "types": [
+          "bug",
+          "steel"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      }
+    ]
+  },
+  {
+    "name": "Sierra",
+    "title": "Team GO Rocket Leader",
+    "type": "",
+    "firstPokemon": [
+      {
+        "name": "Pancham",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm674.icon.png",
+        "types": [
+          "fighting"
+        ],
+        "isEncounter": true,
+        "canBeShiny": true
+      }
+    ],
+    "secondPokemon": [
+      {
+        "name": "Blastoise",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm9.icon.png",
+        "types": [
+          "water"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      },
+      {
+        "name": "Flygon",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm330.icon.png",
+        "types": [
+          "ground",
+          "dragon"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      },
+      {
+        "name": "Ferrothorn",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm598.icon.png",
+        "types": [
+          "grass",
+          "steel"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      }
+    ],
+    "thirdPokemon": [
+      {
+        "name": "Milotic",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm350.icon.png",
+        "types": [
+          "water"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      },
+      {
+        "name": "Houndoom",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm229.icon.png",
+        "types": [
+          "dark",
+          "fire"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      },
+      {
+        "name": "Steelix",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm208.icon.png",
+        "types": [
+          "steel",
+          "ground"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      }
+    ]
+  },
+  {
+    "name": "Normal-type Male Grunt",
+    "title": "Team GO Rocket Grunt",
+    "type": "normal",
+    "firstPokemon": [
+      {
+        "name": "Teddiursa",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm216.icon.png",
+        "types": [
+          "normal"
+        ],
+        "isEncounter": true,
+        "canBeShiny": true
+      },
+      {
+        "name": "Hoothoot",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm163.icon.png",
+        "types": [
+          "normal",
+          "flying"
+        ],
+        "isEncounter": true,
+        "canBeShiny": true
+      },
+      {
+        "name": "Porygon",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm137.icon.png",
+        "types": [
+          "normal"
+        ],
+        "isEncounter": true,
+        "canBeShiny": true
+      }
+    ],
+    "secondPokemon": [
+      {
+        "name": "Loudred",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm294.icon.png",
+        "types": [
+          "normal"
+        ],
+        "isEncounter": true,
+        "canBeShiny": true
+      },
+      {
+        "name": "Stufful",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm759.icon.png",
+        "types": [
+          "normal",
+          "fighting"
+        ],
+        "isEncounter": true,
+        "canBeShiny": true
+      },
+      {
+        "name": "Starly",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm396.icon.png",
+        "types": [
+          "normal",
+          "flying"
+        ],
+        "isEncounter": true,
+        "canBeShiny": true
+      }
+    ],
+    "thirdPokemon": [
+      {
+        "name": "Ursaring",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm217.icon.png",
+        "types": [
+          "normal"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      },
+      {
+        "name": "Swellow",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm277.icon.png",
+        "types": [
+          "normal",
+          "flying"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      },
+      {
+        "name": "Kangaskhan",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm115.icon.png",
+        "types": [
+          "normal"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      }
+    ]
+  },
+  {
+    "name": "Fire-type Female Grunt",
+    "title": "Team GO Rocket Grunt",
+    "type": "fire",
+    "firstPokemon": [
+      {
+        "name": "Litwick",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm607.icon.png",
+        "types": [
+          "ghost",
+          "fire"
+        ],
+        "isEncounter": true,
+        "canBeShiny": true
+      },
+      {
+        "name": "Ponyta",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm77.icon.png",
+        "types": [
+          "fire"
+        ],
+        "isEncounter": true,
+        "canBeShiny": true
+      },
+      {
+        "name": "Torchic",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm255.icon.png",
+        "types": [
+          "fire"
+        ],
+        "isEncounter": true,
+        "canBeShiny": true
+      }
+    ],
+    "secondPokemon": [
+      {
+        "name": "Magmar",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm126.icon.png",
+        "types": [
+          "fire"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      },
+      {
+        "name": "Blaziken",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm257.icon.png",
+        "types": [
+          "fire",
+          "fighting"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      },
+      {
+        "name": "Camerupt",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm323.icon.png",
+        "types": [
+          "fire",
+          "ground"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      }
+    ],
+    "thirdPokemon": [
+      {
+        "name": "Darmanitan",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm555.fSTANDARD.icon.png",
+        "types": [
+          "fire"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      },
+      {
+        "name": "Delphox",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm655.icon.png",
+        "types": [
+          "fire",
+          "psychic"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      },
+      {
+        "name": "Magmortar",
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm467.icon.png",
+        "types": [
+          "fire"
+        ],
+        "isEncounter": false,
+        "canBeShiny": false
+      }
+    ]
+  }
+]

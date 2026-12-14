@@ -38,7 +38,7 @@ export function DashboardCard({
   button,
 }: DashboardCardProps) {
   return (
-    <Card className={cn("flex flex-col py-6", className)}>
+    <Card className={cn("flex flex-col h-full py-6", className)}>
       <CardHeader className="">
         <div className="flex items-start justify-between gap-2">
           <div className="space-y-1">

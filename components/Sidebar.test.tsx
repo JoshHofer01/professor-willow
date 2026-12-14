@@ -19,6 +19,8 @@ describe("AppSidebar", () => {
     expect(screen.getByRole("link", { name: "Raids" })).toHaveAttribute("href", "/raids");
     expect(screen.getByRole("link", { name: "Pokedex" })).toHaveAttribute("href", "/pokemon?gen=1");
     expect(screen.getByRole("link", { name: "Research" })).toHaveAttribute("href", "/research");
+    expect(screen.getByRole("link", { name: "Eggs" })).toHaveAttribute("href", "/eggs");
+    expect(screen.getByRole("link", { name: "Team GO Rocket" })).toHaveAttribute("href", "/rocket");
   });
 
   it("leaves out pages hidden from the sidebar", () => {

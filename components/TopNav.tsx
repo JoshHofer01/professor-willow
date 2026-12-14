@@ -47,7 +47,7 @@ const TopNav = () => {
                         key={component.title}
                         title={component.title}
                         href={component.href}
-                        className="hover:bg-muted-foreground/25 rounded-sm"
+                        className={cn("hover:bg-muted-foreground/25 rounded-sm", component.hidesAt)}
                       >
                         {component.description}
                       </ListItem>

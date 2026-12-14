@@ -10,7 +10,23 @@ export interface GameEvent {
   status?: "live" | "upcoming" | "completed";
   extraData?: {
     communityday?: CommunityDayData;
+    spotlight?: SpotlightData;
+    /** Codes to redeem in the Pokémon GO web store. */
+    promocodes?: string[];
   };
+}
+
+export interface SpotlightPokemon {
+  name: string;
+  image: string;
+  canBeShiny: boolean;
+}
+
+export interface SpotlightData extends SpotlightPokemon {
+  /** e.g. "2× Catch XP" */
+  bonus: string;
+  /** Every featured Pokémon; Spotlight Hours can feature more than one. */
+  list?: SpotlightPokemon[];
 }
 
 export interface CommunityDayPokemon {
@@ -274,4 +290,40 @@ export interface Reward {
     min: number;
     max: number;
   };
+}
+
+/** A Pokémon hatching from an egg, from ScrapedDuck's eggs.json. */
+export interface EggPokemon {
+  name: string;
+  /** e.g. "5 km" */
+  eggType: string;
+  isAdventureSync: boolean;
+  isGiftExchange: boolean;
+  isRegional?: boolean;
+  image: string;
+  canBeShiny: boolean;
+  combatPower: { min: number; max: number };
+  /** 1 (rarest) to 5 (most common). */
+  rarity: number;
+}
+
+export interface RocketPokemon {
+  name: string;
+  image: string;
+  types: string[];
+  /** The Pokémon you can catch after winning. */
+  isEncounter: boolean;
+  canBeShiny: boolean;
+}
+
+/** A Team GO Rocket member's line-up, from ScrapedDuck's rocketLineups.json. */
+export interface RocketLineup {
+  name: string;
+  /** e.g. "Team GO Rocket Leader" */
+  title: string;
+  /** A grunt's type, e.g. "fire"; empty for Giovanni and the leaders. */
+  type: string;
+  firstPokemon: RocketPokemon[];
+  secondPokemon: RocketPokemon[];
+  thirdPokemon: RocketPokemon[];
 }

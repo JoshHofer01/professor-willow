@@ -1,3 +1,5 @@
+// "leak-duck" (github.com/pokelitee/leak-duck) is the scraper project's own
+// name, a pun on LeekDuck.com, where its data comes from. Not a misspelling.
 import * as Sentry from "@sentry/nextjs";
 import { LeakDuckEvent, LeakDuckPokemon, ShiniesProps } from "@/interfaces/interfaces";
 import { fetchJson } from "./fetchJson";

@@ -5,6 +5,8 @@ ProfessorWillow is a web application designed to become the go-to Pokemon GO com
 ### Key Features
 
 - **Dashboard:** Brings together key areas of the site in a modern, responsive dashboard to show information a Pokemon GO player would find most useful at a glance, such as a *live events carousel*, pills for the *closest upcoming events*, a section for Pokemon with *boosted shiny rates*, and more.
+- **Customizable dashboard:** Press *Customize* (or press and hold a card on a phone) to add, remove and drag cards around. Extra cards include *This Week*, *Next Spotlight Hour*, *Hundo CPs*, *Egg Pool*, *Team GO Rocket* and *Promo Codes*. Layouts are saved in the browser.
+- **Egg Pool & Team GO Rocket:** Pages for what hatches from each egg distance, and every Rocket line-up with the shadow Pokemon you can catch.
 - **Event Tracking:** View live, upcoming, and completed events in a clean and organized interface, including dedicated pages for each event.
 - **Pokédex:** Browse all Pokemon currently in Pokemon GO with filters for Pokemon type and generation.
 - **Responsive Design:** Mobile-first design and a dashboard grid that will neatly resize for all common screen types.

@@ -1,4 +1,4 @@
-import { Calendar, ClockCheck, Inbox, LucideIcon, Swords } from "lucide-react";
+import { Calendar, ClockCheck, Egg, Inbox, LucideIcon, Rocket, Swords } from "lucide-react";
 
 export interface PageProps {
   title: string;
@@ -9,6 +9,8 @@ export interface PageProps {
     title: string;
     href: string;
     description: string;
+    /** Classes that hide the item at some widths, e.g. where it's already in the top nav. */
+    hidesAt?: string;
   }[];
   hidesAt: string;
   showsOnSidebar: boolean;
@@ -88,26 +90,58 @@ export const pages: PageProps[] = [
     showsOnSidebar: true,
     showsAtMin: false
   },
+  // Sidebar only: in the top nav these live in "More", which has room for them.
+  {
+    title: "Eggs",
+    href: "/eggs",
+    icon: Egg,
+    hasMenu: false,
+    hidesAt: "hidden",
+    showsOnSidebar: true,
+    showsAtMin: false,
+  },
+  {
+    title: "Team GO Rocket",
+    href: "/rocket",
+    icon: Rocket,
+    hasMenu: false,
+    hidesAt: "hidden",
+    showsOnSidebar: true,
+    showsAtMin: false,
+  },
   {
     title: "More",
     href: "/",
     icon: Calendar,
     hasMenu: true,
     components: [
+      // Pokedex and Research are top-level from sm up.
       {
         title: "Pokedex",
         href: "/pokemon?gen=1",
         description:
           "View a list of all 1,025 Pokemon that includes variants, species differences, and special forms",
+        hidesAt: "sm:hidden",
       },
       {
         title: "Research Rewards",
         href: "/research",
         description:
           "See all current research tasks with Pokemon as the reward",
+        hidesAt: "sm:hidden",
+      },
+      {
+        title: "Egg Pool",
+        href: "/eggs",
+        description: "See what hatches from each egg distance, and which can be shiny",
+      },
+      {
+        title: "Team GO Rocket",
+        href: "/rocket",
+        description: "Giovanni, leader and grunt line-ups, and the shadow Pokemon you can catch",
       },
     ],
-    hidesAt: "block sm:hidden",
+    hidesAt: "",
     showsOnSidebar: false,
     showsAtMin: true
   }
