@@ -44,6 +44,31 @@ describe("ResearchDisplay", () => {
     expect(error.mock.calls.flat().join(" ")).not.toMatch(/same key/);
   });
 
+  it("keeps rewards that share a name but not a sprite, without duplicate keys", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const task = researchFixture[0];
+    const reward = task.rewards[0];
+    const variant = { ...reward, image: `${reward.image}?variant` };
+    mockFetch({ [RESEARCH_URL]: json([{ ...task, rewards: [reward, variant] }]) });
+
+    render(await ResearchDisplay());
+
+    expect(screen.getAllByRole("img", { name: reward.name })).toHaveLength(2);
+    expect(error.mock.calls.flat().join(" ")).not.toMatch(/same key/);
+  });
+
+  it("shows a reward repeated with the same name and sprite only once", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const task = researchFixture[0];
+    const reward = task.rewards[0];
+    mockFetch({ [RESEARCH_URL]: json([{ ...task, rewards: [reward, { ...reward }] }]) });
+
+    render(await ResearchDisplay());
+
+    expect(screen.getAllByRole("img", { name: reward.name })).toHaveLength(1);
+    expect(error.mock.calls.flat().join(" ")).not.toMatch(/same key/);
+  });
+
   it("renders nothing when the feed fails", async () => {
     mockFetch({ [RESEARCH_URL]: new Response("nope", { status: 500 }) });
     expect(await ResearchDisplay()).toBeNull();

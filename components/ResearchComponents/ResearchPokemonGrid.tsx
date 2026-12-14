@@ -4,11 +4,33 @@ import Image from "next/image";
 import React from "react";
 import { Popover, PopoverContent, PopoverTrigger } from "../shadcn/popover";
 
+/**
+ * A unique React key for a reward. Names alone can repeat within a task
+ * (e.g. two forms or costumes sharing a name), so the sprite is included.
+ */
+export function rewardKey(reward: Reward) {
+  return `${reward.name}|${reward.image}`;
+}
+
+/**
+ * Drops rewards that repeat an earlier one's name and sprite. They would
+ * render as identical icons and share a React key; the first one is kept.
+ */
+export function uniqueRewards(rewards: Reward[]) {
+  const seen = new Set<string>();
+  return rewards.filter((reward) => {
+    const key = rewardKey(reward);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 const ResearchPokemonGrid = ({ rewards }: { rewards: Reward[] }) => {
   return (
     <div className="grid grid-cols-5 sm:grid-cols-3 xl:grid-cols-4">
-      {rewards.map((pokemon) => (
-        <Popover key={pokemon.name}>
+      {uniqueRewards(rewards).map((pokemon) => (
+        <Popover key={rewardKey(pokemon)}>
           <PopoverTrigger>
             <div className="relative w-18 h-18 m-1 hover:cursor-pointer">
               <Image
