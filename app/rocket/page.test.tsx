@@ -29,6 +29,38 @@ describe("/rocket", () => {
     expect(within(persian).queryByText("(can be caught)")).not.toBeInTheDocument();
   });
 
+  it("has a key explaining highlighted tiles, sparkles and battle order", async () => {
+    mockFetch({ [ROCKET_URL]: json(rocketFixture) });
+    render(await Rocket());
+    const key = screen.getByRole("region", { name: "Key" });
+    expect(within(key).getAllByRole("definition").map((dd) => dd.textContent)).toEqual([
+      "Can be caught after you win",
+      "Can be shiny",
+      "Battle order: they send out one Pokémon from each column",
+    ]);
+  });
+
+  it("highlights exactly the catchable Pokémon", async () => {
+    mockFetch({ [ROCKET_URL]: json(rocketFixture) });
+    const { container } = render(await Rocket());
+    const highlighted = Array.from(container.querySelectorAll("[data-catchable]")).map(
+      (tile) => tile.querySelector("img")?.getAttribute("alt"),
+    );
+    const catchable = rocketFixture.flatMap((lineup) =>
+      [...lineup.firstPokemon, ...lineup.secondPokemon, ...lineup.thirdPokemon]
+        .filter((p) => p.isEncounter)
+        .map((p) => `Shadow ${p.name}`),
+    );
+    expect(highlighted).toEqual(catchable);
+  });
+
+  it("links each Pokémon to its Pokédex page", async () => {
+    mockFetch({ [ROCKET_URL]: json(rocketFixture) });
+    render(await Rocket());
+    expect(screen.getAllByRole("link", { name: /^Shadow Zekrom/ })[0]).toHaveAttribute("href", "/pokemon/zekrom");
+    expect(screen.getAllByRole("link", { name: /^Shadow Alolan Grimer/ })[0]).toHaveAttribute("href", "/pokemon/grimer");
+  });
+
   it("shows the error message during an outage", async () => {
     mockFetch({ [ROCKET_URL]: new TypeError("fetch failed") });
     render(await Rocket());

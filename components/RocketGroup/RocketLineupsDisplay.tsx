@@ -1,50 +1,35 @@
-import { RocketLineup, RocketPokemon } from "@/interfaces/interfaces";
-import { cn } from "@/lib/utils";
-import { Card } from "../shadcn/card";
-import { Badge } from "../shadcn/badge";
-import { PokemonSprite } from "../PokemonGroup/PokemonSprite";
+import { RocketLineup } from "@/interfaces/interfaces";
 import ErrorPage from "../ErrorPage";
+import { PageKey } from "../PageKey";
+import Image from "next/image";
+import { RocketBrowser } from "./RocketBrowser";
 
-function Slot({ label, pokemon }: { label: string; pokemon: RocketPokemon[] }) {
+/** Explains the tile highlight, sparkles and columns. */
+function RocketKey() {
   return (
-    <div className="flex flex-col gap-1">
-      <p className="text-xs text-muted-foreground">{label}</p>
-      <ul className="flex flex-wrap gap-1">
-        {pokemon.map((p) => (
-          <li
-            key={p.name}
-            className={cn("flex flex-col items-center rounded-lg p-1", p.isEncounter && "ring-2 ring-primary")}
-          >
-            <PokemonSprite name={`Shadow ${p.name}`} image={p.image} canBeShiny={p.canBeShiny} className="w-12 h-12" />
-            <span className="text-xs">{p.name}</span>
-            {p.isEncounter && <span className="sr-only">(can be caught)</span>}
-          </li>
-        ))}
-      </ul>
-    </div>
+    <PageKey
+      items={[
+        {
+          symbol: <span className="block h-6 w-5 rounded-sm border border-primary bg-primary/15" />,
+          label: "Highlighted tile",
+          meaning: "Can be caught after you win",
+        },
+        {
+          symbol: <Image src="/GoldSparkles.png" width={16} height={16} alt="Gold sparkles" />,
+          meaning: "Can be shiny",
+        },
+        {
+          symbol: (
+            <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">First → Third</span>
+          ),
+          meaning: "Battle order: they send out one Pokémon from each column",
+        },
+      ]}
+    />
   );
 }
 
-function LineupCard({ lineup }: { lineup: RocketLineup }) {
-  return (
-    <Card className="rounded-lg p-4 gap-3">
-      <div className="flex items-start justify-between gap-2">
-        <div>
-          <h3 className="text-lg font-semibold">{lineup.name}</h3>
-          <p className="text-xs text-muted-foreground">{lineup.title}</p>
-        </div>
-        {lineup.type && <Badge variant="outline" className="capitalize">{lineup.type}</Badge>}
-      </div>
-      <div className="grid grid-cols-3 gap-2">
-        <Slot label="First" pokemon={lineup.firstPokemon} />
-        <Slot label="Second" pokemon={lineup.secondPokemon} />
-        <Slot label="Third" pokemon={lineup.thirdPokemon} />
-      </div>
-    </Card>
-  );
-}
-
-/** The boss and leaders, then every grunt. Catchable Pokémon are ringed. */
+/** The boss and leaders, then every grunt, with search and a type filter. Catchable Pokémon are highlighted. */
 export function RocketLineupsDisplay({
   lineups,
 }: {
@@ -53,28 +38,8 @@ export function RocketLineupsDisplay({
   if (!lineups) return <ErrorPage />;
 
   return (
-    <div className="flex flex-col gap-8 max-w-350 mx-auto">
-      <p className="text-sm text-muted-foreground">
-        <span className="inline-block size-3 rounded-sm ring-2 ring-primary align-middle mr-2" aria-hidden="true" />
-        Ringed Pokémon can be caught after you win.
-      </p>
-      {[
-        { heading: "Giovanni & Leaders", list: lineups.leaders },
-        { heading: "Grunts", list: lineups.grunts },
-      ].map(({ heading, list }) => (
-        <section key={heading} className="flex flex-col gap-3">
-          <h2 className="text-2xl font-semibold">{heading}</h2>
-          {list.length ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-              {list.map((lineup) => (
-                <LineupCard key={lineup.name} lineup={lineup} />
-              ))}
-            </div>
-          ) : (
-            <ErrorPage message="No line-ups right now" />
-          )}
-        </section>
-      ))}
-    </div>
+    <RocketBrowser lineups={lineups}>
+      <RocketKey />
+    </RocketBrowser>
   );
 }
