@@ -1,0 +1,63 @@
+{
+  "37": {
+    "alolan_shiny": true,
+    "found_egg": false,
+    "found_evolution": false,
+    "found_photobomb": true,
+    "found_raid": true,
+    "found_research": true,
+    "found_wild": true,
+    "id": 37,
+    "name": "Vulpix"
+  },
+  "41": {
+    "found_egg": false,
+    "found_evolution": false,
+    "found_photobomb": true,
+    "found_raid": true,
+    "found_research": true,
+    "found_wild": true,
+    "id": 41,
+    "name": "Zubat"
+  },
+  "131": {
+    "found_egg": false,
+    "found_evolution": false,
+    "found_photobomb": true,
+    "found_raid": true,
+    "found_research": true,
+    "found_wild": true,
+    "id": 131,
+    "name": "Lapras"
+  },
+  "134": {
+    "found_egg": false,
+    "found_evolution": true,
+    "found_photobomb": true,
+    "found_raid": true,
+    "found_research": true,
+    "found_wild": true,
+    "id": 134,
+    "name": "Vaporeon"
+  },
+  "200": {
+    "found_egg": false,
+    "found_evolution": false,
+    "found_photobomb": true,
+    "found_raid": true,
+    "found_research": true,
+    "found_wild": true,
+    "id": 200,
+    "name": "Misdreavus"
+  },
+  "393": {
+    "found_egg": false,
+    "found_evolution": false,
+    "found_photobomb": true,
+    "found_raid": true,
+    "found_research": true,
+    "found_wild": true,
+    "id": 393,
+    "name": "Piplup"
+  }
+}

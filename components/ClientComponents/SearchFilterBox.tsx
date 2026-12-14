@@ -131,11 +131,15 @@ export function FilterBox({
 export function SearchBox({
   setQuery,
   initialValue,
-  className
+  className,
+  placeholder = "Search Pokedex...",
+  id = "searchPokedex",
 }: {
   setQuery: (val: string) => void;
   initialValue: string;
-  className?: string
+  className?: string;
+  placeholder?: string;
+  id?: string;
 }) {
   return (
     <Input
@@ -143,10 +147,11 @@ export function SearchBox({
         setQuery(currentValue.target.value);
       }}
       type="search"
-      placeholder="Search Pokedex..."
+      placeholder={placeholder}
+      aria-label={placeholder.replace(/\.+$/, "")}
       defaultValue={initialValue}
       className={className}
-      id="searchPokedex"
+      id={id}
     />
   );
 }

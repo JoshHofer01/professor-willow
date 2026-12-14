@@ -1,8 +1,8 @@
 import { Reward } from "@/interfaces/interfaces";
-import { weServTransformURL } from "@/utils/weServTransform";
-import Image from "next/image";
+import { cn } from "@/lib/utils";
+import Link from "next/link";
 import React from "react";
-import { Popover, PopoverContent, PopoverTrigger } from "../shadcn/popover";
+import { PokemonSprite } from "../PokemonGroup/PokemonSprite";
 
 /**
  * A unique React key for a reward. Names alone can repeat within a task
@@ -26,48 +26,43 @@ export function uniqueRewards(rewards: Reward[]) {
   });
 }
 
+/** One reward: sprite, name and 100% CP; links to its Pokédex page when there is one. */
+function RewardTile({ reward }: { reward: Reward }) {
+  const content = (
+    <>
+      <PokemonSprite name={reward.name} image={reward.image} canBeShiny={reward.canBeShiny} className="w-16 h-16" />
+      <span className="w-18 text-center text-xs leading-tight line-clamp-2">{reward.name}</span>
+      <span className="text-[11px] text-muted-foreground">CP {reward.combatPower.max}</span>
+    </>
+  );
+  const tileClass = "flex flex-col items-center gap-0.5 rounded-lg p-1";
+
+  return reward.href ? (
+    <Link
+      href={reward.href}
+      // One clear name, instead of the sprite, sparkle and text read in turn.
+      aria-label={`${reward.name}, 100% CP ${reward.combatPower.max}${reward.canBeShiny ? ", can be shiny" : ""}`}
+      className={cn(
+        tileClass,
+        "transition-colors hover:bg-nav-accent focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+      )}
+    >
+      {content}
+    </Link>
+  ) : (
+    <div className={tileClass}>{content}</div>
+  );
+}
+
 const ResearchPokemonGrid = ({ rewards }: { rewards: Reward[] }) => {
   return (
-    <div className="grid grid-cols-5 sm:grid-cols-3 xl:grid-cols-4">
-      {uniqueRewards(rewards).map((pokemon) => (
-        <Popover key={rewardKey(pokemon)}>
-          <PopoverTrigger>
-            <div className="relative w-18 h-18 m-1 hover:cursor-pointer">
-              <Image
-                src={weServTransformURL(pokemon.image, "pokedexImage")}
-                alt={pokemon.name}
-                fill
-                sizes="80px"
-                className="object-contain"
-              />
-              {pokemon.canBeShiny && (
-                <div className="absolute top-0 right-0 flex gap-1 z-6 bg-background/80 rounded-sm mt-1 p-1">
-                  <Image
-                    src="/GoldSparkles.png"
-                    width={12}
-                    height={12}
-                    alt="Possible Shiny"
-                    title="Possible Shiny"
-                    className="object-contain"
-                  />
-                </div>
-              )}
-            </div>
-          </PopoverTrigger>
-          <PopoverContent className="w-fit">
-            <div className="flex flex-col items-center text-center">
-              <p className="font-semibold">{pokemon.name}</p>
-              <p>100% CP: {pokemon.combatPower.max}</p>
-              {pokemon.canBeShiny && (
-                <p className="text-yellow-400 font-semibold text-xs">
-                  Can be shiny!
-                </p>
-              )}
-            </div>
-          </PopoverContent>
-        </Popover>
+    <ul className="grid grid-cols-4 sm:grid-cols-3 xl:grid-cols-4 gap-1">
+      {uniqueRewards(rewards).map((reward) => (
+        <li key={rewardKey(reward)} className="flex justify-center">
+          <RewardTile reward={reward} />
+        </li>
       ))}
-    </div>
+    </ul>
   );
 };
 

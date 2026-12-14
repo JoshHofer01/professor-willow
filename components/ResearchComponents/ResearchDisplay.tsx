@@ -1,26 +1,40 @@
-import { getResearch } from "@/utils/getResearch";
+import Image from "next/image";
 import React from "react";
-import { Card } from "../shadcn/card";
-import ResearchPokemonGrid from "./ResearchPokemonGrid";
+import { getResearch } from "@/utils/getResearch";
+import ErrorPage from "../ErrorPage";
+import { EmptyState } from "../EmptyState";
+import { PageKey } from "../PageKey";
+import { ResearchBrowser } from "./ResearchBrowser";
 
 const ResearchDisplay = async () => {
   const researchResult = await getResearch();
 
   if (!researchResult) {
-    return null;
+    return <ErrorPage />;
   }
 
   const { research } = researchResult;
+  if (!research.length) return <EmptyState>No research tasks listed right now</EmptyState>;
+
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-w-350 mx-auto">
-      {/* Task texts repeat (e.g. "Win a raid" with different rewards). */}
-      {research.map((task, index) => (
-        <Card key={`${task.text}-${index}`} className="rounded-lg p-2">
-          <p className="text-xl font-semibold mb-4">{task.text}</p>
-          <ResearchPokemonGrid rewards={task.rewards} />
-        </Card>
-      ))}
-    </div>
+    <ResearchBrowser tasks={research}>
+      <PageKey
+        items={[
+          {
+            symbol: <Image src="/GoldSparkles.png" width={16} height={16} alt="Gold sparkles" />,
+            meaning: "Can be shiny",
+          },
+          {
+            symbol: <span className="text-xs text-muted-foreground">CP 637</span>,
+            meaning: "The CP of a perfect (100% IV) encounter",
+          },
+          {
+            symbol: <span className="text-xs font-semibold text-muted-foreground">Tap</span>,
+            meaning: "Open that Pokémon's Pokédex page",
+          },
+        ]}
+      />
+    </ResearchBrowser>
   );
 };
 
