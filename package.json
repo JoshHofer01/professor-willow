@@ -27,7 +27,7 @@
     "@radix-ui/react-separator": "^1.1.8",
     "@radix-ui/react-slot": "^1.2.4",
     "@radix-ui/react-tooltip": "^1.2.8",
-    "@sentry/nextjs": "^10.78.0",
+    "@sentry/nextjs": "^11.27.0",
     "@uidotdev/usehooks": "^2.4.1",
     "add-to-calendar-button-react": "^2.13.5",
     "class-variance-authority": "^0.7.1",
@@ -64,7 +64,8 @@
   "allowScripts": {
     "sharp@0.34.5": true,
     "unrs-resolver@1.12.2": true,
-    "@sentry/cli@2.58.6": true
+    "@sentry/cli@2.58.6": true,
+    "fsevents@2.3.3": true
   },
   "engines": {
     "node": ">=20.9.0"
