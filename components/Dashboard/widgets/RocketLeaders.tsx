@@ -1,11 +1,11 @@
 import { RocketLineup } from "@/interfaces/interfaces";
 import { encounters } from "@/utils/getRocketLineups";
 import { PokemonSprite } from "../../PokemonGroup/PokemonSprite";
-import { WidgetEmptyState } from "./WidgetEmptyState";
+import { EmptyState } from "../../EmptyState";
 
 /** Giovanni and the leaders, with the shadow Pokémon each leaves to catch. */
 export function RocketLeaders({ leaders }: { leaders: RocketLineup[] | null }) {
-  if (!leaders?.length) return <WidgetEmptyState>Rocket line-ups are unavailable</WidgetEmptyState>;
+  if (!leaders?.length) return <EmptyState>Rocket line-ups are unavailable</EmptyState>;
 
   return (
     <ul className="flex flex-col divide-y">
@@ -23,6 +23,7 @@ export function RocketLeaders({ leaders }: { leaders: RocketLineup[] | null }) {
                 name={`Shadow ${pokemon.name}`}
                 image={pokemon.image}
                 canBeShiny={pokemon.canBeShiny}
+                href={pokemon.href}
                 className="w-12 h-12"
               />
             ))}

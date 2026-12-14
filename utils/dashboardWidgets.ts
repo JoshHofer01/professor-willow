@@ -1,4 +1,5 @@
 import { GameEvent, RaidPokemon } from "@/interfaces/interfaces";
+import { classifyEvents } from "./classifyEvents";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -21,7 +22,9 @@ const byStart = (a: GameEvent, b: GameEvent) =>
  */
 export function eventsByDay(events: GameEvent[], now: Date) {
   const today = startOfLocalDay(now);
-  const dated = events.filter((event) => event.start && !Number.isNaN(new Date(event.start).getTime()));
+  // Classified so each event has a status, which its popout's countdown needs.
+  const { liveEvents, upcomingEvents, completedEvents } = classifyEvents(events, now);
+  const dated = [...liveEvents, ...upcomingEvents, ...completedEvents];
   return Array.from({ length: 7 }, (_, i) => {
     // Built from date parts, not +24h, so DST changes don't skip a day.
     const day = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
@@ -50,9 +53,12 @@ export function nextSpotlight(events: GameEvent[], now: Date) {
         new Date(event.end) > now,
     )
     .sort(byStart);
-  const event = upcoming[0];
-  if (!event) return null;
-  return { event, live: new Date(event.start) <= now };
+  const next = upcoming[0];
+  if (!next) return null;
+  const live = new Date(next.start) <= now;
+  // The popout's countdown reads the status.
+  const event: GameEvent = { ...next, status: live ? "live" : "upcoming" };
+  return { event, live };
 }
 
 /** Promo codes from events that haven't ended, each code once. */
@@ -70,6 +76,8 @@ export function activePromoCodes(events: GameEvent[], now: Date) {
 
 export interface HundoRow {
   key: string;
+  /** API id, e.g. "LATIAS", for the Pokédex link. */
+  id: string;
   name: string;
   image: string;
   /** Level 20 catch CP at 100% IV. */
@@ -90,6 +98,6 @@ export function hundoRows(bosses: RaidPokemon[], keyOf: (boss: RaidPokemon) => s
     const boostedCp = boss.cpRangeBoost?.[1];
     if (seen.has(key) || typeof cp !== "number" || typeof boostedCp !== "number") return [];
     seen.add(key);
-    return [{ key, name: boss.names.English, image: boss.assets.image, cp, boostedCp }];
+    return [{ key, id: boss.id, name: boss.names.English, image: boss.assets.image, cp, boostedCp }];
   });
 }

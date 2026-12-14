@@ -376,5 +376,19 @@
     "isRegional": false,
     "isGiftExchange": false,
     "rarity": 1
+  },
+  {
+    "name": "Larvesta",
+    "eggType": "2 km",
+    "isAdventureSync": false,
+    "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm636.icon.png",
+    "canBeShiny": true,
+    "combatPower": {
+      "min": 855,
+      "max": 855
+    },
+    "isRegional": false,
+    "isGiftExchange": false,
+    "rarity": 5
   }
 ]

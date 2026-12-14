@@ -1,21 +1,23 @@
 import { CloudSun } from "lucide-react";
+import Link from "next/link";
 import { getRaids } from "@/utils/getRaids";
+import { findPokemonById, pokemonHref } from "@/utils/pokedex";
 import { hundoRows } from "@/utils/dashboardWidgets";
 import { bossKey } from "../../RaidsGroup/BossCard";
 import { PokemonSprite } from "../../PokemonGroup/PokemonSprite";
-import { WidgetEmptyState } from "./WidgetEmptyState";
+import { EmptyState } from "../../EmptyState";
 
 /** Perfect-IV catch CPs for the current Tier 5 and Mega raid bosses. */
 export async function HundoCPs() {
   const raids = await getRaids();
-  if (!raids) return <WidgetEmptyState>Raid data is unavailable</WidgetEmptyState>;
+  if (!raids) return <EmptyState>Raid data is unavailable</EmptyState>;
 
   const tiers = [
     { label: "Tier 5", rows: hundoRows(raids.tier5, bossKey) },
     { label: "Mega", rows: hundoRows(raids.mega, bossKey) },
   ].filter((tier) => tier.rows.length);
 
-  if (!tiers.length) return <WidgetEmptyState>No raid bosses right now</WidgetEmptyState>;
+  if (!tiers.length) return <EmptyState>No raid bosses right now</EmptyState>;
 
   return (
     <table className="w-full text-sm">
@@ -42,10 +44,20 @@ export async function HundoCPs() {
           {tier.rows.map((row) => (
             <tr key={row.key} className="border-t">
               <th scope="row" className="py-1 text-left font-semibold">
-                <span className="flex items-center gap-2">
-                  <PokemonSprite name="" image={row.image} className="w-8 h-8 shrink-0" />
-                  <span className="truncate">{row.name}</span>
-                </span>
+                {findPokemonById(row.id) ? (
+                  <Link
+                    href={pokemonHref(row.id)}
+                    className="flex items-center gap-2 rounded-md hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  >
+                    <PokemonSprite name="" image={row.image} className="w-8 h-8 shrink-0" />
+                    <span className="truncate">{row.name}</span>
+                  </Link>
+                ) : (
+                  <span className="flex items-center gap-2">
+                    <PokemonSprite name="" image={row.image} className="w-8 h-8 shrink-0" />
+                    <span className="truncate">{row.name}</span>
+                  </span>
+                )}
               </th>
               <td className="py-1 text-right font-mono">{row.cp}</td>
               <td className="py-1 text-right font-mono">{row.boostedCp}</td>

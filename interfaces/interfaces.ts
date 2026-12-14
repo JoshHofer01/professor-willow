@@ -290,6 +290,8 @@ export interface Reward {
     min: number;
     max: number;
   };
+  /** Pokédex page, added by getResearch when the index knows the Pokémon. */
+  href?: string | null;
 }
 
 /** A Pokémon hatching from an egg, from ScrapedDuck's eggs.json. */
@@ -303,8 +305,10 @@ export interface EggPokemon {
   image: string;
   canBeShiny: boolean;
   combatPower: { min: number; max: number };
-  /** 1 (rarest) to 5 (most common). */
+  /** LeekDuck's rarity tier: 1 (common) to 5 (rarest). */
   rarity: number;
+  /** Pokédex page, added by getEggs when the index knows the Pokémon. */
+  href?: string | null;
 }
 
 export interface RocketPokemon {
@@ -314,6 +318,8 @@ export interface RocketPokemon {
   /** The Pokémon you can catch after winning. */
   isEncounter: boolean;
   canBeShiny: boolean;
+  /** Pokédex page, added by getRocketLineups when the index knows the Pokémon. */
+  href?: string | null;
 }
 
 /** A Team GO Rocket member's line-up, from ScrapedDuck's rocketLineups.json. */

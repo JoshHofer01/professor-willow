@@ -13,11 +13,12 @@ import PageContainer from "@/components/PageContainer";
 import { BoostedShinies } from "@/components/PokemonGroup/BoostedShinies";
 import RaidsDash from "@/components/RaidsGroup/RaidsDash";
 import { Button } from "@/components/shadcn/button";
-import { LAYOUT_STORAGE_KEY, WidgetId } from "@/utils/dashboardLayout";
+import { WidgetId } from "@/utils/dashboardLayout";
 import { getEggs } from "@/utils/getEggs";
 import { getEvents } from "@/utils/getEvents";
 import { getRocketLineups } from "@/utils/getRocketLineups";
 import { getLeakDuckEvents } from "@/utils/leakDuck";
+import { withSpotlightSprites } from "@/utils/spotlightSprites";
 import { CalendarDays } from "lucide-react";
 import { Metadata } from "next";
 import Image from "next/image";
@@ -179,21 +180,26 @@ export default async function DashboardPage() {
         <div className="flex flex-col text-xs gap-1">
           <div className="inline-flex gap-2">
             <p>
-              Source for assets has been changed while original source is updating.
+              - You can now customize your dashboard! Add, remove and move widgets around to make it your own
             </p>
           </div>
           <div className="inline-flex gap-2">
             <p>
               - Added{" "}
               <Link
-                href="/research"
+                href="/eggs"
                 className="text-blue-300 hover:underline hover:underline-offset-2"
-              >/research</Link>{" "}
-              to view all research tasks with encounter rewards{" "}
+              >/eggs</Link>{" "}
+              and{" "}
+              <Link
+                href="/rocket"
+                className="text-blue-300 hover:underline hover:underline-offset-2"
+              >/rocket</Link>{" "}
+              to see egg hatches and Team GO Rocket line-ups
             </p>
           </div>
           <div className="inline-flex gap-2">
-            <p>- Improved Raid Boss widget</p>
+            <p>- Boosted Shinies now update automatically whenever an event boosts shiny rates</p>
           </div>
         </div>
       </DashboardCard>
@@ -214,7 +220,7 @@ export default async function DashboardPage() {
 
     spotlight: (
       <DashboardCard title={WIDGETS.spotlight.title}>
-        <SpotlightHour events={events} />
+        <SpotlightHour events={withSpotlightSprites(events)} />
       </DashboardCard>
     ),
 
@@ -258,32 +264,6 @@ export default async function DashboardPage() {
       </DashboardCard>
     ),
 
-    // Placeholders for future widgets, kept from the original layout:
-    // {/* Boosted Spawns */}
-    // {/* <DashboardCard
-    // title="Boosted Spawns"
-    // action={<div className="flex flex-col text-sm text-right"><p>Last edit:</p><p className="font-semibold">22nd Dec</p></div>}
-    // >
-    // <div className="flex items-center justify-center h-32 xl:h-full bg-linear-to-br from-foreground/20 to-background/20 rounded-lg">
-    // <span className="text-xl font-semibold">Coming soon</span>
-    // </div>
-    // </DashboardCard> */}
-    // {/* GBL Builds */}
-    // {/* <DashboardCard
-    // title="GBL Builds"
-    // description="Recommended builds for GO Battle League"
-    // action={
-    // <Button variant="ghost" size="sm">
-    // Coming soon
-    // </Button>
-    // }
-    // >
-    // <div className="flex flex-col gap-2 h-full">
-    // <div className="flex-1 bg-muted rounded-lg flex items-center justify-center">
-    // <span className="text-4xl py-2">⚔️</span>
-    // </div>
-    // </div>
-    // </DashboardCard> */}
 
     "promo-codes": (
       <DashboardCard title={WIDGETS["promo-codes"].title}>
@@ -294,14 +274,7 @@ export default async function DashboardPage() {
 
   return (
     <PageContainer>
-      {/* suppressHydrationWarning: the script below may add data-pending first. */}
-      <div data-dashboard suppressHydrationWarning>
-        {/* Before paint, so a saved layout shows skeletons instead of the default order. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem(${JSON.stringify(LAYOUT_STORAGE_KEY)}))document.currentScript.parentElement.setAttribute("data-pending","")}catch(e){}`,
-          }}
-        />
+      <div data-dashboard>
         <DashboardGrid widgets={widgets} />
       </div>
     </PageContainer>

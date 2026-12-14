@@ -35,6 +35,16 @@ describe("getRocketLineups", () => {
     expect(result?.grunts.map((l) => l.name)).toEqual(["Normal-type Male Grunt", "Fire-type Female Grunt"]);
   });
 
+  it("links each Pokémon to its Pokédex page", async () => {
+    mockFetch({ [ROCKET_URL]: json(rocketFixture) });
+    const result = await getRocketLineups();
+    const [zekrom] = encounters(result!.leaders.find((l) => l.name === "Giovanni")!);
+    const [grimer] = encounters(result!.leaders.find((l) => l.name === "Arlo")!);
+    expect(zekrom.href).toBe("/pokemon/zekrom");
+    expect(grimer.name).toBe("Alolan Grimer");
+    expect(grimer.href).toBe("/pokemon/grimer");
+  });
+
   it("fills in missing slots instead of failing", async () => {
     mockFetch({ [ROCKET_URL]: json([{ name: "Arlo", title: "Team GO Rocket Leader", type: "" }]) });
     const result = await getRocketLineups();

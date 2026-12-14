@@ -1,5 +1,6 @@
 import { RocketLineup, RocketPokemon } from "@/interfaces/interfaces";
 import { fetchJson } from "./fetchJson";
+import { pokedexHrefForName } from "./pokedex";
 
 export const ROCKET_URL =
   "https://raw.githubusercontent.com/bigfoott/ScrapedDuck/data/rocketLineups.json";
@@ -9,6 +10,11 @@ export function encounters(lineup: RocketLineup): RocketPokemon[] {
   return [...lineup.firstPokemon, ...lineup.secondPokemon, ...lineup.thirdPokemon].filter(
     (pokemon) => pokemon.isEncounter,
   );
+}
+
+/** Adds Pokédex links on the server, so the index isn't sent to the browser. */
+function withHrefs(pokemon: RocketPokemon[] | undefined): RocketPokemon[] {
+  return (pokemon ?? []).map((p) => ({ ...p, href: pokedexHrefForName(p.name) }));
 }
 
 /**
@@ -26,9 +32,9 @@ export async function getRocketLineups() {
     .filter((lineup) => lineup && typeof lineup.name === "string")
     .map((lineup) => ({
       ...lineup,
-      firstPokemon: lineup.firstPokemon ?? [],
-      secondPokemon: lineup.secondPokemon ?? [],
-      thirdPokemon: lineup.thirdPokemon ?? [],
+      firstPokemon: withHrefs(lineup.firstPokemon),
+      secondPokemon: withHrefs(lineup.secondPokemon),
+      thirdPokemon: withHrefs(lineup.thirdPokemon),
     }));
   const isGrunt = (lineup: RocketLineup) => /grunt/i.test(lineup.title);
   return {

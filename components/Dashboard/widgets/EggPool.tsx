@@ -4,13 +4,13 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import type { EggGroup } from "@/utils/getEggs";
 import { PokemonSprite } from "../../PokemonGroup/PokemonSprite";
-import { WidgetEmptyState } from "./WidgetEmptyState";
+import { EmptyState } from "../../EmptyState";
 
 /** The egg pool, one distance at a time. */
 export function EggPool({ groups }: { groups: EggGroup[] | null }) {
   const [selected, setSelected] = useState(0);
 
-  if (!groups?.length) return <WidgetEmptyState>Egg data is unavailable</WidgetEmptyState>;
+  if (!groups?.length) return <EmptyState>Egg data is unavailable</EmptyState>;
 
   const group = groups[Math.min(selected, groups.length - 1)];
   const sections = [
@@ -43,7 +43,7 @@ export function EggPool({ groups }: { groups: EggGroup[] | null }) {
           <ul className="grid grid-cols-4 gap-2">
             {section.eggs.map((egg) => (
               <li key={`${egg.name}|${egg.image}`} className="flex justify-center">
-                <PokemonSprite name={egg.name} image={egg.image} canBeShiny={egg.canBeShiny} />
+                <PokemonSprite name={egg.name} image={egg.image} canBeShiny={egg.canBeShiny} href={egg.href} />
               </li>
             ))}
           </ul>

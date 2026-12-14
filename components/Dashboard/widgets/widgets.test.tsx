@@ -58,7 +58,8 @@ describe("ThisWeek", () => {
       <ThisWeek events={[makeEvent({ name: "Raid Hour", eventType: "raid-hour", start: new Date(Date.now() + HOUR).toISOString() })]} />,
     );
     await user.click(screen.getByText("Raid Hour"));
-    expect(await screen.findByRole("dialog", { name: "Raid Hour" })).toBeInTheDocument();
+    const dialog = await screen.findByRole("dialog", { name: "Raid Hour" });
+    expect(within(dialog).getByText("Starts in:")).toBeInTheDocument();
   });
 });
 
@@ -101,6 +102,24 @@ describe("SpotlightHour", () => {
     expect(screen.getByRole("img", { name: "Plusle" })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "Minun" })).toBeInTheDocument();
     expect(screen.getAllByRole("img", { name: "Possible Shiny" })).toHaveLength(1);
+  });
+
+  it("opens the event as upcoming, not ended", async () => {
+    vi.useRealTimers();
+    const user = userEvent.setup();
+    const soon = (hours: number) => new Date(Date.now() + hours * HOUR).toISOString();
+    const event = makeEvent({
+      name: "Bergmite Spotlight Hour",
+      eventType: "pokemon-spotlight-hour",
+      start: soon(5),
+      end: soon(6),
+      extraData: { spotlight: { name: "Bergmite", image: "https://example.test/712.png", canBeShiny: true, bonus: "2× Evolution XP" } },
+    });
+    render(<SpotlightHour events={[event]} />);
+    await user.click(screen.getByText("2× Evolution XP"));
+    const dialog = await screen.findByRole("dialog", { name: "Bergmite Spotlight Hour" });
+    expect(within(dialog).getByText("Starts in:")).toBeInTheDocument();
+    expect(within(dialog).queryByText("Ended")).not.toBeInTheDocument();
   });
 
   it("says when none is scheduled", () => {
@@ -167,6 +186,17 @@ describe("EggPool", () => {
     expect(screen.queryByRole("img", { name: first.eggs[0].name })).not.toBeInTheDocument();
   });
 
+  it("links each Pokémon to its Pokédex page when it has one", () => {
+    const linked = groupEggs([
+      { ...(eggsFixture[0] as EggPokemon), name: "Bulbasaur", href: "/pokemon/bulbasaur" },
+      { ...(eggsFixture[1] as EggPokemon), name: "Missingno", href: null },
+    ]);
+    render(<EggPool groups={linked} />);
+    expect(screen.getByRole("link", { name: /Bulbasaur/ })).toHaveAttribute("href", "/pokemon/bulbasaur");
+    expect(screen.queryByRole("link", { name: /Missingno/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Missingno" })).toBeInTheDocument();
+  });
+
   it("labels Adventure Sync and gift eggs separately", async () => {
     const user = userEvent.setup();
     render(<EggPool groups={groups} />);
@@ -198,6 +228,15 @@ describe("RocketLeaders", () => {
     expect(within(rows[1]).getByRole("img", { name: "Shadow Cubone" })).toBeInTheDocument();
   });
 
+  it("links the catchable Pokémon to the Pokédex", () => {
+    const withLinks = leaders.map((leader) => ({
+      ...leader,
+      thirdPokemon: leader.thirdPokemon.map((p) => ({ ...p, href: `/pokemon/${p.name.toLowerCase()}` })),
+    }));
+    render(<RocketLeaders leaders={withLinks} />);
+    expect(screen.getByRole("link", { name: /Shadow Zekrom/ })).toHaveAttribute("href", "/pokemon/zekrom");
+  });
+
   it("shows an empty state when the feed is down", () => {
     render(<RocketLeaders leaders={null} />);
     expect(screen.getByText("Rocket line-ups are unavailable")).toBeInTheDocument();
@@ -215,6 +254,16 @@ describe("HundoCPs", () => {
     expect(within(row).getByText(String(boss.cpRangeBoost[1]))).toBeInTheDocument();
     expect(screen.getByRole("rowheader", { name: "Tier 5" })).toBeInTheDocument();
     expect(screen.getByRole("rowheader", { name: "Mega" })).toBeInTheDocument();
+  });
+
+  it("links each boss to its Pokédex page", async () => {
+    mockFetch({ [RAIDS_URL]: json(raidFixture) });
+    render(await HundoCPs());
+    const boss = raidFixture.currentList.lvl5[0];
+    expect(screen.getByRole("link", { name: boss.names.English })).toHaveAttribute(
+      "href",
+      `/pokemon/${boss.id.toLowerCase()}`,
+    );
   });
 
   it("shows an empty state when raid data is unavailable", async () => {

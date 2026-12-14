@@ -7,7 +7,7 @@ import { useNow } from "@/hooks/use-now";
 import { activePromoCodes } from "@/utils/dashboardWidgets";
 import { Button } from "../../shadcn/button";
 import { Skeleton } from "../../shadcn/skeleton";
-import { WidgetEmptyState } from "./WidgetEmptyState";
+import { EmptyState } from "../../EmptyState";
 
 /** Niantic's official page for redeeming promo codes. */
 export const REDEEM_URL = "https://store.pokemongo.com/offer-redemption";
@@ -56,7 +56,7 @@ export function PromoCodes({ events }: { events: GameEvent[] }) {
           ))}
         </ul>
       ) : (
-        <WidgetEmptyState>No promo codes right now</WidgetEmptyState>
+        <EmptyState>No promo codes right now</EmptyState>
       )}
       <Button variant="ghost" size="sm" asChild className="self-end">
         <a href={REDEEM_URL} target="_blank" rel="noopener noreferrer">

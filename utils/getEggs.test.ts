@@ -48,6 +48,14 @@ describe("getEggs", () => {
     expect(groups?.flatMap((g) => g.eggs)).toHaveLength(eggsFixture.length);
   });
 
+  it("links each Pokémon to its Pokédex page, forms to their species", async () => {
+    mockFetch({
+      [EGGS_URL]: json([egg("Bulbasaur", "1 km"), egg("Galarian Corsola", "7 km"), egg("Missingno", "2 km")]),
+    });
+    const hrefs = Object.fromEntries((await getEggs())!.flatMap((g) => g.eggs).map((e) => [e.name, e.href]));
+    expect(hrefs).toEqual({ Bulbasaur: "/pokemon/bulbasaur", "Galarian Corsola": "/pokemon/corsola", Missingno: null });
+  });
+
   it("resolves to null on an outage or a malformed body", async () => {
     mockFetch({ [EGGS_URL]: new TypeError("fetch failed") });
     expect(await getEggs()).toBeNull();

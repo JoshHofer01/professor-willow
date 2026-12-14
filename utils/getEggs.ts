@@ -1,5 +1,6 @@
 import { EggPokemon } from "@/interfaces/interfaces";
 import { fetchJson } from "./fetchJson";
+import { pokedexHrefForName } from "./pokedex";
 
 export const EGGS_URL = "https://raw.githubusercontent.com/bigfoott/ScrapedDuck/data/eggs.json";
 
@@ -31,5 +32,10 @@ export function groupEggs(eggs: EggPokemon[]): EggGroup[] {
 export async function getEggs(): Promise<EggGroup[] | null> {
   const eggs = await fetchJson<EggPokemon[]>(EGGS_URL, { source: "getEggs", revalidate: 600 });
   if (!Array.isArray(eggs)) return null;
-  return groupEggs(eggs.filter((egg) => egg && typeof egg.eggType === "string"));
+  return groupEggs(
+    eggs
+      .filter((egg) => egg && typeof egg.eggType === "string")
+      // Linked here, on the server, so the Pokédex index isn't sent to the browser.
+      .map((egg) => ({ ...egg, href: pokedexHrefForName(egg.name) })),
+  );
 }

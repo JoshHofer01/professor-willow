@@ -5,6 +5,7 @@ import {
   findPokemonById,
   isPokemonSlug,
   pokedex,
+  pokedexHrefForName,
   pokemonHref,
 } from "./pokedex";
 
@@ -49,3 +50,34 @@ describe("lookups", () => {
     expect(findPokemonByDexNr(902)).toBeUndefined();
   });
 });
+
+describe("pokedexHrefForName", () => {
+  it("links a name the index knows to its own page", () => {
+    expect(pokedexHrefForName("Bulbasaur")).toBe("/pokemon/bulbasaur");
+    expect(pokedexHrefForName("Mr. Mime")).toBe("/pokemon/mr_mime");
+    expect(pokedexHrefForName("Nidoran♀")).toBe("/pokemon/nidoran_female");
+  });
+
+  it("accepts LeekDuck's curly apostrophes", () => {
+    expect(pokedexHrefForName("Farfetch’d")).toBe("/pokemon/farfetchd");
+  });
+
+  it("links regional and variant forms to their species' page", () => {
+    expect(pokedexHrefForName("Alolan Grimer")).toBe("/pokemon/grimer");
+    expect(pokedexHrefForName("Galarian Corsola")).toBe("/pokemon/corsola");
+    expect(pokedexHrefForName("Hisuian Sneasel")).toBe("/pokemon/sneasel");
+    expect(pokedexHrefForName("Indeedee (Male)")).toBe("/pokemon/indeedee");
+    expect(pokedexHrefForName("Basculin (White Striped)")).toBe("/pokemon/basculin");
+  });
+
+  it("links costumed Pokémon to their species' page", () => {
+    expect(pokedexHrefForName("Zubat wearing a top hat")).toBe("/pokemon/zubat");
+    expect(pokedexHrefForName("Piplup wearing a Halloween Mischief costume")).toBe("/pokemon/piplup");
+  });
+
+  it("has no link for Pokémon the index doesn't know", () => {
+    expect(pokedexHrefForName("Missingno")).toBeNull();
+    expect(pokedexHrefForName("Alolan Missingno")).toBeNull();
+  });
+});
+

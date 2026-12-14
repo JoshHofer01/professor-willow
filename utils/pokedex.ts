@@ -30,3 +30,34 @@ export function findPokemonByDexNr(dexNr: number) {
 export function findPokemonByName(name: string) {
   return byName.get(name.toLowerCase());
 }
+
+const FORM_PREFIX = /^(Alolan|Galarian|Hisuian|Paldean)\s+/;
+
+/**
+ * The index entry for a LeekDuck display name, and how it matched: the
+ * name itself, a regional or variant form ("Alolan Grimer", "Indeedee
+ * (Male)") of a species, or a costume ("Zubat wearing a top hat").
+ */
+export function findSpecies(
+  name: string,
+): { pokemon: PokemonDataMin; match: "exact" | "form" | "costume" } | null {
+  const plain = name.replace(/’/g, "'").trim();
+  const exact = findPokemonByName(plain);
+  if (exact) return { pokemon: exact, match: "exact" };
+
+  const form = plain.replace(FORM_PREFIX, "").replace(/\s*\(.*\)$/, "");
+  const costume = form.replace(/\s+wearing\s.*$/, "");
+  const species = costume !== plain ? findPokemonByName(costume) : undefined;
+  if (!species) return null;
+  return { pokemon: species, match: costume !== form ? "costume" : "form" };
+}
+
+/**
+ * The Pokédex page for a LeekDuck display name, e.g. "Bulbasaur". Forms
+ * and costumes link to their species' page. `null` if the index doesn't
+ * know the Pokémon.
+ */
+export function pokedexHrefForName(name: string): string | null {
+  const species = findSpecies(name);
+  return species ? pokemonHref(species.pokemon.id) : null;
+}

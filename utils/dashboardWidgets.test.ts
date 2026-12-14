@@ -22,8 +22,19 @@ describe("eventsByDay", () => {
     const days = eventsByDay([later, today, earlier], NOW);
 
     expect(days[0].events.map((e) => e.name)).toEqual(["Max Monday"]);
+    expect(days[0].events[0].status).toBe("upcoming");
     expect(days[2].events.map((e) => e.name)).toEqual(["Raids", "Raid Hour"]);
     expect(days[1].events).toEqual([]);
+  });
+
+  it("marks events that already started today as live or ended", () => {
+    const live = makeEvent({ name: "Live", start: "2026-12-14T10:00:00", end: "2026-12-14T20:00:00" });
+    const ended = makeEvent({ name: "Ended", start: "2026-12-14T09:00:00", end: "2026-12-14T10:00:00" });
+    const today = eventsByDay([live, ended], NOW)[0].events;
+    expect(today.map((e) => [e.name, e.status])).toEqual([
+      ["Ended", "completed"],
+      ["Live", "live"],
+    ]);
   });
 
   it("leaves out events outside the week, already started, or without dates", () => {
@@ -70,12 +81,13 @@ describe("nextSpotlight", () => {
     );
     expect(result?.event.name).toBe("Bergmite Spotlight Hour");
     expect(result?.live).toBe(false);
+    expect(result?.event.status).toBe("upcoming");
   });
 
   it("prefers one that's on right now", () => {
     const live = spotlight("Pikachu", "2026-12-14T15:00:00", "2026-12-14T16:00:00");
     const result = nextSpotlight([spotlight("Bergmite", "2026-12-17T18:00:00", "2026-12-17T19:00:00"), live], NOW);
-    expect(result).toEqual({ event: live, live: true });
+    expect(result).toEqual({ event: { ...live, status: "live" }, live: true });
   });
 
   it("skips finished ones, other event types and ones without details", () => {
