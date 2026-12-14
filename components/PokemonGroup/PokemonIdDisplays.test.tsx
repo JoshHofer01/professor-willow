@@ -1,10 +1,12 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import type { AssetForm, Move, PokemonType } from "@/interfaces/interfaces";
 import { makePokemon, neighbour } from "@/test/fixtures/pokemon";
 import {
   FormDisplay,
   MovesDisplay,
+  formLabel,
   NextMonDisplay,
   PokemonTypeBadge,
   PrevMonDisplay,
@@ -136,18 +138,64 @@ describe("MovesDisplay", () => {
 });
 
 describe("FormDisplay", () => {
-  const forms = [{ form: "MEGA", image: "m.png", shinyImage: "ms.png" }] as AssetForm[];
+  // Shaped like Charizard's real assetForms from the API.
+  const charizard = [
+    { form: null, costume: "JAN_2020_NOEVOLVE", image: "c.png", shinyImage: "cs.png" },
+    { form: "GIGANTAMAX", image: "g.png", shinyImage: "gs.png" },
+    { form: "MEGA_X", image: "x.png", shinyImage: "xs.png" },
+    { form: "MEGA_Y", image: "y.png", shinyImage: "ys.png" },
+    { form: null, image: "n.png", shinyImage: "ns.png" },
+  ] as unknown as AssetForm[];
 
-  it("shows the form icon when the Pokémon has that form", () => {
-    render(<FormDisplay name="Venusaur" assets={forms} formType="MEGA" />);
-    expect(screen.getByRole("img", { name: "MEGA Venusaur" })).toBeInTheDocument();
+  it("opens every Mega form, regular and shiny, from the Mega button", async () => {
+    const user = userEvent.setup();
+    render(<FormDisplay name="Charizard" assets={charizard} formType="MEGA" />);
+
+    await user.click(screen.getByRole("button", { name: "View Mega Charizard" }));
+
+    const dialog = await screen.findByRole("dialog", { name: "Mega Charizard" });
+    for (const label of ["Mega Charizard X", "Mega Charizard Y"]) {
+      expect(within(dialog).getByRole("heading", { name: label })).toBeInTheDocument();
+      expect(within(dialog).getByRole("img", { name: label })).toBeInTheDocument();
+      expect(within(dialog).getByRole("img", { name: `Shiny ${label}` })).toBeInTheDocument();
+    }
   });
 
-  it("renders nothing when the form is missing", () => {
+  it("opens the Gigantamax form from its button", async () => {
+    const user = userEvent.setup();
+    render(<FormDisplay name="Charizard" assets={charizard} formType="GIGANTAMAX" />);
+
+    await user.click(screen.getByRole("button", { name: "View Gigantamax Charizard" }));
+
+    const dialog = await screen.findByRole("dialog", { name: "Gigantamax Charizard" });
+    expect(within(dialog).getByRole("img", { name: "Gigantamax Charizard" })).toBeInTheDocument();
+    expect(within(dialog).getByRole("img", { name: "Shiny Gigantamax Charizard" })).toBeInTheDocument();
+    // A single form needs no sub-heading.
+    expect(within(dialog).queryByRole("heading", { level: 3 })).not.toBeInTheDocument();
+  });
+
+  it("is a keyboard-operable button", async () => {
+    const user = userEvent.setup();
+    render(<FormDisplay name="Venusaur" assets={[{ form: "MEGA", image: "m.png", shinyImage: "ms.png" }] as AssetForm[]} formType="MEGA" />);
+    await user.tab();
+    expect(screen.getByRole("button", { name: "View Mega Venusaur" })).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(await screen.findByRole("dialog", { name: "Mega Venusaur" })).toBeInTheDocument();
+  });
+
+  it("renders nothing when the Pokémon doesn't have that form", () => {
     const { container } = render(
-      <FormDisplay name="Venusaur" assets={forms} formType="GIGANTAMAX" />,
+      <FormDisplay name="Venusaur" assets={[{ form: "MEGA", image: "m.png", shinyImage: "ms.png" }] as AssetForm[]} formType="GIGANTAMAX" />,
     );
     expect(container).toBeEmptyDOMElement();
+  });
+});
+
+describe("formLabel", () => {
+  it("names forms the way players say them", () => {
+    expect(formLabel("MEGA", "Venusaur")).toBe("Mega Venusaur");
+    expect(formLabel("MEGA_X", "Charizard")).toBe("Mega Charizard X");
+    expect(formLabel("GIGANTAMAX", "Snorlax")).toBe("Gigantamax Snorlax");
   });
 });
 

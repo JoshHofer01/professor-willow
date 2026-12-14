@@ -10,8 +10,8 @@ export function weServTransformURL(
     "eventDetailsImage": 1000,
     "popoutImage": 600,
     "eventCardImage": 350,
-    "pokedexImage": 100,
-    "pokemonDetailsImage": 180,
+    "pokedexImage": 160,
+    "pokemonDetailsImage": 320,
 };
 
   const width = desktopImgSizeMap[imageType];

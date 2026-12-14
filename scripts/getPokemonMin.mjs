@@ -26,7 +26,7 @@ async function getPokemonIndex() {
     secondaryType: element.secondaryType ? element.secondaryType.names.English : null,
     // Sprites come from PokeAPI by dex number, so every entry has one, even
     // when pokemon-go-api has no assets for it.
-    image: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${element.dexNr}.png`,
+    image: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/${element.dexNr}.png`,
   }));
 
   await writeFile(filepath, JSON.stringify(pokemonDataMin, null, 2));

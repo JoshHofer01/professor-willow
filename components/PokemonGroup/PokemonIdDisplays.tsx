@@ -19,6 +19,7 @@ import { getPkmnImgUrl } from "@/utils/getPkmnImgUrl";
 import { weServTransformURL } from "@/utils/weServTransform";
 import { pokemonTypeColorMap } from "@/utils/maps";
 import { pokedex, pokemonHref } from "@/utils/pokedex";
+import { FormsPopout } from "./PokemonPopout";
 
 const NeighbourLink = ({
   label,
@@ -37,9 +38,9 @@ const NeighbourLink = ({
             aria-label={neighbour.name}
             className="transition-transform duration-200 hover:scale-110"
           >
-            <Avatar>
+            <Avatar className="size-10">
               <AvatarImage
-                src={getPkmnImgUrl(neighbour.dexNr)}
+                src={weServTransformURL(getPkmnImgUrl(neighbour.dexNr), "pokedexImage")}
                 alt=""
                 className="object-scale-down"
               />
@@ -242,6 +243,19 @@ export const TypeBadgesDisplay = ({
   );
 };
 
+const FORM_LABELS = { MEGA: "Mega", GIGANTAMAX: "Gigantamax" } as const;
+
+/** "MEGA_X" → "Mega Charizard X"; "GIGANTAMAX" → "Gigantamax Charizard". */
+export function formLabel(form: string, name: string) {
+  const [kind, variant] = form.split("_");
+  const prefix = kind === "MEGA" ? "Mega" : kind === "GIGANTAMAX" ? "Gigantamax" : kind;
+  return [prefix, name, variant].filter(Boolean).join(" ");
+}
+
+/**
+ * A Mega or Gigantamax badge that opens that form's regular and shiny
+ * images. Mega covers every Mega form (Charizard has MEGA_X and MEGA_Y).
+ */
 export const FormDisplay = ({
   name,
   assets,
@@ -249,35 +263,35 @@ export const FormDisplay = ({
 }: {
   name: string;
   assets: AssetForm[];
-  formType: string;
+  formType: keyof typeof FORM_LABELS;
 }) => {
-  const asset = assets.find((asset) => asset.form === formType);
+  const seen = new Set<string>();
+  const forms = assets.filter((asset) => {
+    const matches = asset.form === formType || (formType === "MEGA" && asset.form?.startsWith("MEGA_"));
+    if (!matches || seen.has(asset.form) || asset.costume) return false;
+    seen.add(asset.form);
+    return true;
+  });
 
-  if (asset === undefined) return null;
+  if (forms.length === 0) return null;
+  const title = `${FORM_LABELS[formType]} ${name}`;
 
   return (
-    <Image
-      src={`/${formType}.png`}
-      alt={`${formType} ${name}`}
-      title={`HAS ${formType}`} // Remove when original assets are fixed
-      width={50}
-      height={50}
-    />
+    <FormsPopout
+      title={title}
+      forms={forms.map((form) => ({
+        label: formLabel(form.form, name),
+        image: form.image,
+        shinyImage: form.shinyImage,
+      }))}
+    >
+      <button
+        type="button"
+        aria-label={`View ${title}`}
+        className="rounded-md p-1 transition-transform hover:scale-110 hover:cursor-pointer focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      >
+        <Image src={`/${formType}.png`} alt="" width={50} height={50} />
+      </button>
+    </FormsPopout>
   );
 };
-
-//! Return value for FormDisplay once original assets are fixed
-{
-  /* <PokemonPopout
-      pokemonName={`${formType} ${name}`}
-      regularImage={asset.image}
-      shinyImage={asset.shinyImage}
-    >
-      <Image
-        src={`/${formType}.png`}
-        alt={`${formType} ${name}`}
-        width={50}
-        height={50}
-      />
-    </PokemonPopout> */
-}
