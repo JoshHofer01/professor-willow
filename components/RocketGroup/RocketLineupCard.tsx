@@ -26,7 +26,7 @@ function Slot({
             className={cn(
               "flex h-24 flex-col items-center justify-center gap-1 rounded-md border border-transparent p-1 text-center transition-opacity",
               p.isEncounter && "border-primary bg-primary/15",
-              // While searching or filtering, fade the Pokémon that didn't match.
+              // While searching, fade the Pokémon that didn't match.
               dimmed?.(p) && "opacity-35",
             )}
           >

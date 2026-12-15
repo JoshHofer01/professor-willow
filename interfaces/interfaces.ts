@@ -327,7 +327,7 @@ export interface RocketLineup {
   name: string;
   /** e.g. "Team GO Rocket Leader" */
   title: string;
-  /** A grunt's type, e.g. "fire"; empty for Giovanni and the leaders. */
+  /** A grunt's type, e.g. "fire"; empty for Giovanni, the leaders and grunts without one. */
   type: string;
   firstPokemon: RocketPokemon[];
   secondPokemon: RocketPokemon[];

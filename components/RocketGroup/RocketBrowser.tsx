@@ -12,33 +12,23 @@ const lineupPokemon = (lineup: RocketLineup) => [
   ...lineup.thirdPokemon,
 ];
 
-/** Whether a Pokémon matches the search text and the type filter. */
-export function pokemonMatches(pokemon: RocketPokemon, query: string, type: string) {
-  const q = query.trim().toLowerCase();
-  const t = type.toLowerCase();
-  return (
-    (!q || pokemon.name.toLowerCase().includes(q)) &&
-    (!t || pokemon.types.some((pokemonType) => pokemonType.toLowerCase() === t))
-  );
+/** Whether a Pokémon's name contains the search text. */
+export function pokemonMatches(pokemon: RocketPokemon, query: string) {
+  return pokemon.name.toLowerCase().includes(query.trim().toLowerCase());
 }
 
 /**
- * Whether a line-up matches. Searching a member ("Cliff"), or no search:
- * it's a grunt of the chosen type or uses a Pokémon of that type.
- * Searching a Pokémon: one of its Pokémon matches the search and the type.
+ * Whether a line-up matches both the search and the type. The search finds
+ * the member ("Cliff") or any of their Pokémon. The type is the grunt's own,
+ * not their Pokémon's, so Giovanni, the leaders and untyped grunts never match one.
  */
 export function lineupMatches(lineup: RocketLineup, query: string, type: string) {
   const q = query.trim().toLowerCase();
-  const t = type.toLowerCase();
-  const pokemon = lineupPokemon(lineup);
-
-  if (!q || lineup.name.toLowerCase().includes(q)) {
-    return !t || lineup.type.toLowerCase() === t || pokemon.some((p) => pokemonMatches(p, "", type));
-  }
-  return pokemon.some((p) => pokemonMatches(p, q, type));
+  if (type && lineup.type.toLowerCase() !== type.toLowerCase()) return false;
+  return lineup.name.toLowerCase().includes(q) || lineupPokemon(lineup).some((p) => pokemonMatches(p, q));
 }
 
-/** The line-ups with a Pokémon search and a type filter, like the Pokédex. */
+/** The line-ups with a Pokémon or member search and a filter by the grunt's type. */
 export function RocketBrowser({
   lineups,
   children,
@@ -64,13 +54,12 @@ export function RocketBrowser({
   const total = lineups.leaders.length + lineups.grunts.length;
   const shownCount = sections.reduce((count, section) => count + section.shown.length, 0);
 
-  // Fade the Pokémon that didn't match. When the search matched the member
-  // ("Cliff"), only the type filter fades anything.
+  // Fade the Pokémon that didn't match the search. With no search, or when it
+  // matched the member ("Cliff"), nothing fades.
   const dimmerFor = (lineup: RocketLineup) => {
     const q = query.trim().toLowerCase();
-    const pokemonQuery = q && lineup.name.toLowerCase().includes(q) ? "" : q;
-    if (!pokemonQuery && !type) return undefined;
-    return (pokemon: RocketPokemon) => !pokemonMatches(pokemon, pokemonQuery, type);
+    if (lineup.name.toLowerCase().includes(q)) return undefined;
+    return (pokemon: RocketPokemon) => !pokemonMatches(pokemon, q);
   };
 
   return (
