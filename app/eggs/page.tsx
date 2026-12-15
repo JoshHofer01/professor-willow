@@ -20,7 +20,7 @@ const Eggs = async () => {
   return (
     <PageContainer
       title="Egg Pool"
-      description="What hatches from each egg distance, and how rare each one is."
+      description="What hatches from each egg distance, and which ones are rare."
     >
       <EggPoolDisplay groups={groups} />
     </PageContainer>

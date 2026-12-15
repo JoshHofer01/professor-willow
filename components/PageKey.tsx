@@ -8,7 +8,7 @@ export interface KeyItem {
   meaning: string;
 }
 
-/** The "Key" box explaining a page's icons and marks (Eggs, Rocket, Raids…). */
+/** The "Key" box explaining a page's icons and marks (Research, Rocket, Raids…). */
 export function PageKey({ items, className }: { items: KeyItem[]; className?: string }) {
   return (
     <section aria-label="Key" className={cn("rounded-lg border bg-card px-4 py-3", className)}>
