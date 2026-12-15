@@ -157,6 +157,22 @@ describe("ResearchDisplay", () => {
     expect(within(link).getByText("Lapras")).toBeVisible();
   });
 
+  it("outlines each reward only along the bottom, like the Pokédex, linked or not", async () => {
+    const task = researchFixture[3];
+    const [lapras] = task.rewards;
+    const unknown = { ...lapras, name: "Notapokemon", image: "https://example.com/unknown.png" };
+    mockFetch(feeds(json([{ ...task, rewards: [lapras, unknown] }])));
+    render(await ResearchDisplay());
+
+    const linked = screen.getByRole("link", { name: /^Lapras/ });
+    const unlinkedItem = screen.getByRole("img", { name: "Notapokemon" }).closest("li")!;
+    expect(within(unlinkedItem).queryByRole("link")).not.toBeInTheDocument();
+    for (const tile of [linked, unlinkedItem.firstElementChild!]) {
+      expect(tile).toHaveClass("rounded-lg", "border-b-2");
+      expect(tile).not.toHaveClass("border");
+    }
+  });
+
   it("titles each task card as a heading", async () => {
     mockFetch(feeds(json(researchFixture)));
     render(await ResearchDisplay());

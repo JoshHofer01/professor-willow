@@ -31,11 +31,11 @@ function RewardTile({ reward }: { reward: Reward }) {
   const content = (
     <>
       <PokemonSprite name={reward.name} image={reward.image} canBeShiny={reward.canBeShiny} className="w-16 h-16" />
-      <span className="w-18 text-center text-xs leading-tight line-clamp-2">{reward.name}</span>
+      <span className="w-full text-center text-xs leading-tight line-clamp-2">{reward.name}</span>
       <span className="text-[11px] text-muted-foreground">CP {reward.combatPower.max}</span>
     </>
   );
-  const tileClass = "flex flex-col items-center gap-0.5 rounded-lg p-1";
+  const tileClass = "flex w-full flex-col items-center gap-0.5 rounded-lg border-b-2 p-1";
 
   return reward.href ? (
     <Link
@@ -56,9 +56,10 @@ function RewardTile({ reward }: { reward: Reward }) {
 
 const ResearchPokemonGrid = ({ rewards }: { rewards: Reward[] }) => {
   return (
-    <ul className="grid grid-cols-4 sm:grid-cols-3 xl:grid-cols-4 gap-1">
+    // As many columns as fit, never narrower than a sprite and its name need.
+    <ul className="grid grid-cols-[repeat(auto-fill,minmax(5rem,1fr))] gap-2">
       {uniqueRewards(rewards).map((reward) => (
-        <li key={rewardKey(reward)} className="flex justify-center">
+        <li key={rewardKey(reward)} className="flex">
           <RewardTile reward={reward} />
         </li>
       ))}
