@@ -2,14 +2,12 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import type { AssetForm, Move, PokemonType } from "@/interfaces/interfaces";
-import { makePokemon, neighbour } from "@/test/fixtures/pokemon";
+import { makePokemon } from "@/test/fixtures/pokemon";
 import {
   FormDisplay,
   MovesDisplay,
   formLabel,
-  NextMonDisplay,
   PokemonTypeBadge,
-  PrevMonDisplay,
   StatsDisplay,
   TypeBadgesDisplay,
 } from "./PokemonIdDisplays";
@@ -196,60 +194,5 @@ describe("formLabel", () => {
     expect(formLabel("MEGA", "Venusaur")).toBe("Mega Venusaur");
     expect(formLabel("MEGA_X", "Charizard")).toBe("Mega Charizard X");
     expect(formLabel("GIGANTAMAX", "Snorlax")).toBe("Gigantamax Snorlax");
-  });
-});
-
-describe("Next / previous Pokémon", () => {
-  it("links to the next Pokémon and says when it is an evolution", () => {
-    render(<NextMonDisplay pokemon={makePokemon()} />);
-
-    expect(screen.getByText(/evolves into/i)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Ivysaur" })).toHaveAttribute("href", "/pokemon/ivysaur");
-  });
-
-  it("links to the previous Pokémon with an absolute URL", () => {
-    render(<PrevMonDisplay pokemon={neighbour(2, "IVYSAUR", "Ivysaur")} />);
-    expect(screen.getByRole("link", { name: "Bulbasaur" })).toHaveAttribute("href", "/pokemon/bulbasaur");
-  });
-
-  it("shows nothing before #1", () => {
-    const { container } = render(<PrevMonDisplay pokemon={makePokemon()} />);
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  it("doesn't call the next Pokémon an evolution when it isn't one", () => {
-    const golbat = makePokemon({
-      dexNr: 42,
-      id: "GOLBAT",
-      names: { English: "Golbat" },
-      evolutions: [{ id: "CROBAT" }],
-    });
-
-    render(<NextMonDisplay pokemon={golbat} />);
-
-    expect(screen.queryByText(/evolves into/i)).not.toBeInTheDocument();
-    expect(screen.getByText(/next pok[eé]mon/i)).toBeInTheDocument();
-  });
-
-  it("skips gaps in the dex: #901 → #903", () => {
-    render(<NextMonDisplay pokemon={neighbour(901, "URSALUNA", "Ursaluna")} />);
-    expect(screen.getByRole("link")).toHaveAttribute("href", "/pokemon/sneasler");
-  });
-
-  it("skips gaps in the dex: #903 → #901", () => {
-    render(<PrevMonDisplay pokemon={neighbour(903, "SNEASLER", "Sneasler")} />);
-    expect(screen.getByRole("link")).toHaveAttribute("href", "/pokemon/ursaluna");
-  });
-
-  it("shows nothing after the last Pokémon", () => {
-    const { container } = render(
-      <NextMonDisplay pokemon={neighbour(1025, "PECHARUNT", "Pecharunt")} />,
-    );
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  it("doesn't nest the tooltip button inside the link", () => {
-    const { container } = render(<NextMonDisplay pokemon={makePokemon()} />);
-    expect(container.querySelector("a button, button a")).toBeNull();
   });
 });

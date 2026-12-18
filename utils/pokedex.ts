@@ -26,6 +26,17 @@ export function findPokemonByDexNr(dexNr: number) {
   return byDexNr.get(dexNr);
 }
 
+/**
+ * The Pokémon before and after a dex number in the local index, skipping
+ * numbers the API has no entry for (e.g. #902). `null` at either end.
+ */
+export function dexNeighbours(dexNr: number): { previous: PokemonDataMin | null; next: PokemonDataMin | null } {
+  return {
+    previous: pokedex.findLast((pokemon) => pokemon.dexNr < dexNr) ?? null,
+    next: pokedex.find((pokemon) => pokemon.dexNr > dexNr) ?? null,
+  };
+}
+
 /** Looks up an English display name, e.g. "Mr. Mime", case-insensitively. */
 export function findPokemonByName(name: string) {
   return byName.get(name.toLowerCase());

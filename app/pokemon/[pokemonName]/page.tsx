@@ -11,13 +11,12 @@ import { getPokemonByName } from "@/utils/getPokemon";
 import {
   FormDisplay,
   MovesDisplay,
-  NextMonDisplay,
   PokemonDisplay,
-  PrevMonDisplay,
   StatsDisplay,
   TypeBadgesDisplay,
 } from "@/components/PokemonGroup/PokemonIdDisplays";
-import { pokemonHref } from "@/utils/pokedex";
+import { dexNeighbours, pokemonHref } from "@/utils/pokedex";
+import { DexNavigation } from "@/components/PokemonGroup/DexNavigation";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -72,9 +71,12 @@ const PokemonDetails = async ({ params }: Props) => {
     ? {}
     : pokemon.eliteCinematicMoves;
 
+  const neighbours = dexNeighbours(pokemon.dexNr);
+
   return (
-    <div className="container mx-auto p-4 justify-center flex">
-      <Card className="py-4 max-w-250">
+    <div className="container mx-auto flex max-w-250 flex-col gap-4 p-4">
+      <DexNavigation {...neighbours} label="Pokédex navigation" />
+      <Card className="py-4">
         <CardHeader>
           <div className="flex justify-between items-start">
             <div>
@@ -87,8 +89,6 @@ const PokemonDetails = async ({ params }: Props) => {
             </div>
           </div>
 
-          <NextMonDisplay pokemon={pokemon} />
-          <PrevMonDisplay pokemon={pokemon} />
         </CardHeader>
         <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
@@ -135,6 +135,7 @@ const PokemonDetails = async ({ params }: Props) => {
           </div>
         </CardContent>
       </Card>
+      <DexNavigation {...neighbours} label="Pokédex navigation, bottom of page" />
     </div>
   );
 };

@@ -2,80 +2,19 @@ import {
   AssetForm,
   Move,
   PokemonData,
-  PokemonDataMin,
   PokemonType,
 } from "@/interfaces/interfaces";
 import Image from "next/image";
-import Link from "next/link";
 import { Badge } from "@/components/shadcn/badge";
 import { Progress } from "@/components/shadcn/progress";
-import { Avatar, AvatarImage } from "@/components/shadcn/avatar";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/shadcn/tooltip";
-import { getPkmnImgUrl } from "@/utils/getPkmnImgUrl";
 import { weServTransformURL } from "@/utils/weServTransform";
 import { pokemonTypeColorMap } from "@/utils/maps";
-import { pokedex, pokemonHref } from "@/utils/pokedex";
 import { FormsPopout } from "./PokemonPopout";
-
-const NeighbourLink = ({
-  label,
-  neighbour,
-}: {
-  label: string;
-  neighbour: PokemonDataMin;
-}) => {
-  return (
-    <div className="flex flex-row items-center gap-2">
-      <p className="text-xs">{label}</p>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Link
-            href={pokemonHref(neighbour.id)}
-            aria-label={neighbour.name}
-            className="transition-transform duration-200 hover:scale-110"
-          >
-            <Avatar className="size-10">
-              <AvatarImage
-                src={weServTransformURL(getPkmnImgUrl(neighbour.dexNr), "pokedexImage")}
-                alt=""
-                className="object-scale-down"
-              />
-            </Avatar>
-          </Link>
-        </TooltipTrigger>
-        <TooltipContent>
-          <p>{neighbour.name}</p>
-        </TooltipContent>
-      </Tooltip>
-    </div>
-  );
-};
-
-// Neighbours come from the local index, so gaps in the API (e.g. #902) are skipped.
-export const NextMonDisplay = ({ pokemon }: { pokemon: PokemonData }) => {
-  const next = pokedex.find((entry) => entry.dexNr > pokemon.dexNr);
-  if (!next) return null;
-
-  const isEvolution = pokemon.evolutions?.some((evo) => evo.id === next.id);
-
-  return (
-    <NeighbourLink
-      label={isEvolution ? "Evolves into:" : "Next Pokemon:"}
-      neighbour={next}
-    />
-  );
-};
-
-export const PrevMonDisplay = ({ pokemon }: { pokemon: PokemonData }) => {
-  const previous = pokedex.findLast((entry) => entry.dexNr < pokemon.dexNr);
-  if (!previous) return null;
-
-  return <NeighbourLink label="Previous Pokemon:" neighbour={previous} />;
-};
 
 export const StatsDisplay = ({ pokemon }: { pokemon: PokemonData }) => {
   return (

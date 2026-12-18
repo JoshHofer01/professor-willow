@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import {
   dexFromImageUrl,
+  dexNeighbours,
   findPokemonByDexNr,
   findPokemonById,
   isPokemonSlug,
@@ -174,5 +175,31 @@ describe("pokedexHrefForName with an image", () => {
 
   it("still has no link when neither identifies the Pokémon", () => {
     expect(pokedexHrefForName("Missingno", "https://example.test/missingno.png")).toBeNull();
+  });
+});
+
+describe("dexNeighbours", () => {
+  const names = (dexNr: number) => {
+    const { previous, next } = dexNeighbours(dexNr);
+    return [previous?.name ?? null, next?.name ?? null];
+  };
+
+  it("finds the Pokémon either side", () => {
+    expect(names(6)).toEqual(["Charmeleon", "Squirtle"]);
+  });
+
+  it("has no previous Pokémon before #1", () => {
+    expect(names(1)).toEqual([null, "Ivysaur"]);
+  });
+
+  it("has no next Pokémon after the last one", () => {
+    const last = pokedex[pokedex.length - 1];
+    expect(dexNeighbours(last.dexNr).next).toBeNull();
+  });
+
+  it("skips numbers the index has no entry for: #901 ↔ #903", () => {
+    expect(findPokemonByDexNr(902)).toBeUndefined();
+    expect(dexNeighbours(901).next?.id).toBe("SNEASLER");
+    expect(dexNeighbours(903).previous?.id).toBe("URSALUNA");
   });
 });
