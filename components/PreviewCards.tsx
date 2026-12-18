@@ -38,14 +38,15 @@ export const TYPE_HEX: Record<string, string> = {
 /** Light badges get dark text so they stay readable. */
 const DARK_TEXT = new Set(["Electric", "Ice", "Flying", "Fairy", "Grass", "Bug", "Ground", "Normal"]);
 
-function TypeBadge({ type, suffix = "" }: { type: string; suffix?: string }) {
+function TypeBadge({ type, suffix = "", fontSize = 30 }: { type: string; suffix?: string; fontSize?: number }) {
   return (
     <div
       style={{
         display: "flex",
-        padding: "6px 18px",
+        padding: "6px 16px",
         borderRadius: 12,
-        fontSize: 30,
+        fontSize,
+        whiteSpace: "nowrap",
         background: TYPE_HEX[type] ?? "#9ca3af",
         color: DARK_TEXT.has(type) ? "#111827" : "#ffffff",
       }}
@@ -57,9 +58,9 @@ function TypeBadge({ type, suffix = "" }: { type: string; suffix?: string }) {
 
 function Brand() {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 28, color: COLORS.muted }}>
-      <div style={{ display: "flex", width: 14, height: 14, borderRadius: 7, background: COLORS.lime }} />
-      <div style={{ display: "flex" }}>professorwillow.me · Pokémon GO companion</div>
+    <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 24, color: COLORS.muted }}>
+      <div style={{ display: "flex", width: 12, height: 12, borderRadius: 6, background: COLORS.lime }} />
+      <div style={{ display: "flex", whiteSpace: "nowrap" }}>professorwillow.me · Pokémon GO companion</div>
     </div>
   );
 }
@@ -81,7 +82,7 @@ export function PokemonPreview({ card, art }: { card: PokemonCard; art: string |
       <div
         style={{
           display: "flex",
-          width: 460,
+          width: 420,
           height: 534,
           alignItems: "center",
           justifyContent: "center",
@@ -90,7 +91,7 @@ export function PokemonPreview({ card, art }: { card: PokemonCard; art: string |
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- Satori renders a plain <img>; next/image can't run here. */}
-        {art && <img src={art} alt="" width={420} height={420} style={{ width: 420, height: 420, objectFit: "contain" }} />}
+        {art && <img src={art} alt="" width={380} height={380} style={{ width: 380, height: 380, objectFit: "contain" }} />}
       </div>
       <div style={{ display: "flex", flexDirection: "column", flex: 1, justifyContent: "space-between" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
@@ -103,15 +104,17 @@ export function PokemonPreview({ card, art }: { card: PokemonCard; art: string |
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          <div style={{ display: "flex", fontSize: 34, color: COLORS.cyan }}>
-            {`Hundo CP ${card.raidCp.max} · ${card.boostedCp.max} weather boosted`}
+          <div style={{ display: "flex", fontSize: 32, color: COLORS.cyan, whiteSpace: "nowrap" }}>
+            {`Hundo CP ${card.raidCp.max} · ${card.boostedCp.max} boosted`}
           </div>
           {card.weakTo.length > 0 && (
-            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-              <div style={{ display: "flex", fontSize: 30, color: COLORS.muted }}>Weak to</div>
-              {card.weakTo.map(({ type, multiplier }) => (
-                <TypeBadge key={type} type={type} suffix={` ×${formatMultiplier(multiplier)}`} />
-              ))}
+            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              <div style={{ display: "flex", fontSize: 24, color: COLORS.muted }}>Weak to</div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+                {card.weakTo.map(({ type, multiplier }) => (
+                  <TypeBadge key={type} type={type} suffix={` ×${formatMultiplier(multiplier)}`} fontSize={26} />
+                ))}
+              </div>
             </div>
           )}
         </div>
