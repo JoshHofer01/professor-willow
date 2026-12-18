@@ -1,7 +1,6 @@
 import {
   Move,
   PokemonData,
-  PokemonType,
 } from "@/interfaces/interfaces";
 import Image from "next/image";
 import { Badge } from "@/components/shadcn/badge";
@@ -160,24 +159,6 @@ export const MovesDisplay = ({
 export const PokemonTypeBadge = ({ type }: { type: string }) => {
   const color = pokemonTypeColorMap[type] ?? "bg-gray-400";
   return <Badge className={`${color} text-white rounded-md`}>{type}</Badge>;
-};
-
-export const TypeBadgesDisplay = ({
-  primary,
-  secondary,
-}: {
-  primary: PokemonType;
-  secondary?: PokemonType;
-}) => {
-  return (
-    <div className="flex flex-row gap-2">
-      <h3 className="text-lg font-semibold p-1">Type:</h3>
-      <div className="flex space-x-2 mt-2">
-        <PokemonTypeBadge type={primary.names.English} />
-        {secondary && <PokemonTypeBadge type={secondary.names.English} />}
-      </div>
-    </div>
-  );
 };
 
 /** "MEGA_X" → "Mega Charizard X"; "GIGANTAMAX" → "Gigantamax Charizard". */

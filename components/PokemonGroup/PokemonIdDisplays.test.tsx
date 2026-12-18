@@ -7,7 +7,6 @@ import {
   formLabel,
   PokemonTypeBadge,
   StatsDisplay,
-  TypeBadgesDisplay,
 } from "./PokemonIdDisplays";
 
 const type = (english: string): PokemonType => ({
@@ -71,7 +70,7 @@ describe("StatsDisplay", () => {
   });
 });
 
-describe("PokemonTypeBadge / TypeBadgesDisplay", () => {
+describe("PokemonTypeBadge", () => {
   it("colours a type badge by type", () => {
     render(<PokemonTypeBadge type="Fire" />);
     expect(screen.getByText("Fire")).toHaveClass("bg-red-500");
@@ -82,16 +81,6 @@ describe("PokemonTypeBadge / TypeBadgesDisplay", () => {
     expect(screen.getByText("Shadow")).toHaveClass("bg-gray-400");
   });
 
-  it("shows one badge for a single-type Pokémon", () => {
-    render(<TypeBadgesDisplay primary={type("Fire")} />);
-    expect(document.querySelectorAll("[data-slot=badge]")).toHaveLength(1);
-  });
-
-  it("shows both badges for a dual-type Pokémon", () => {
-    render(<TypeBadgesDisplay primary={type("Grass")} secondary={type("Poison")} />);
-    expect(screen.getByText("Grass")).toBeInTheDocument();
-    expect(screen.getByText("Poison")).toBeInTheDocument();
-  });
 });
 
 describe("MovesDisplay", () => {

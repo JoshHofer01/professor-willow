@@ -7,7 +7,9 @@ import { LeakDuckEvent } from "@/interfaces/interfaces";
 import {
   LEAK_DUCK_EVENTS_URL,
   boostWindows,
+  findLeakDuckEvent,
   getLeakDuckEvents,
+  normalizeEventUrl,
   namesInLine,
   shinyBoostsFromLeakDuck,
 } from "./leakDuck";
@@ -303,5 +305,37 @@ describe("shinyBoostsFromLeakDuck", () => {
       makeLeakDuckEvent({ category: "Community Day", details: { spawns: "oops" as never } }),
     ];
     expect(shinyBoostsFromLeakDuck(broken)).toEqual([]);
+  });
+});
+
+describe("findLeakDuckEvent", () => {
+  it("finds the leak-duck entry for a ScrapedDuck event by its LeekDuck URL", () => {
+    // ScrapedDuck's link and leak-duck's article_url point at the same LeekDuck page.
+    const found = findLeakDuckEvent("https://leekduck.com/events/december-communityday2026/", allEvents);
+    expect(found?.title).toBe("December Community Day 2026");
+  });
+
+  it("ignores case and a missing trailing slash", () => {
+    expect(findLeakDuckEvent("https://LeekDuck.com/events/december-communityday2026", allEvents)?.title).toBe(
+      "December Community Day 2026",
+    );
+  });
+
+  it("is null for an event leak-duck doesn't have, or during an outage", () => {
+    expect(findLeakDuckEvent("https://leekduck.com/events/not-there/", allEvents)).toBeNull();
+    expect(findLeakDuckEvent("https://leekduck.com/events/december-communityday2026/", null)).toBeNull();
+  });
+
+  it("skips malformed entries", () => {
+    const events = [{ title: "Broken" }, ...allEvents] as LeakDuckEvent[];
+    expect(findLeakDuckEvent("https://leekduck.com/events/december-communityday2026/", events)?.title).toBe(
+      "December Community Day 2026",
+    );
+  });
+});
+
+describe("normalizeEventUrl", () => {
+  it("lowercases and drops trailing slashes", () => {
+    expect(normalizeEventUrl(" https://LeekDuck.com/events/X// ")).toBe("https://leekduck.com/events/x");
   });
 });
