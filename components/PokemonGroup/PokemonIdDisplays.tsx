@@ -1,5 +1,4 @@
 import {
-  AssetForm,
   Move,
   PokemonData,
   PokemonType,
@@ -14,7 +13,6 @@ import {
 } from "@/components/shadcn/tooltip";
 import { weServTransformURL } from "@/utils/weServTransform";
 import { pokemonTypeColorMap } from "@/utils/maps";
-import { FormsPopout } from "./PokemonPopout";
 
 export const StatsDisplay = ({ pokemon }: { pokemon: PokemonData }) => {
   return (
@@ -182,55 +180,9 @@ export const TypeBadgesDisplay = ({
   );
 };
 
-const FORM_LABELS = { MEGA: "Mega", GIGANTAMAX: "Gigantamax" } as const;
-
 /** "MEGA_X" → "Mega Charizard X"; "GIGANTAMAX" → "Gigantamax Charizard". */
 export function formLabel(form: string, name: string) {
   const [kind, variant] = form.split("_");
   const prefix = kind === "MEGA" ? "Mega" : kind === "GIGANTAMAX" ? "Gigantamax" : kind;
   return [prefix, name, variant].filter(Boolean).join(" ");
 }
-
-/**
- * A Mega or Gigantamax badge that opens that form's regular and shiny
- * images. Mega covers every Mega form (Charizard has MEGA_X and MEGA_Y).
- */
-export const FormDisplay = ({
-  name,
-  assets,
-  formType,
-}: {
-  name: string;
-  assets: AssetForm[];
-  formType: keyof typeof FORM_LABELS;
-}) => {
-  const seen = new Set<string>();
-  const forms = assets.filter((asset) => {
-    const matches = asset.form === formType || (formType === "MEGA" && asset.form?.startsWith("MEGA_"));
-    if (!matches || seen.has(asset.form) || asset.costume) return false;
-    seen.add(asset.form);
-    return true;
-  });
-
-  if (forms.length === 0) return null;
-  const title = `${FORM_LABELS[formType]} ${name}`;
-
-  return (
-    <FormsPopout
-      title={title}
-      forms={forms.map((form) => ({
-        label: formLabel(form.form, name),
-        image: form.image,
-        shinyImage: form.shinyImage,
-      }))}
-    >
-      <button
-        type="button"
-        aria-label={`View ${title}`}
-        className="rounded-md p-1 transition-transform hover:scale-110 hover:cursor-pointer focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
-      >
-        <Image src={`/${formType}.png`} alt="" width={50} height={50} />
-      </button>
-    </FormsPopout>
-  );
-};

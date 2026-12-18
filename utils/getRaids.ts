@@ -86,6 +86,25 @@ export async function getMaxBattles() {
   return null;
 }
 
+export type MaxBattles = NonNullable<Awaited<ReturnType<typeof getMaxBattles>>>;
+
+/** Every boss in the current Max Battles, all tiers. */
+export function maxBattleBosses(maxBattles: MaxBattles): BattlePokemon[] {
+  return [maxBattles.tier1, maxBattles.tier2, maxBattles.tier3, maxBattles.tier4, maxBattles.tier5, maxBattles.tier6].flat();
+}
+
+/**
+ * Whether a species' Gigantamax form is in Max Battles right now, or `null`
+ * when the feed is down. Bosses have no form field, so a Gigantamax boss is
+ * told from a Dynamax one of the same species by its name.
+ */
+export function isGigantamaxInMaxBattles(pokemonId: string, maxBattles: MaxBattles | null): boolean | null {
+  if (!maxBattles) return null;
+  return maxBattleBosses(maxBattles).some(
+    (boss) => boss.id.toUpperCase() === pokemonId.toUpperCase() && /gigantamax/i.test(boss.names?.English ?? ""),
+  );
+}
+
 /** Sets `shadow` and swaps in sprites from the local index when it knows the boss. */
 function withLocalAssets<T extends RaidPokemon | BattlePokemon>(boss: T, shadow: boolean): T {
   const pokemon = findPokemonById(boss.id);

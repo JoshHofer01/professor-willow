@@ -5,7 +5,7 @@ import maxBattlesFixture from "@/test/fixtures/maxbattles.json";
 import raidFixture from "@/test/fixtures/raidboss.json";
 import { json, mockFetch } from "@/test/mockFetch";
 import { getPkmnImgUrl } from "./getPkmnImgUrl";
-import { getMaxBattles, getRaids } from "./getRaids";
+import { getMaxBattles, getRaids, isGigantamaxInMaxBattles, maxBattleBosses, type MaxBattles } from "./getRaids";
 
 const RAIDS_URL = "https://pokemon-go-api.github.io/pokemon-go-api/api/raidboss.json";
 const MAX_URL = "https://pokemon-go-api.github.io/pokemon-go-api/api/maxbattles.json";
@@ -149,5 +149,35 @@ describe("getMaxBattles", () => {
     mockFetch({ [MAX_URL]: new TypeError("fetch failed") });
     await expect(getMaxBattles()).resolves.toBeNull();
     expect(Sentry.captureException).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("isGigantamaxInMaxBattles", () => {
+  const boss = (id: string, english: string) =>
+    ({ id, names: { English: english }, assets: { image: "", shinyImage: "" }, level: 6, shiny: false, types: [], cpRange: [0, 0], shadow: false }) as MaxBattles["tier1"][number];
+  const battles = (bosses: Partial<Record<"tier1" | "tier3" | "tier6", MaxBattles["tier1"]>>): MaxBattles => ({
+    tier1: [], tier2: [], tier3: [], tier4: [], tier5: [], tier6: [], maxBattleCount: 0, ...bosses,
+  });
+
+  it("is true when the species' Gigantamax form is a boss", () => {
+    expect(isGigantamaxInMaxBattles("CHARIZARD", battles({ tier6: [boss("CHARIZARD", "Gigantamax Charizard")] }))).toBe(true);
+  });
+
+  it("is false for a Dynamax boss of the same species", () => {
+    expect(isGigantamaxInMaxBattles("CHARIZARD", battles({ tier3: [boss("CHARIZARD", "Charizard")] }))).toBe(false);
+  });
+
+  it("is false for another species' Gigantamax form", () => {
+    expect(isGigantamaxInMaxBattles("CHARIZARD", battles({ tier6: [boss("VENUSAUR", "Gigantamax Venusaur")] }))).toBe(false);
+  });
+
+  it("is null when the Max Battle feed is down, so nothing is guessed", () => {
+    expect(isGigantamaxInMaxBattles("CHARIZARD", null)).toBeNull();
+  });
+
+  it("lists bosses from every tier", () => {
+    expect(
+      maxBattleBosses(battles({ tier1: [boss("A", "A")], tier6: [boss("B", "B")] })).map((b) => b.id),
+    ).toEqual(["A", "B"]);
   });
 });

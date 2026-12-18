@@ -9,7 +9,6 @@ import {
 import { Separator } from "@/components/shadcn/separator";
 import { getPokemonByName } from "@/utils/getPokemon";
 import {
-  FormDisplay,
   MovesDisplay,
   PokemonDisplay,
   StatsDisplay,
@@ -17,6 +16,8 @@ import {
 } from "@/components/PokemonGroup/PokemonIdDisplays";
 import { dexNeighbours, pokemonHref } from "@/utils/pokedex";
 import { DexNavigation } from "@/components/PokemonGroup/DexNavigation";
+import { MegaGigantamaxForms } from "@/components/PokemonGroup/MegaGigantamaxForms";
+import { getMaxBattles, isGigantamaxInMaxBattles } from "@/utils/getRaids";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -72,6 +73,7 @@ const PokemonDetails = async ({ params }: Props) => {
     : pokemon.eliteCinematicMoves;
 
   const neighbours = dexNeighbours(pokemon.dexNr);
+  const maxBattles = await getMaxBattles();
 
   return (
     <div className="container mx-auto flex max-w-250 flex-col gap-4 p-4">
@@ -93,18 +95,6 @@ const PokemonDetails = async ({ params }: Props) => {
         <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
             <PokemonDisplay pokemon={pokemon} />
-            <div className="flex flex-row justify-center md:mt-6">
-              <FormDisplay
-                name={pokemon.names.English}
-                assets={pokemon.assetForms}
-                formType="GIGANTAMAX"
-              />
-              <FormDisplay
-                name={pokemon.names.English}
-                assets={pokemon.assetForms}
-                formType="MEGA"
-              />
-            </div>
           </div>
           <div className="md:col-span-2">
             {pokemon?.secondaryType ? (
@@ -135,6 +125,10 @@ const PokemonDetails = async ({ params }: Props) => {
           </div>
         </CardContent>
       </Card>
+      <MegaGigantamaxForms
+        pokemon={pokemon}
+        gigantamaxInMaxBattles={isGigantamaxInMaxBattles(pokemon.id, maxBattles)}
+      />
       <DexNavigation {...neighbours} label="Pokédex navigation, bottom of page" />
     </div>
   );
