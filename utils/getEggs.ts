@@ -36,6 +36,6 @@ export async function getEggs(): Promise<EggGroup[] | null> {
     eggs
       .filter((egg) => egg && typeof egg.eggType === "string")
       // Linked here, on the server, so the Pokédex index isn't sent to the browser.
-      .map((egg) => ({ ...egg, href: pokedexHrefForName(egg.name) })),
+      .map((egg) => ({ ...egg, href: pokedexHrefForName(egg.name, egg.image) })),
   );
 }

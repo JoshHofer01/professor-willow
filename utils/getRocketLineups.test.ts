@@ -45,6 +45,23 @@ describe("getRocketLineups", () => {
     expect(grimer.href).toBe("/pokemon/grimer");
   });
 
+  it("links names only the image identifies, using the feed's image", async () => {
+    const pokemon = {
+      name: "Holiday Attire Dedenne",
+      image: "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm702.cWINTER_2024.icon.png",
+      types: ["electric", "fairy"],
+      isEncounter: true,
+      canBeShiny: false,
+    };
+    mockFetch({
+      [ROCKET_URL]: json([
+        { name: "Cliff", title: "Team GO Rocket Leader", type: "", firstPokemon: [pokemon], secondPokemon: [], thirdPokemon: [] },
+      ]),
+    });
+    const result = await getRocketLineups();
+    expect(result!.leaders[0].firstPokemon[0].href).toBe("/pokemon/dedenne");
+  });
+
   it("fills in missing slots instead of failing", async () => {
     mockFetch({ [ROCKET_URL]: json([{ name: "Arlo", title: "Team GO Rocket Leader", type: "" }]) });
     const result = await getRocketLineups();

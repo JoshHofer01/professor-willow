@@ -14,7 +14,7 @@ export function encounters(lineup: RocketLineup): RocketPokemon[] {
 
 /** Adds Pokédex links on the server, so the index isn't sent to the browser. */
 function withHrefs(pokemon: RocketPokemon[] | undefined): RocketPokemon[] {
-  return (pokemon ?? []).map((p) => ({ ...p, href: pokedexHrefForName(p.name) }));
+  return (pokemon ?? []).map((p) => ({ ...p, href: pokedexHrefForName(p.name, p.image) }));
 }
 
 /**

@@ -52,6 +52,18 @@ describe("getResearch", () => {
     expect(hrefs).toContainEqual(["Lapras", "/pokemon/lapras"]);
   });
 
+  it("links rewards only the image identifies, using the feed's image", async () => {
+    const reward = {
+      name: "Spinda 6",
+      image: "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_327_00.png",
+      canBeShiny: false,
+      combatPower: { min: 1, max: 2 },
+    };
+    mockFetch(feeds(json([{ text: "Catch 5 Pokémon", type: "catch", rewards: [reward] }])));
+    const result = await getResearch();
+    expect(result!.research[0].rewards[0].href).toBe("/pokemon/spinda");
+  });
+
   it("returns null and reports a non-OK response", async () => {
     mockFetch(feeds(new Response("nope", { status: 500 })));
     await expect(getResearch()).resolves.toBeNull();
