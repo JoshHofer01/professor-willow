@@ -3,7 +3,7 @@ import * as Sentry from "@sentry/nextjs";
 import { describe, expect, it } from "vitest";
 import { makeEvent } from "@/test/fixtures/events";
 import { json, mockFetch } from "@/test/mockFetch";
-import { fetchEvents, getEvents } from "./getEvents";
+import { fetchEvents, findEvent, getEvents } from "./getEvents";
 
 const EVENTS_URL =
   "https://raw.githubusercontent.com/bigfoott/ScrapedDuck/data/events.json";
@@ -70,5 +70,22 @@ describe("fetchEvents", () => {
   ])("resolves to null on %s", async (_, response) => {
     mockFetch({ [EVENTS_URL]: response });
     await expect(fetchEvents()).resolves.toBeNull();
+  });
+});
+
+describe("findEvent", () => {
+  it("finds an event by id", async () => {
+    mockFetch({ [EVENTS_URL]: json([makeEvent({ eventID: "a" }), makeEvent({ eventID: "b" })]) });
+    expect((await findEvent("b"))?.eventID).toBe("b");
+  });
+
+  it("is null for an id the feed doesn't have", async () => {
+    mockFetch({ [EVENTS_URL]: json([makeEvent({ eventID: "a" })]) });
+    await expect(findEvent("nope")).resolves.toBeNull();
+  });
+
+  it("throws during an outage instead of calling the event missing", async () => {
+    mockFetch({ [EVENTS_URL]: new TypeError("fetch failed") });
+    await expect(findEvent("a")).rejects.toThrow("Events feed unavailable");
   });
 });

@@ -163,6 +163,15 @@ describe("/pokemon/[pokemonName]", () => {
     expect(metadata.openGraph?.description).toBe(metadata.description);
   });
 
+  it("asks for a large preview card and leaves the image to opengraph-image", async () => {
+    mockFetch({ [`${API}/CHARIZARD.json`]: json(charizard) });
+    const metadata = await generateMetadata(params("charizard"));
+    expect(metadata.twitter).toMatchObject({ card: "summary_large_image", title: "Charizard | ProfessorWillow" });
+    // Setting images here would override the generated image.
+    expect(metadata.openGraph?.images).toBeUndefined();
+    expect(metadata.twitter?.images).toBeUndefined();
+  });
+
   it("uses the lowercase slug as the canonical Open Graph URL", async () => {
     mockFetch({ [`${API}/MR_MIME.json`]: json(mrMime) });
     const metadata = await generateMetadata(params("MR_MIME"));

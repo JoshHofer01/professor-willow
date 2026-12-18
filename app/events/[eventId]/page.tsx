@@ -1,6 +1,6 @@
 import EventDetails from "@/components/EventsGroup/EventDetails";
 import { eventContent, metaDescription } from "@/utils/eventContent";
-import { fetchEvents } from "@/utils/getEvents";
+import { findEvent } from "@/utils/getEvents";
 import { getLeakDuckEvents } from "@/utils/leakDuck";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -15,17 +15,6 @@ export const revalidate = 180;
 
 export async function generateStaticParams() {
   return [];
-}
-
-/**
- * The event with this id, or `null` if the feed doesn't have it. Throws
- * when the feed is down, so an outage never looks like a missing event:
- * Next.js keeps serving the last good page instead.
- */
-async function findEvent(eventId: string) {
-  const events = await fetchEvents();
-  if (!events) throw new Error("Events feed unavailable");
-  return events.find((e) => e.eventID === eventId) ?? null;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -50,6 +39,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "website",
       url: `https://professorwillow.me/events/${event.eventID}`,
     },
+    // No images here: they would override the generated opengraph-image,
+    // which X also falls back to.
+    twitter: { card: "summary_large_image", title: `${event.name} | ProfessorWillow`, description },
   };
 }
 

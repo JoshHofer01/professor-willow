@@ -97,6 +97,14 @@ describe("/events/[eventId]", () => {
     expect(metadata.openGraph?.description).toBe(metadata.description);
   });
 
+  it("asks for a large preview card and leaves the image to opengraph-image", async () => {
+    mockFetch(feeds([communityDay]));
+    const metadata = await generateMetadata(params(communityDay.eventID));
+    expect(metadata.twitter).toMatchObject({ card: "summary_large_image", title: "December Community Day 2026 | ProfessorWillow" });
+    expect(metadata.openGraph?.images).toBeUndefined();
+    expect(metadata.twitter?.images).toBeUndefined();
+  });
+
   it("falls back to a generic description without leak-duck", async () => {
     mockFetch(feeds([event]));
     const metadata = await generateMetadata(params(event.eventID));

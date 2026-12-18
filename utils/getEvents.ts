@@ -26,3 +26,14 @@ export async function fetchEvents(): Promise<GameEvent[] | null> {
 export async function getEvents(): Promise<GameEvent[]> {
   return (await fetchEvents()) ?? [];
 }
+
+/**
+ * The event with this id, or `null` if the feed doesn't have it. Throws
+ * when the feed is down, so an outage never looks like a missing event:
+ * Next.js keeps serving the last good page or image instead.
+ */
+export async function findEvent(eventId: string): Promise<GameEvent | null> {
+  const events = await fetchEvents();
+  if (!events) throw new Error("Events feed unavailable");
+  return events.find((event) => event.eventID === eventId) ?? null;
+}

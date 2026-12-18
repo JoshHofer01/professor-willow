@@ -57,6 +57,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "website",
       url: `https://professorwillow.me${pokemonHref(pokemonName)}`,
     },
+    // No images here: they would override the generated opengraph-image,
+    // which X also falls back to.
+    twitter: { card: "summary_large_image", title: `${name} | ProfessorWillow`, description },
   };
 }
 
