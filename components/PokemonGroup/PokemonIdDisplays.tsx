@@ -69,7 +69,7 @@ const StatRow = ({
 
 export const PokemonDisplay = ({ pokemon }: { pokemon: PokemonData }) => {
   return (
-    <div className="md:col-span-1 flex flex-row md:flex-col items-center justify-center space-y-4 mt-4 gap-x-4 gap-y-2">
+    <div className="flex flex-row items-center justify-center gap-4">
       <Tooltip>
         <TooltipTrigger asChild>
           <Image
