@@ -45,7 +45,7 @@ export async function getResearch() {
       rewards: (task.rewards ?? []).map((reward) => ({
         ...reward,
         canBeShiny: rewardCanBeShiny(reward, releasedShinies, shinyHatches),
-        href: pokedexHrefForName(reward.name),
+        href: pokedexHrefForName(reward.name, reward.image),
       })),
     })),
   };

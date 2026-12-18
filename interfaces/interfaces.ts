@@ -71,7 +71,9 @@ export interface PokemonData {
   regionForms?: Record<string, PokemonData>;
   evolutions?: Evolution[];
   hasMegaEvolution?: boolean;
-  megaEvolutions?: Record<string, MegaEvolution>;
+  /** The API sends [] when there are none. */
+  megaEvolutions?: Record<string, MegaEvolution> | [];
+  hasGigantamaxEvolution?: boolean;
 }
 
 /* Supporting / reusable types */
@@ -149,7 +151,7 @@ export interface Evolution {
   id: string;
   formId?: string;
   candies?: number;
-  item?: EvolutionItem;
+  item?: EvolutionItem | null;
   quests?: EvolutionQuest[];
 }
 
@@ -159,7 +161,10 @@ export interface MegaEvolution {
   stats: Stats;
   primaryType: PokemonType;
   secondaryType?: PokemonType | null;
-  assets: Assets;
+  /** Mega Energy for the first Mega Evolution, e.g. 200. */
+  energyCost?: number;
+  /** pokemon-go-api's Mega art (some, e.g. Mega Skarmory, are the regular sprite); may be missing for a new Mega. */
+  assets?: Assets | null;
 }
 
 export interface BattleResult {

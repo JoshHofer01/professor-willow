@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { getEvents } from '@/utils/getEvents'
-
-const SITE = 'https://professorwillow.me'
+import { pokedex, pokemonHref } from '@/utils/pokedex'
+import { SITE_URL as SITE } from '@/utils/site'
 
 const routes: { path: string; priority: number }[] = [
   { path: '', priority: 1 },
@@ -35,6 +35,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified,
       changeFrequency: 'daily' as const,
       priority: 0.5,
+    })),
+    // Every Pokédex page. No lastModified: marking all 1,000+ as changed on
+    // every rebuild would teach search engines to ignore the field.
+    ...pokedex.map((pokemon) => ({
+      url: `${SITE}${pokemonHref(pokemon.id)}`,
+      changeFrequency: 'daily' as const,
+      priority: 0.6,
     })),
   ]
 }

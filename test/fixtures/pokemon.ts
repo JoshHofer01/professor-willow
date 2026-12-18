@@ -5,8 +5,3 @@ import bulbasaur from "./pokemon-bulbasaur.json";
 export function makePokemon(overrides: Partial<PokemonData> = {}): PokemonData {
   return { ...(bulbasaur as unknown as PokemonData), ...overrides };
 }
-
-/** Minimal API Pokémon for neighbour lookups. */
-export function neighbour(dexNr: number, id: string, english: string) {
-  return makePokemon({ dexNr, id, names: { English: english }, evolutions: [] });
-}

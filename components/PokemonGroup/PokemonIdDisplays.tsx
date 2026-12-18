@@ -1,81 +1,17 @@
 import {
-  AssetForm,
   Move,
   PokemonData,
-  PokemonDataMin,
-  PokemonType,
 } from "@/interfaces/interfaces";
 import Image from "next/image";
-import Link from "next/link";
 import { Badge } from "@/components/shadcn/badge";
 import { Progress } from "@/components/shadcn/progress";
-import { Avatar, AvatarImage } from "@/components/shadcn/avatar";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/shadcn/tooltip";
-import { getPkmnImgUrl } from "@/utils/getPkmnImgUrl";
 import { weServTransformURL } from "@/utils/weServTransform";
 import { pokemonTypeColorMap } from "@/utils/maps";
-import { pokedex, pokemonHref } from "@/utils/pokedex";
-import { FormsPopout } from "./PokemonPopout";
-
-const NeighbourLink = ({
-  label,
-  neighbour,
-}: {
-  label: string;
-  neighbour: PokemonDataMin;
-}) => {
-  return (
-    <div className="flex flex-row items-center gap-2">
-      <p className="text-xs">{label}</p>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Link
-            href={pokemonHref(neighbour.id)}
-            aria-label={neighbour.name}
-            className="transition-transform duration-200 hover:scale-110"
-          >
-            <Avatar className="size-10">
-              <AvatarImage
-                src={weServTransformURL(getPkmnImgUrl(neighbour.dexNr), "pokedexImage")}
-                alt=""
-                className="object-scale-down"
-              />
-            </Avatar>
-          </Link>
-        </TooltipTrigger>
-        <TooltipContent>
-          <p>{neighbour.name}</p>
-        </TooltipContent>
-      </Tooltip>
-    </div>
-  );
-};
-
-// Neighbours come from the local index, so gaps in the API (e.g. #902) are skipped.
-export const NextMonDisplay = ({ pokemon }: { pokemon: PokemonData }) => {
-  const next = pokedex.find((entry) => entry.dexNr > pokemon.dexNr);
-  if (!next) return null;
-
-  const isEvolution = pokemon.evolutions?.some((evo) => evo.id === next.id);
-
-  return (
-    <NeighbourLink
-      label={isEvolution ? "Evolves into:" : "Next Pokemon:"}
-      neighbour={next}
-    />
-  );
-};
-
-export const PrevMonDisplay = ({ pokemon }: { pokemon: PokemonData }) => {
-  const previous = pokedex.findLast((entry) => entry.dexNr < pokemon.dexNr);
-  if (!previous) return null;
-
-  return <NeighbourLink label="Previous Pokemon:" neighbour={previous} />;
-};
 
 export const StatsDisplay = ({ pokemon }: { pokemon: PokemonData }) => {
   return (
@@ -133,7 +69,7 @@ const StatRow = ({
 
 export const PokemonDisplay = ({ pokemon }: { pokemon: PokemonData }) => {
   return (
-    <div className="md:col-span-1 flex flex-row md:flex-col items-center justify-center space-y-4 mt-4 gap-x-4 gap-y-2">
+    <div className="flex flex-row items-center justify-center gap-4">
       <Tooltip>
         <TooltipTrigger asChild>
           <Image
@@ -225,73 +161,9 @@ export const PokemonTypeBadge = ({ type }: { type: string }) => {
   return <Badge className={`${color} text-white rounded-md`}>{type}</Badge>;
 };
 
-export const TypeBadgesDisplay = ({
-  primary,
-  secondary,
-}: {
-  primary: PokemonType;
-  secondary?: PokemonType;
-}) => {
-  return (
-    <div className="flex flex-row gap-2">
-      <h3 className="text-lg font-semibold p-1">Type:</h3>
-      <div className="flex space-x-2 mt-2">
-        <PokemonTypeBadge type={primary.names.English} />
-        {secondary && <PokemonTypeBadge type={secondary.names.English} />}
-      </div>
-    </div>
-  );
-};
-
-const FORM_LABELS = { MEGA: "Mega", GIGANTAMAX: "Gigantamax" } as const;
-
 /** "MEGA_X" → "Mega Charizard X"; "GIGANTAMAX" → "Gigantamax Charizard". */
 export function formLabel(form: string, name: string) {
   const [kind, variant] = form.split("_");
   const prefix = kind === "MEGA" ? "Mega" : kind === "GIGANTAMAX" ? "Gigantamax" : kind;
   return [prefix, name, variant].filter(Boolean).join(" ");
 }
-
-/**
- * A Mega or Gigantamax badge that opens that form's regular and shiny
- * images. Mega covers every Mega form (Charizard has MEGA_X and MEGA_Y).
- */
-export const FormDisplay = ({
-  name,
-  assets,
-  formType,
-}: {
-  name: string;
-  assets: AssetForm[];
-  formType: keyof typeof FORM_LABELS;
-}) => {
-  const seen = new Set<string>();
-  const forms = assets.filter((asset) => {
-    const matches = asset.form === formType || (formType === "MEGA" && asset.form?.startsWith("MEGA_"));
-    if (!matches || seen.has(asset.form) || asset.costume) return false;
-    seen.add(asset.form);
-    return true;
-  });
-
-  if (forms.length === 0) return null;
-  const title = `${FORM_LABELS[formType]} ${name}`;
-
-  return (
-    <FormsPopout
-      title={title}
-      forms={forms.map((form) => ({
-        label: formLabel(form.form, name),
-        image: form.image,
-        shinyImage: form.shinyImage,
-      }))}
-    >
-      <button
-        type="button"
-        aria-label={`View ${title}`}
-        className="rounded-md p-1 transition-transform hover:scale-110 hover:cursor-pointer focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
-      >
-        <Image src={`/${formType}.png`} alt="" width={50} height={50} />
-      </button>
-    </FormsPopout>
-  );
-};

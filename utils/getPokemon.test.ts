@@ -10,10 +10,12 @@ import { getPokemonByName } from "./getPokemon";
 const API = "https://pokemon-go-api.github.io/pokemon-go-api/api/pokedex";
 
 describe("getPokemonByName", () => {
-  it("requests the uppercased name endpoint", async () => {
+  it("requests the uppercased name endpoint, cached for a day", async () => {
     const stub = mockFetch({ [`${API}/name/BULBASAUR.json`]: json(bulbasaur) });
     await getPokemonByName("bulbasaur");
-    expect(stub).toHaveBeenCalledWith(`${API}/name/BULBASAUR.json`);
+    expect(stub).toHaveBeenCalledWith(`${API}/name/BULBASAUR.json`, {
+      next: { revalidate: 86_400 },
+    });
   });
 
   it("resolves underscore ids such as mr_mime", async () => {
@@ -50,15 +52,22 @@ describe("getPokemonByName", () => {
     expect(result?.pokemon).toMatchObject({ id: "BULBASAUR", dexNr: 1, stats: bulbasaur.stats });
   });
 
-  it("returns null and reports a non-OK response", async () => {
+  it("returns null and reports a 404, so the page can 404", async () => {
     mockFetch({ [`${API}/name/NOPE.json`]: new Response("Not found", { status: 404 }) });
     await expect(getPokemonByName("nope")).resolves.toBeNull();
     expect(Sentry.captureException).toHaveBeenCalledTimes(1);
   });
 
-  it("returns null and reports a network failure", async () => {
-    mockFetch({ [`${API}/name/BULBASAUR.json`]: new TypeError("fetch failed") });
-    await expect(getPokemonByName("bulbasaur")).resolves.toBeNull();
+  // An outage must not look like a missing Pokémon: throwing keeps the last
+  // good page cached instead of replacing it with a 404.
+  it.each([
+    ["a network failure", () => new TypeError("fetch failed")],
+    ["a 500", () => new Response("Server error", { status: 500 })],
+    ["a 503", () => new Response("Unavailable", { status: 503 })],
+    ["a body that isn't JSON", () => new Response("<html>")],
+  ])("throws and reports %s", async (_, response) => {
+    mockFetch({ [`${API}/name/BULBASAUR.json`]: response });
+    await expect(getPokemonByName("bulbasaur")).rejects.toThrow("Pokédex API unavailable");
     expect(Sentry.captureException).toHaveBeenCalledTimes(1);
   });
 

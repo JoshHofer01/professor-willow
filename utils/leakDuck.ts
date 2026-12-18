@@ -21,6 +21,21 @@ export async function getLeakDuckEvents(): Promise<LeakDuckEvent[] | null> {
   return Object.values(byCategory).filter(Array.isArray).flat();
 }
 
+/** A LeekDuck event URL compared loosely: case and a trailing slash don't matter. */
+export function normalizeEventUrl(url: string) {
+  return url.trim().toLowerCase().replace(/\/+$/, "");
+}
+
+/**
+ * The leak-duck entry for a ScrapedDuck event. Both feeds mirror LeekDuck,
+ * so ScrapedDuck's `link` and leak-duck's `article_url` are the same page.
+ */
+export function findLeakDuckEvent(link: string, events: LeakDuckEvent[] | null): LeakDuckEvent | null {
+  if (!events || !link) return null;
+  const target = normalizeEventUrl(link);
+  return events.find((event) => typeof event?.article_url === "string" && normalizeEventUrl(event.article_url) === target) ?? null;
+}
+
 // A capitalised word of a Pokémon name, e.g. "Mr.", "Nidoran♀", "Farfetch’d".
 const WORD = "\\p{Lu}[\\p{L}\\p{N}'’.\\-♀♂]*";
 const SHINY_NAME = new RegExp(`Shiny (${WORD}(?: ${WORD})*)`, "gu");

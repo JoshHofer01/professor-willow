@@ -56,6 +56,16 @@ describe("getEggs", () => {
     expect(hrefs).toEqual({ Bulbasaur: "/pokemon/bulbasaur", "Galarian Corsola": "/pokemon/corsola", Missingno: null });
   });
 
+  it("links names only the image identifies, using the feed's image", async () => {
+    mockFetch({
+      [EGGS_URL]: json([
+        egg("Spinda 6", "5 km", { image: "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_327_00.png" }),
+      ]),
+    });
+    const [group] = (await getEggs())!;
+    expect(group.eggs[0].href).toBe("/pokemon/spinda");
+  });
+
   it("resolves to null on an outage or a malformed body", async () => {
     mockFetch({ [EGGS_URL]: new TypeError("fetch failed") });
     expect(await getEggs()).toBeNull();

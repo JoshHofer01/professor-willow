@@ -103,4 +103,17 @@ describe("classifyEvents", () => {
       expect(classifyEvents([gbl], at("2026-11-01T19:59:00Z")).upcomingEvents).toHaveLength(1);
     });
   });
+
+  it("classifies anything with start and end times, keeping its other fields", () => {
+    const windows = [
+      { id: "raid-day", label: "Charizard in raids", start: "2026-10-28T10:00:00.000", end: "2026-10-28T17:00:00.000" },
+      { id: "next-week", label: "Charmander spawns", start: "2026-11-04T10:00:00.000", end: "2026-11-04T17:00:00.000" },
+    ];
+
+    const result = classifyEvents(windows, NOW);
+
+    expect(result.liveEvents).toEqual([{ ...windows[0], status: "live" }]);
+    expect(result.upcomingEvents).toEqual([{ ...windows[1], status: "upcoming" }]);
+    expect(result.completedEvents).toEqual([]);
+  });
 });
