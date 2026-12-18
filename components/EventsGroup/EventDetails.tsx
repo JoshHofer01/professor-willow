@@ -76,8 +76,8 @@ const EventDetails = ({ event, content }: { event: GameEvent; content: EventCont
       {content.bonuses.length > 0 && (
         <PokemonSection title="Bonuses">
           <ul className="list-disc space-y-1 pl-5 text-sm">
-            {content.bonuses.map((bonus) => (
-              <li key={bonus}>{bonus}</li>
+            {content.bonuses.map((bonus, index) => (
+              <li key={`${index}|${bonus}`}>{bonus}</li>
             ))}
           </ul>
         </PokemonSection>
@@ -86,8 +86,8 @@ const EventDetails = ({ event, content }: { event: GameEvent; content: EventCont
       {content.sections.map((section) => (
         <PokemonSection key={section.key} title={section.title}>
           <ul className="flex flex-wrap gap-3" aria-label={section.title}>
-            {section.pokemon.map((pokemon) => (
-              <PokemonTile key={pokemon.name} pokemon={pokemon} />
+            {section.pokemon.map((pokemon, index) => (
+              <PokemonTile key={`${index}|${pokemon.name}|${pokemon.image}`} pokemon={pokemon} />
             ))}
           </ul>
         </PokemonSection>

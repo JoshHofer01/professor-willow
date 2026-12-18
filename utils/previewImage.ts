@@ -12,8 +12,10 @@ const SIZE = { width: 1200, height: 630 };
  */
 export async function renderPreview(card: ReactElement, fallback: ReactElement): Promise<Response> {
   try {
-    const png = await new ImageResponse(card, SIZE).arrayBuffer();
-    return new Response(png, { headers: { "Content-Type": "image/png" } });
+    const rendered = new ImageResponse(card, SIZE);
+    const png = await rendered.arrayBuffer();
+    // Same headers as an unread ImageResponse, so both paths are cached alike.
+    return new Response(png, { headers: rendered.headers });
   } catch (error) {
     Sentry.captureException(error, { extra: { source: "renderPreview" } });
     return new ImageResponse(fallback, SIZE);

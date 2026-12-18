@@ -101,6 +101,11 @@ describe("AvailabilityPanel", () => {
     rerender(<AvailabilityPanel availability={{ ...nothing, events: [raidDay] }} family={[]} />);
     expect(screen.getByText(/worked out in your browser/)).toBeInTheDocument();
     expect(screen.getByText("Charizard · Raids")).toBeInTheDocument();
+
+    // An event too far off to list gets no note either.
+    const farOff = { ...raidDay, start: "2027-02-27T10:00:00.000", end: "2027-02-28T18:00:00.000" };
+    rerender(<AvailabilityPanel availability={{ ...nothing, events: [farOff] }} family={[]} />);
+    expect(screen.queryByText(/worked out in your browser/)).not.toBeInTheDocument();
   });
 });
 

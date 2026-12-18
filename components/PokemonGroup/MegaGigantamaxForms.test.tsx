@@ -74,6 +74,16 @@ describe("MegaGigantamaxForms", () => {
     expect(within(card("Gigantamax Charizard")).queryByText(/Max Battles right now/)).not.toBeInTheDocument();
   });
 
+  it("still shows a Mega whose art the API hasn't got, without images", () => {
+    const megas = { ...(charizard.megaEvolutions as Record<string, unknown>) };
+    megas.CHARIZARD_MEGA_X = { ...(megas.CHARIZARD_MEGA_X as object), assets: null };
+    render(<MegaGigantamaxForms pokemon={{ ...charizard, megaEvolutions: megas } as PokemonData} gigantamaxInMaxBattles={null} />);
+
+    const megaX = card("Mega Charizard X");
+    expect(within(megaX).queryByRole("img")).not.toBeInTheDocument();
+    expect(within(megaX).getByText("Attack 273 · Defense 213 · HP 186")).toBeInTheDocument();
+  });
+
   it("renders nothing for a Pokémon with neither", () => {
     // Bulbasaur's record has megaEvolutions {} and no Gigantamax.
     const { container } = render(<MegaGigantamaxForms pokemon={makePokemon()} gigantamaxInMaxBattles={null} />);

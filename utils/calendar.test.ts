@@ -55,7 +55,22 @@ describe("toIcsDateTime", () => {
     expect(toIcsDateTime("2026-12-15T21:00:00.000Z")).toBe("20261215T210000Z");
   });
 
-  it.each([null, undefined, "", "TBA", "2026-13-40T99:00:00.000", "2026-12-19"])("rejects %j", (value) => {
+  it("accepts a real leap day", () => {
+    expect(toIcsDateTime("2028-02-29T10:00:00.000")).toBe("20280229T100000");
+  });
+
+  it.each([
+    null,
+    undefined,
+    "",
+    "TBA",
+    "2026-12-19",
+    "2026-13-40T99:00:00.000",
+    // Dates JavaScript would quietly roll over.
+    "2027-02-30T10:00:00.000",
+    "2026-12-19T24:00:00.000",
+    "2026-12-19T10:60:00.000Z",
+  ])("rejects %j", (value) => {
     expect(toIcsDateTime(value)).toBeNull();
   });
 });

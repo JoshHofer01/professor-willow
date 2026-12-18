@@ -42,9 +42,9 @@ export function EventAvailability({
       <Heading className="text-sm font-semibold text-primary">{heading}</Heading>
       <ul className="flex flex-col gap-2">
         {shown.flatMap((event) =>
-          event.entries.map((entry) => (
+          event.entries.map((entry, index) => (
             <li
-              key={`${event.eventID}|${entry.section}|${entry.label}`}
+              key={`${event.eventID}|${entry.section}|${entry.label}|${index}`}
               className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg bg-muted/60 p-3"
             >
               {entry.image && <PokemonSprite name="" image={entry.image} className="size-12 shrink-0" />}
@@ -68,6 +68,7 @@ export function EventAvailability({
           )),
         )}
       </ul>
+      <p className="text-xs text-muted-foreground">Event times are worked out in your browser, in your time zone.</p>
     </div>
   );
 }

@@ -91,7 +91,6 @@ export function AvailabilityPanel({
   family: AncestorAvailability[];
 }) {
   const { current, events, unavailable } = availability;
-  const hasEvents = events.length > 0 || family.some((ancestor) => ancestor.events.length > 0);
 
   return (
     <PokemonSection title="Where to get it right now">
@@ -116,10 +115,6 @@ export function AvailabilityPanel({
       {unavailable.length > 0 && <p className="text-sm text-amber-400">{unavailableMessage(unavailable)}</p>}
 
       {family.length > 0 && <FamilyBox family={family} />}
-
-      {hasEvents && (
-        <p className="text-xs text-muted-foreground">Event times are worked out in your browser, in your time zone.</p>
-      )}
     </PokemonSection>
   );
 }

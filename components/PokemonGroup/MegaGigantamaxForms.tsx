@@ -8,7 +8,7 @@ import { PokemonTypeBadge, formLabel } from "./PokemonIdDisplays";
 import { PokemonSection } from "./PokemonSection";
 import { DefensiveProfile } from "./TypeEffectiveness";
 
-function FormImages({ name, image, shinyImage }: { name: string; image: string; shinyImage?: string }) {
+function FormImages({ name, image, shinyImage }: { name: string; image?: string; shinyImage?: string }) {
   return (
     <div className="flex justify-center gap-2">
       {[
@@ -37,7 +37,7 @@ function MegaCard({ mega, baseName, baseTypes }: { mega: MegaEvolution; baseName
 
   return (
     <article className="flex flex-col gap-3 rounded-lg bg-muted/60 p-4" aria-label={mega.names.English}>
-      <FormImages name={mega.names.English} image={mega.assets.image} shinyImage={mega.assets.shinyImage} />
+      <FormImages name={mega.names.English} image={mega.assets?.image} shinyImage={mega.assets?.shinyImage} />
       <h3 className="text-lg font-semibold">{mega.names.English}</h3>
       <div className="flex gap-1.5">
         {types.map((type) => (

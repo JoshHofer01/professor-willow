@@ -74,6 +74,30 @@ describe("EventDetails", () => {
     expect(credit.parentElement).toHaveTextContent("Source: LeekDuck");
   });
 
+  it("shows repeated bonuses and Pokémon without React key clashes", () => {
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    const repeated: EventContent = {
+      ...content,
+      bonuses: ["2× Hatch Candy", "2× Hatch Candy"],
+      sections: [
+        {
+          key: "spawns",
+          title: "Wild encounters",
+          pokemon: [
+            { name: "Pikachu", image: "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_025_00.png", canBeShiny: false, href: "/pokemon/pikachu" },
+            { name: "Pikachu", image: "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_025_00.png", canBeShiny: false, href: "/pokemon/pikachu" },
+          ],
+        },
+      ],
+    };
+
+    render(<EventDetails event={event} content={repeated} />);
+
+    expect(within(screen.getByRole("region", { name: "Bonuses" })).getAllByRole("listitem")).toHaveLength(2);
+    expect(within(screen.getByRole("list", { name: "Wild encounters" })).getAllByRole("listitem")).toHaveLength(2);
+    expect(errors.mock.calls.flat().join(" ")).not.toMatch(/same key/);
+  });
+
   it("shows only the basics without leak-duck's details", () => {
     render(<EventDetails event={event} content={empty} />);
     expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();

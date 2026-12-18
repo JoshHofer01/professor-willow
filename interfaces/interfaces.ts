@@ -163,8 +163,8 @@ export interface MegaEvolution {
   secondaryType?: PokemonType | null;
   /** Mega Energy for the first Mega Evolution, e.g. 200. */
   energyCost?: number;
-  /** pokemon-go-api's Mega art (some, e.g. Mega Skarmory, are the regular sprite). */
-  assets: Assets;
+  /** pokemon-go-api's Mega art (some, e.g. Mega Skarmory, are the regular sprite); may be missing for a new Mega. */
+  assets?: Assets | null;
 }
 
 export interface BattleResult {

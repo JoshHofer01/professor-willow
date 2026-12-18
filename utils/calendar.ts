@@ -56,9 +56,18 @@ export function calendarUrl(feed: string) {
 export function toIcsDateTime(value: string | null | undefined): string | null {
   if (!value) return null;
   const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(Z)?$/.exec(value);
-  if (!match || Number.isNaN(new Date(value).getTime())) return null;
+  if (!match) return null;
   const [, year, month, day, hour, minute, second = "00", utc = ""] = match;
-  return `${year}${month}${day}T${hour}${minute}${second}${utc}`;
+  // JavaScript rolls impossible dates over (30 Feb → 2 Mar), so check each part survives.
+  const date = new Date(Date.UTC(+year, +month - 1, +day, +hour, +minute, +second));
+  const exact =
+    date.getUTCFullYear() === +year &&
+    date.getUTCMonth() === +month - 1 &&
+    date.getUTCDate() === +day &&
+    date.getUTCHours() === +hour &&
+    date.getUTCMinutes() === +minute &&
+    date.getUTCSeconds() === +second;
+  return exact ? `${year}${month}${day}T${hour}${minute}${second}${utc}` : null;
 }
 
 function utcStamp(date: Date) {
