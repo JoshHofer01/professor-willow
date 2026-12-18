@@ -21,6 +21,22 @@ export function typeNames(pokemon: Typed): string[] {
 const sameStats = (a: Stats, b: Stats) =>
   a.attack === b.attack && a.defense === b.defense && a.stamina === b.stamina;
 
+// Keep in step with formName in scripts/getPokemonMin.mjs.
+const REGIONS: Record<string, string> = { ALOLA: "Alolan", GALARIAN: "Galarian", HISUIAN: "Hisuian", PALDEA: "Paldean" };
+
+/**
+ * A form's name as players say it. The API names some forms exactly like
+ * their base form (`WOOPER_PALDEA` is just "Wooper"), so those are named
+ * from their form id: "Paldean Wooper", "Wormadam (Trash)".
+ */
+export function formName(baseId: string, baseName: string, key: string, name: string | undefined): string {
+  if (name && name !== baseName) return name;
+  const suffix = key.startsWith(`${baseId}_`) ? key.slice(baseId.length + 1) : key;
+  if (REGIONS[suffix]) return `${REGIONS[suffix]} ${baseName}`;
+  const words = suffix.split("_").map((word) => word.charAt(0) + word.slice(1).toLowerCase());
+  return `${baseName} (${words.join(" ")})`;
+}
+
 /**
  * The base form, then every entry of `regionForms` whose stats or typing
  * differ from it. The API also lists entries identical to the base (e.g.
@@ -37,8 +53,13 @@ export function distinctForms(pokemon: PokemonData): PokemonForm[] {
   // The API sends [] instead of {} when there are none.
   const regionForms = Array.isArray(pokemon.regionForms) ? {} : (pokemon.regionForms ?? {});
   const others = Object.entries(regionForms)
-    .filter(([, form]) => form?.stats && form.names?.English)
-    .map(([key, form]) => ({ key, name: form.names.English, stats: form.stats, types: typeNames(form) }))
+    .filter(([, form]) => form?.stats)
+    .map(([key, form]) => ({
+      key,
+      name: formName(pokemon.id, base.name, key, form.names?.English),
+      stats: form.stats,
+      types: typeNames(form),
+    }))
     .filter((form) => form.types.length > 0)
     .filter((form) => !sameStats(form.stats, base.stats) || form.types.join("/") !== base.types.join("/"));
 

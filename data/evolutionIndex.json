@@ -1,0 +1,6178 @@
+{
+  "BULBASAUR": {
+    "evolutions": [
+      {
+        "id": "IVYSAUR",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "IVYSAUR": {
+    "evolutions": [
+      {
+        "id": "VENUSAUR",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CHARMANDER": {
+    "evolutions": [
+      {
+        "id": "CHARMELEON",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CHARMELEON": {
+    "evolutions": [
+      {
+        "id": "CHARIZARD",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SQUIRTLE": {
+    "evolutions": [
+      {
+        "id": "WARTORTLE",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "WARTORTLE": {
+    "evolutions": [
+      {
+        "id": "BLASTOISE",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CATERPIE": {
+    "evolutions": [
+      {
+        "id": "METAPOD",
+        "candies": 12,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "METAPOD": {
+    "evolutions": [
+      {
+        "id": "BUTTERFREE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "WEEDLE": {
+    "evolutions": [
+      {
+        "id": "KAKUNA",
+        "candies": 12,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "KAKUNA": {
+    "evolutions": [
+      {
+        "id": "BEEDRILL",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PIDGEY": {
+    "evolutions": [
+      {
+        "id": "PIDGEOTTO",
+        "candies": 12,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PIDGEOTTO": {
+    "evolutions": [
+      {
+        "id": "PIDGEOT",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "RATTATA": {
+    "evolutions": [
+      {
+        "id": "RATICATE",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": [
+      "Alolan Rattata"
+    ]
+  },
+  "RATICATE": {
+    "evolutions": [],
+    "regionalForms": [
+      "Alolan Raticate"
+    ]
+  },
+  "SPEAROW": {
+    "evolutions": [
+      {
+        "id": "FEAROW",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "EKANS": {
+    "evolutions": [
+      {
+        "id": "ARBOK",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PIKACHU": {
+    "evolutions": [
+      {
+        "id": "RAICHU",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "RAICHU": {
+    "evolutions": [],
+    "regionalForms": [
+      "Alolan Raichu"
+    ]
+  },
+  "SANDSHREW": {
+    "evolutions": [
+      {
+        "id": "SANDSLASH",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": [
+      "Alolan Sandshrew"
+    ]
+  },
+  "SANDSLASH": {
+    "evolutions": [],
+    "regionalForms": [
+      "Alolan Sandslash"
+    ]
+  },
+  "NIDORAN_FEMALE": {
+    "evolutions": [
+      {
+        "id": "NIDORINA",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "NIDORINA": {
+    "evolutions": [
+      {
+        "id": "NIDOQUEEN",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "NIDORAN_MALE": {
+    "evolutions": [
+      {
+        "id": "NIDORINO",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "NIDORINO": {
+    "evolutions": [
+      {
+        "id": "NIDOKING",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CLEFAIRY": {
+    "evolutions": [
+      {
+        "id": "CLEFABLE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "VULPIX": {
+    "evolutions": [
+      {
+        "id": "NINETALES",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": [
+      "Alolan Vulpix"
+    ]
+  },
+  "NINETALES": {
+    "evolutions": [],
+    "regionalForms": [
+      "Alolan Ninetales"
+    ]
+  },
+  "JIGGLYPUFF": {
+    "evolutions": [
+      {
+        "id": "WIGGLYTUFF",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ZUBAT": {
+    "evolutions": [
+      {
+        "id": "GOLBAT",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "GOLBAT": {
+    "evolutions": [
+      {
+        "id": "CROBAT",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ODDISH": {
+    "evolutions": [
+      {
+        "id": "GLOOM",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "GLOOM": {
+    "evolutions": [
+      {
+        "id": "VILEPLUME",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "BELLOSSOM",
+        "candies": 100,
+        "item": "Sun Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PARAS": {
+    "evolutions": [
+      {
+        "id": "PARASECT",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "VENONAT": {
+    "evolutions": [
+      {
+        "id": "VENOMOTH",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "DIGLETT": {
+    "evolutions": [
+      {
+        "id": "DUGTRIO",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": [
+      "Alolan Diglett"
+    ]
+  },
+  "DUGTRIO": {
+    "evolutions": [],
+    "regionalForms": [
+      "Alolan Dugtrio"
+    ]
+  },
+  "MEOWTH": {
+    "evolutions": [
+      {
+        "id": "PERSIAN",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "PERRSERKER",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": "Galarian Meowth"
+      }
+    ],
+    "regionalForms": [
+      "Alolan Meowth",
+      "Galarian Meowth"
+    ]
+  },
+  "PERSIAN": {
+    "evolutions": [],
+    "regionalForms": [
+      "Alolan Persian"
+    ]
+  },
+  "PSYDUCK": {
+    "evolutions": [
+      {
+        "id": "GOLDUCK",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "MANKEY": {
+    "evolutions": [
+      {
+        "id": "PRIMEAPE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PRIMEAPE": {
+    "evolutions": [
+      {
+        "id": "ANNIHILAPE",
+        "candies": 100,
+        "item": null,
+        "quest": "Defeat 30 Psychic- or Ghost-type Pokémon",
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "GROWLITHE": {
+    "evolutions": [
+      {
+        "id": "ARCANINE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": [
+      "Hisuian Growlithe"
+    ]
+  },
+  "ARCANINE": {
+    "evolutions": [],
+    "regionalForms": [
+      "Hisuian Arcanine"
+    ]
+  },
+  "POLIWAG": {
+    "evolutions": [
+      {
+        "id": "POLIWHIRL",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "POLIWHIRL": {
+    "evolutions": [
+      {
+        "id": "POLIWRATH",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "POLITOED",
+        "candies": 100,
+        "item": "King's Rock",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ABRA": {
+    "evolutions": [
+      {
+        "id": "KADABRA",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "KADABRA": {
+    "evolutions": [
+      {
+        "id": "ALAKAZAM",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "MACHOP": {
+    "evolutions": [
+      {
+        "id": "MACHOKE",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "MACHOKE": {
+    "evolutions": [
+      {
+        "id": "MACHAMP",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "BELLSPROUT": {
+    "evolutions": [
+      {
+        "id": "WEEPINBELL",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "WEEPINBELL": {
+    "evolutions": [
+      {
+        "id": "VICTREEBEL",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TENTACOOL": {
+    "evolutions": [
+      {
+        "id": "TENTACRUEL",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "GEODUDE": {
+    "evolutions": [
+      {
+        "id": "GRAVELER",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": [
+      "Alolan Geodude"
+    ]
+  },
+  "GRAVELER": {
+    "evolutions": [
+      {
+        "id": "GOLEM",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": [
+      "Alolan Graveler"
+    ]
+  },
+  "GOLEM": {
+    "evolutions": [],
+    "regionalForms": [
+      "Alolan Golem"
+    ]
+  },
+  "PONYTA": {
+    "evolutions": [
+      {
+        "id": "RAPIDASH",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": [
+      "Galarian Ponyta"
+    ]
+  },
+  "RAPIDASH": {
+    "evolutions": [],
+    "regionalForms": [
+      "Galarian Rapidash"
+    ]
+  },
+  "SLOWPOKE": {
+    "evolutions": [
+      {
+        "id": "SLOWBRO",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "SLOWKING",
+        "candies": 50,
+        "item": "King's Rock",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": [
+      "Galarian Slowpoke"
+    ]
+  },
+  "SLOWBRO": {
+    "evolutions": [],
+    "regionalForms": [
+      "Galarian Slowbro"
+    ]
+  },
+  "MAGNEMITE": {
+    "evolutions": [
+      {
+        "id": "MAGNETON",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "MAGNETON": {
+    "evolutions": [
+      {
+        "id": "MAGNEZONE",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "FARFETCHD": {
+    "evolutions": [
+      {
+        "id": "SIRFETCHD",
+        "candies": 50,
+        "item": null,
+        "quest": "Make 10 Excellent Throws",
+        "fromForm": "Galarian Farfetch'd"
+      }
+    ],
+    "regionalForms": [
+      "Galarian Farfetch'd"
+    ]
+  },
+  "DODUO": {
+    "evolutions": [
+      {
+        "id": "DODRIO",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SEEL": {
+    "evolutions": [
+      {
+        "id": "DEWGONG",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "GRIMER": {
+    "evolutions": [
+      {
+        "id": "MUK",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": [
+      "Alolan Grimer"
+    ]
+  },
+  "MUK": {
+    "evolutions": [],
+    "regionalForms": [
+      "Alolan Muk"
+    ]
+  },
+  "SHELLDER": {
+    "evolutions": [
+      {
+        "id": "CLOYSTER",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "GASTLY": {
+    "evolutions": [
+      {
+        "id": "HAUNTER",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "HAUNTER": {
+    "evolutions": [
+      {
+        "id": "GENGAR",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ONIX": {
+    "evolutions": [
+      {
+        "id": "STEELIX",
+        "candies": 50,
+        "item": "Metal Coat",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "DROWZEE": {
+    "evolutions": [
+      {
+        "id": "HYPNO",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "KRABBY": {
+    "evolutions": [
+      {
+        "id": "KINGLER",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "VOLTORB": {
+    "evolutions": [
+      {
+        "id": "ELECTRODE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": [
+      "Hisuian Voltorb"
+    ]
+  },
+  "ELECTRODE": {
+    "evolutions": [],
+    "regionalForms": [
+      "Hisuian Electrode"
+    ]
+  },
+  "EXEGGCUTE": {
+    "evolutions": [
+      {
+        "id": "EXEGGUTOR",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "EXEGGUTOR": {
+    "evolutions": [],
+    "regionalForms": [
+      "Alolan Exeggutor"
+    ]
+  },
+  "CUBONE": {
+    "evolutions": [
+      {
+        "id": "MAROWAK",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "MAROWAK": {
+    "evolutions": [],
+    "regionalForms": [
+      "Alolan Marowak"
+    ]
+  },
+  "LICKITUNG": {
+    "evolutions": [
+      {
+        "id": "LICKILICKY",
+        "candies": 100,
+        "item": "Sinnoh Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "KOFFING": {
+    "evolutions": [
+      {
+        "id": "WEEZING",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "WEEZING": {
+    "evolutions": [],
+    "regionalForms": [
+      "Galarian Weezing"
+    ]
+  },
+  "RHYHORN": {
+    "evolutions": [
+      {
+        "id": "RHYDON",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "RHYDON": {
+    "evolutions": [
+      {
+        "id": "RHYPERIOR",
+        "candies": 100,
+        "item": "Sinnoh Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CHANSEY": {
+    "evolutions": [
+      {
+        "id": "BLISSEY",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TANGELA": {
+    "evolutions": [
+      {
+        "id": "TANGROWTH",
+        "candies": 100,
+        "item": "Sinnoh Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "HORSEA": {
+    "evolutions": [
+      {
+        "id": "SEADRA",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SEADRA": {
+    "evolutions": [
+      {
+        "id": "KINGDRA",
+        "candies": 100,
+        "item": "Dragon Scale",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "GOLDEEN": {
+    "evolutions": [
+      {
+        "id": "SEAKING",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "STARYU": {
+    "evolutions": [
+      {
+        "id": "STARMIE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "MR_MIME": {
+    "evolutions": [
+      {
+        "id": "MR_RIME",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": "Galarian Mr. Mime"
+      }
+    ],
+    "regionalForms": [
+      "Galarian Mr. Mime"
+    ]
+  },
+  "SCYTHER": {
+    "evolutions": [
+      {
+        "id": "SCIZOR",
+        "candies": 50,
+        "item": "Metal Coat",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ELECTABUZZ": {
+    "evolutions": [
+      {
+        "id": "ELECTIVIRE",
+        "candies": 100,
+        "item": "Sinnoh Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "MAGMAR": {
+    "evolutions": [
+      {
+        "id": "MAGMORTAR",
+        "candies": 100,
+        "item": "Sinnoh Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TAUROS": {
+    "evolutions": [],
+    "regionalForms": [
+      "Tauros (Aqua Breed)",
+      "Tauros (Blaze Breed)",
+      "Tauros (Combat Breed)"
+    ]
+  },
+  "MAGIKARP": {
+    "evolutions": [
+      {
+        "id": "GYARADOS",
+        "candies": 400,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "EEVEE": {
+    "evolutions": [
+      {
+        "id": "VAPOREON",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "JOLTEON",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "FLAREON",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "ESPEON",
+        "candies": 25,
+        "item": null,
+        "quest": "Walk 10 km with your buddy",
+        "fromForm": null
+      },
+      {
+        "id": "UMBREON",
+        "candies": 25,
+        "item": null,
+        "quest": "Walk 10 km with your buddy",
+        "fromForm": null
+      },
+      {
+        "id": "LEAFEON",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "GLACEON",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "SYLVEON",
+        "candies": 25,
+        "item": null,
+        "quest": "Earn a heart with your buddy",
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PORYGON": {
+    "evolutions": [
+      {
+        "id": "PORYGON2",
+        "candies": 25,
+        "item": "Upgrade",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "OMANYTE": {
+    "evolutions": [
+      {
+        "id": "OMASTAR",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "KABUTO": {
+    "evolutions": [
+      {
+        "id": "KABUTOPS",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ARTICUNO": {
+    "evolutions": [],
+    "regionalForms": [
+      "Galarian Articuno"
+    ]
+  },
+  "ZAPDOS": {
+    "evolutions": [],
+    "regionalForms": [
+      "Galarian Zapdos"
+    ]
+  },
+  "MOLTRES": {
+    "evolutions": [],
+    "regionalForms": [
+      "Galarian Moltres"
+    ]
+  },
+  "DRATINI": {
+    "evolutions": [
+      {
+        "id": "DRAGONAIR",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "DRAGONAIR": {
+    "evolutions": [
+      {
+        "id": "DRAGONITE",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CHIKORITA": {
+    "evolutions": [
+      {
+        "id": "BAYLEEF",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "BAYLEEF": {
+    "evolutions": [
+      {
+        "id": "MEGANIUM",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CYNDAQUIL": {
+    "evolutions": [
+      {
+        "id": "QUILAVA",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "QUILAVA": {
+    "evolutions": [
+      {
+        "id": "TYPHLOSION",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TYPHLOSION": {
+    "evolutions": [],
+    "regionalForms": [
+      "Hisuian Typhlosion"
+    ]
+  },
+  "TOTODILE": {
+    "evolutions": [
+      {
+        "id": "CROCONAW",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CROCONAW": {
+    "evolutions": [
+      {
+        "id": "FERALIGATR",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SENTRET": {
+    "evolutions": [
+      {
+        "id": "FURRET",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "HOOTHOOT": {
+    "evolutions": [
+      {
+        "id": "NOCTOWL",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "LEDYBA": {
+    "evolutions": [
+      {
+        "id": "LEDIAN",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SPINARAK": {
+    "evolutions": [
+      {
+        "id": "ARIADOS",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CHINCHOU": {
+    "evolutions": [
+      {
+        "id": "LANTURN",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PICHU": {
+    "evolutions": [
+      {
+        "id": "PIKACHU",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CLEFFA": {
+    "evolutions": [
+      {
+        "id": "CLEFAIRY",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "IGGLYBUFF": {
+    "evolutions": [
+      {
+        "id": "JIGGLYPUFF",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TOGEPI": {
+    "evolutions": [
+      {
+        "id": "TOGETIC",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TOGETIC": {
+    "evolutions": [
+      {
+        "id": "TOGEKISS",
+        "candies": 100,
+        "item": "Sinnoh Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "NATU": {
+    "evolutions": [
+      {
+        "id": "XATU",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "MAREEP": {
+    "evolutions": [
+      {
+        "id": "FLAAFFY",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "FLAAFFY": {
+    "evolutions": [
+      {
+        "id": "AMPHAROS",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "MARILL": {
+    "evolutions": [
+      {
+        "id": "AZUMARILL",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "HOPPIP": {
+    "evolutions": [
+      {
+        "id": "SKIPLOOM",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SKIPLOOM": {
+    "evolutions": [
+      {
+        "id": "JUMPLUFF",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "AIPOM": {
+    "evolutions": [
+      {
+        "id": "AMBIPOM",
+        "candies": 100,
+        "item": "Sinnoh Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SUNKERN": {
+    "evolutions": [
+      {
+        "id": "SUNFLORA",
+        "candies": 50,
+        "item": "Sun Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "YANMA": {
+    "evolutions": [
+      {
+        "id": "YANMEGA",
+        "candies": 100,
+        "item": "Sinnoh Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "WOOPER": {
+    "evolutions": [
+      {
+        "id": "QUAGSIRE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "CLODSIRE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": "Paldean Wooper"
+      }
+    ],
+    "regionalForms": [
+      "Paldean Wooper"
+    ]
+  },
+  "MURKROW": {
+    "evolutions": [
+      {
+        "id": "HONCHKROW",
+        "candies": 100,
+        "item": "Sinnoh Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SLOWKING": {
+    "evolutions": [],
+    "regionalForms": [
+      "Galarian Slowking"
+    ]
+  },
+  "MISDREAVUS": {
+    "evolutions": [
+      {
+        "id": "MISMAGIUS",
+        "candies": 100,
+        "item": "Sinnoh Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PINECO": {
+    "evolutions": [
+      {
+        "id": "FORRETRESS",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "DUNSPARCE": {
+    "evolutions": [
+      {
+        "id": "DUDUNSPARCE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "DUDUNSPARCE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "GLIGAR": {
+    "evolutions": [
+      {
+        "id": "GLISCOR",
+        "candies": 100,
+        "item": "Sinnoh Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SNUBBULL": {
+    "evolutions": [
+      {
+        "id": "GRANBULL",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "QWILFISH": {
+    "evolutions": [
+      {
+        "id": "OVERQWIL",
+        "candies": 50,
+        "item": null,
+        "quest": "Win 10 raids",
+        "fromForm": "Hisuian Qwilfish"
+      }
+    ],
+    "regionalForms": [
+      "Hisuian Qwilfish"
+    ]
+  },
+  "SNEASEL": {
+    "evolutions": [
+      {
+        "id": "WEAVILE",
+        "candies": 100,
+        "item": "Sinnoh Stone",
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "SNEASLER",
+        "candies": 100,
+        "item": null,
+        "quest": "Walk 7 km with your buddy",
+        "fromForm": "Hisuian Sneasel"
+      }
+    ],
+    "regionalForms": [
+      "Hisuian Sneasel"
+    ]
+  },
+  "TEDDIURSA": {
+    "evolutions": [
+      {
+        "id": "URSARING",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "URSARING": {
+    "evolutions": [
+      {
+        "id": "URSALUNA",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SLUGMA": {
+    "evolutions": [
+      {
+        "id": "MAGCARGO",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SWINUB": {
+    "evolutions": [
+      {
+        "id": "PILOSWINE",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PILOSWINE": {
+    "evolutions": [
+      {
+        "id": "MAMOSWINE",
+        "candies": 100,
+        "item": "Sinnoh Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CORSOLA": {
+    "evolutions": [
+      {
+        "id": "CURSOLA",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": "Galarian Corsola"
+      }
+    ],
+    "regionalForms": [
+      "Galarian Corsola"
+    ]
+  },
+  "REMORAID": {
+    "evolutions": [
+      {
+        "id": "OCTILLERY",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "HOUNDOUR": {
+    "evolutions": [
+      {
+        "id": "HOUNDOOM",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PHANPY": {
+    "evolutions": [
+      {
+        "id": "DONPHAN",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PORYGON2": {
+    "evolutions": [
+      {
+        "id": "PORYGON_Z",
+        "candies": 100,
+        "item": "Sinnoh Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TYROGUE": {
+    "evolutions": [
+      {
+        "id": "HITMONLEE",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "HITMONCHAN",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "HITMONTOP",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SMOOCHUM": {
+    "evolutions": [
+      {
+        "id": "JYNX",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ELEKID": {
+    "evolutions": [
+      {
+        "id": "ELECTABUZZ",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "MAGBY": {
+    "evolutions": [
+      {
+        "id": "MAGMAR",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "LARVITAR": {
+    "evolutions": [
+      {
+        "id": "PUPITAR",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PUPITAR": {
+    "evolutions": [
+      {
+        "id": "TYRANITAR",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TREECKO": {
+    "evolutions": [
+      {
+        "id": "GROVYLE",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "GROVYLE": {
+    "evolutions": [
+      {
+        "id": "SCEPTILE",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TORCHIC": {
+    "evolutions": [
+      {
+        "id": "COMBUSKEN",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "COMBUSKEN": {
+    "evolutions": [
+      {
+        "id": "BLAZIKEN",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "MUDKIP": {
+    "evolutions": [
+      {
+        "id": "MARSHTOMP",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "MARSHTOMP": {
+    "evolutions": [
+      {
+        "id": "SWAMPERT",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "POOCHYENA": {
+    "evolutions": [
+      {
+        "id": "MIGHTYENA",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ZIGZAGOON": {
+    "evolutions": [
+      {
+        "id": "LINOONE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": [
+      "Galarian Zigzagoon"
+    ]
+  },
+  "LINOONE": {
+    "evolutions": [
+      {
+        "id": "OBSTAGOON",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": "Galarian Linoone"
+      }
+    ],
+    "regionalForms": [
+      "Galarian Linoone"
+    ]
+  },
+  "WURMPLE": {
+    "evolutions": [
+      {
+        "id": "SILCOON",
+        "candies": 12,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "CASCOON",
+        "candies": 12,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SILCOON": {
+    "evolutions": [
+      {
+        "id": "BEAUTIFLY",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CASCOON": {
+    "evolutions": [
+      {
+        "id": "DUSTOX",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "LOTAD": {
+    "evolutions": [
+      {
+        "id": "LOMBRE",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "LOMBRE": {
+    "evolutions": [
+      {
+        "id": "LUDICOLO",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SEEDOT": {
+    "evolutions": [
+      {
+        "id": "NUZLEAF",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "NUZLEAF": {
+    "evolutions": [
+      {
+        "id": "SHIFTRY",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TAILLOW": {
+    "evolutions": [
+      {
+        "id": "SWELLOW",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "WINGULL": {
+    "evolutions": [
+      {
+        "id": "PELIPPER",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "RALTS": {
+    "evolutions": [
+      {
+        "id": "KIRLIA",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "KIRLIA": {
+    "evolutions": [
+      {
+        "id": "GALLADE",
+        "candies": 100,
+        "item": "Sinnoh Stone",
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "GARDEVOIR",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SURSKIT": {
+    "evolutions": [
+      {
+        "id": "MASQUERAIN",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SHROOMISH": {
+    "evolutions": [
+      {
+        "id": "BRELOOM",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SLAKOTH": {
+    "evolutions": [
+      {
+        "id": "VIGOROTH",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "VIGOROTH": {
+    "evolutions": [
+      {
+        "id": "SLAKING",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "NINCADA": {
+    "evolutions": [
+      {
+        "id": "NINJASK",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "WHISMUR": {
+    "evolutions": [
+      {
+        "id": "LOUDRED",
+        "candies": 12,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "LOUDRED": {
+    "evolutions": [
+      {
+        "id": "EXPLOUD",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "MAKUHITA": {
+    "evolutions": [
+      {
+        "id": "HARIYAMA",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "AZURILL": {
+    "evolutions": [
+      {
+        "id": "MARILL",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "NOSEPASS": {
+    "evolutions": [
+      {
+        "id": "PROBOPASS",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SKITTY": {
+    "evolutions": [
+      {
+        "id": "DELCATTY",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ARON": {
+    "evolutions": [
+      {
+        "id": "LAIRON",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "LAIRON": {
+    "evolutions": [
+      {
+        "id": "AGGRON",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "MEDITITE": {
+    "evolutions": [
+      {
+        "id": "MEDICHAM",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ELECTRIKE": {
+    "evolutions": [
+      {
+        "id": "MANECTRIC",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ROSELIA": {
+    "evolutions": [
+      {
+        "id": "ROSERADE",
+        "candies": 100,
+        "item": "Sinnoh Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "GULPIN": {
+    "evolutions": [
+      {
+        "id": "SWALOT",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CARVANHA": {
+    "evolutions": [
+      {
+        "id": "SHARPEDO",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "WAILMER": {
+    "evolutions": [
+      {
+        "id": "WAILORD",
+        "candies": 400,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "NUMEL": {
+    "evolutions": [
+      {
+        "id": "CAMERUPT",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SPOINK": {
+    "evolutions": [
+      {
+        "id": "GRUMPIG",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TRAPINCH": {
+    "evolutions": [
+      {
+        "id": "VIBRAVA",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "VIBRAVA": {
+    "evolutions": [
+      {
+        "id": "FLYGON",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CACNEA": {
+    "evolutions": [
+      {
+        "id": "CACTURNE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SWABLU": {
+    "evolutions": [
+      {
+        "id": "ALTARIA",
+        "candies": 400,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "BARBOACH": {
+    "evolutions": [
+      {
+        "id": "WHISCASH",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CORPHISH": {
+    "evolutions": [
+      {
+        "id": "CRAWDAUNT",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "BALTOY": {
+    "evolutions": [
+      {
+        "id": "CLAYDOL",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "LILEEP": {
+    "evolutions": [
+      {
+        "id": "CRADILY",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ANORITH": {
+    "evolutions": [
+      {
+        "id": "ARMALDO",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "FEEBAS": {
+    "evolutions": [
+      {
+        "id": "MILOTIC",
+        "candies": 100,
+        "item": null,
+        "quest": "Walk 20 km with your buddy",
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CASTFORM": {
+    "evolutions": [],
+    "regionalForms": [
+      "Castform (Rainy Form)",
+      "Castform (Snowy Form)",
+      "Castform (Sunny Form)"
+    ]
+  },
+  "SHUPPET": {
+    "evolutions": [
+      {
+        "id": "BANETTE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "DUSKULL": {
+    "evolutions": [
+      {
+        "id": "DUSCLOPS",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "DUSCLOPS": {
+    "evolutions": [
+      {
+        "id": "DUSKNOIR",
+        "candies": 100,
+        "item": "Sinnoh Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "WYNAUT": {
+    "evolutions": [
+      {
+        "id": "WOBBUFFET",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SNORUNT": {
+    "evolutions": [
+      {
+        "id": "FROSLASS",
+        "candies": 100,
+        "item": "Sinnoh Stone",
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "GLALIE",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SPHEAL": {
+    "evolutions": [
+      {
+        "id": "SEALEO",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SEALEO": {
+    "evolutions": [
+      {
+        "id": "WALREIN",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CLAMPERL": {
+    "evolutions": [
+      {
+        "id": "HUNTAIL",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "GOREBYSS",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "BAGON": {
+    "evolutions": [
+      {
+        "id": "SHELGON",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SHELGON": {
+    "evolutions": [
+      {
+        "id": "SALAMENCE",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "BELDUM": {
+    "evolutions": [
+      {
+        "id": "METANG",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "METANG": {
+    "evolutions": [
+      {
+        "id": "METAGROSS",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "DEOXYS": {
+    "evolutions": [],
+    "regionalForms": [
+      "Deoxys (Attack Forme)",
+      "Deoxys (Defense Forme)",
+      "Deoxys (Speed Forme)"
+    ]
+  },
+  "TURTWIG": {
+    "evolutions": [
+      {
+        "id": "GROTLE",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "GROTLE": {
+    "evolutions": [
+      {
+        "id": "TORTERRA",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CHIMCHAR": {
+    "evolutions": [
+      {
+        "id": "MONFERNO",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "MONFERNO": {
+    "evolutions": [
+      {
+        "id": "INFERNAPE",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PIPLUP": {
+    "evolutions": [
+      {
+        "id": "PRINPLUP",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PRINPLUP": {
+    "evolutions": [
+      {
+        "id": "EMPOLEON",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "STARLY": {
+    "evolutions": [
+      {
+        "id": "STARAVIA",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "STARAVIA": {
+    "evolutions": [
+      {
+        "id": "STARAPTOR",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "BIDOOF": {
+    "evolutions": [
+      {
+        "id": "BIBAREL",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "KRICKETOT": {
+    "evolutions": [
+      {
+        "id": "KRICKETUNE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SHINX": {
+    "evolutions": [
+      {
+        "id": "LUXIO",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "LUXIO": {
+    "evolutions": [
+      {
+        "id": "LUXRAY",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "BUDEW": {
+    "evolutions": [
+      {
+        "id": "ROSELIA",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CRANIDOS": {
+    "evolutions": [
+      {
+        "id": "RAMPARDOS",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SHIELDON": {
+    "evolutions": [
+      {
+        "id": "BASTIODON",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "BURMY": {
+    "evolutions": [
+      {
+        "id": "WORMADAM",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "MOTHIM",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "WORMADAM": {
+    "evolutions": [],
+    "regionalForms": [
+      "Wormadam (Sandy)",
+      "Wormadam (Trash)"
+    ]
+  },
+  "COMBEE": {
+    "evolutions": [
+      {
+        "id": "VESPIQUEN",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "BUIZEL": {
+    "evolutions": [
+      {
+        "id": "FLOATZEL",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CHERUBI": {
+    "evolutions": [
+      {
+        "id": "CHERRIM",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "CHERRIM",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SHELLOS": {
+    "evolutions": [
+      {
+        "id": "GASTRODON",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "DRIFLOON": {
+    "evolutions": [
+      {
+        "id": "DRIFBLIM",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "BUNEARY": {
+    "evolutions": [
+      {
+        "id": "LOPUNNY",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "GLAMEOW": {
+    "evolutions": [
+      {
+        "id": "PURUGLY",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CHINGLING": {
+    "evolutions": [
+      {
+        "id": "CHIMECHO",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "STUNKY": {
+    "evolutions": [
+      {
+        "id": "SKUNTANK",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "BRONZOR": {
+    "evolutions": [
+      {
+        "id": "BRONZONG",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "BONSLY": {
+    "evolutions": [
+      {
+        "id": "SUDOWOODO",
+        "candies": 50,
+        "item": null,
+        "quest": "Walk 15 km with your buddy",
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "MIME_JR": {
+    "evolutions": [
+      {
+        "id": "MR_MIME",
+        "candies": 50,
+        "item": null,
+        "quest": "Walk 15 km with your buddy",
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "HAPPINY": {
+    "evolutions": [
+      {
+        "id": "CHANSEY",
+        "candies": 25,
+        "item": null,
+        "quest": "Walk 15 km with your buddy",
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "GIBLE": {
+    "evolutions": [
+      {
+        "id": "GABITE",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "GABITE": {
+    "evolutions": [
+      {
+        "id": "GARCHOMP",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "MUNCHLAX": {
+    "evolutions": [
+      {
+        "id": "SNORLAX",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "RIOLU": {
+    "evolutions": [
+      {
+        "id": "LUCARIO",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "HIPPOPOTAS": {
+    "evolutions": [
+      {
+        "id": "HIPPOWDON",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SKORUPI": {
+    "evolutions": [
+      {
+        "id": "DRAPION",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CROAGUNK": {
+    "evolutions": [
+      {
+        "id": "TOXICROAK",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "FINNEON": {
+    "evolutions": [
+      {
+        "id": "LUMINEON",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "MANTYKE": {
+    "evolutions": [
+      {
+        "id": "MANTINE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SNOVER": {
+    "evolutions": [
+      {
+        "id": "ABOMASNOW",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ROTOM": {
+    "evolutions": [],
+    "regionalForms": [
+      "Rotom (Fan Rotom)",
+      "Rotom (Frost Rotom)",
+      "Rotom (Heat Rotom)",
+      "Rotom (Mow Rotom)",
+      "Rotom (Wash Rotom)"
+    ]
+  },
+  "DIALGA": {
+    "evolutions": [],
+    "regionalForms": [
+      "Dialga (Origin Forme)"
+    ]
+  },
+  "PALKIA": {
+    "evolutions": [],
+    "regionalForms": [
+      "Palkia (Origin Forme)"
+    ]
+  },
+  "GIRATINA": {
+    "evolutions": [],
+    "regionalForms": [
+      "Giratina (Origin Forme)"
+    ]
+  },
+  "SHAYMIN": {
+    "evolutions": [],
+    "regionalForms": [
+      "Shaymin (Sky Forme)"
+    ]
+  },
+  "ARCEUS": {
+    "evolutions": [],
+    "regionalForms": [
+      "Arceus (Bug-Type)",
+      "Arceus (Dark-Type)",
+      "Arceus (Dragon-Type)",
+      "Arceus (Electric-Type)",
+      "Arceus (Fairy-Type)",
+      "Arceus (Fighting-Type)",
+      "Arceus (Fire-Type)",
+      "Arceus (Flying-Type)",
+      "Arceus (Ghost-Type)",
+      "Arceus (Grass-Type)",
+      "Arceus (Ground-Type)",
+      "Arceus (Ice-Type)",
+      "Arceus (Poison-Type)",
+      "Arceus (Psychic-Type)",
+      "Arceus (Rock-Type)",
+      "Arceus (Steel-Type)",
+      "Arceus (Water-Type)"
+    ]
+  },
+  "SNIVY": {
+    "evolutions": [
+      {
+        "id": "SERVINE",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SERVINE": {
+    "evolutions": [
+      {
+        "id": "SERPERIOR",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TEPIG": {
+    "evolutions": [
+      {
+        "id": "PIGNITE",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PIGNITE": {
+    "evolutions": [
+      {
+        "id": "EMBOAR",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "OSHAWOTT": {
+    "evolutions": [
+      {
+        "id": "DEWOTT",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "DEWOTT": {
+    "evolutions": [
+      {
+        "id": "SAMUROTT",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SAMUROTT": {
+    "evolutions": [],
+    "regionalForms": [
+      "Hisuian Samurott"
+    ]
+  },
+  "PATRAT": {
+    "evolutions": [
+      {
+        "id": "WATCHOG",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "LILLIPUP": {
+    "evolutions": [
+      {
+        "id": "HERDIER",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "HERDIER": {
+    "evolutions": [
+      {
+        "id": "STOUTLAND",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PURRLOIN": {
+    "evolutions": [
+      {
+        "id": "LIEPARD",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PANSAGE": {
+    "evolutions": [
+      {
+        "id": "SIMISAGE",
+        "candies": 50,
+        "item": "Unova Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PANSEAR": {
+    "evolutions": [
+      {
+        "id": "SIMISEAR",
+        "candies": 50,
+        "item": "Unova Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PANPOUR": {
+    "evolutions": [
+      {
+        "id": "SIMIPOUR",
+        "candies": 50,
+        "item": "Unova Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "MUNNA": {
+    "evolutions": [
+      {
+        "id": "MUSHARNA",
+        "candies": 50,
+        "item": "Unova Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PIDOVE": {
+    "evolutions": [
+      {
+        "id": "TRANQUILL",
+        "candies": 12,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TRANQUILL": {
+    "evolutions": [
+      {
+        "id": "UNFEZANT",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "BLITZLE": {
+    "evolutions": [
+      {
+        "id": "ZEBSTRIKA",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ROGGENROLA": {
+    "evolutions": [
+      {
+        "id": "BOLDORE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "BOLDORE": {
+    "evolutions": [
+      {
+        "id": "GIGALITH",
+        "candies": 200,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "WOOBAT": {
+    "evolutions": [
+      {
+        "id": "SWOOBAT",
+        "candies": 50,
+        "item": null,
+        "quest": "Walk 1 km with your buddy",
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "DRILBUR": {
+    "evolutions": [
+      {
+        "id": "EXCADRILL",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TIMBURR": {
+    "evolutions": [
+      {
+        "id": "GURDURR",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "GURDURR": {
+    "evolutions": [
+      {
+        "id": "CONKELDURR",
+        "candies": 200,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TYMPOLE": {
+    "evolutions": [
+      {
+        "id": "PALPITOAD",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PALPITOAD": {
+    "evolutions": [
+      {
+        "id": "SEISMITOAD",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SEWADDLE": {
+    "evolutions": [
+      {
+        "id": "SWADLOON",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SWADLOON": {
+    "evolutions": [
+      {
+        "id": "LEAVANNY",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "VENIPEDE": {
+    "evolutions": [
+      {
+        "id": "WHIRLIPEDE",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "WHIRLIPEDE": {
+    "evolutions": [
+      {
+        "id": "SCOLIPEDE",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "COTTONEE": {
+    "evolutions": [
+      {
+        "id": "WHIMSICOTT",
+        "candies": 50,
+        "item": "Sun Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PETILIL": {
+    "evolutions": [
+      {
+        "id": "LILLIGANT",
+        "candies": 50,
+        "item": "Sun Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "LILLIGANT": {
+    "evolutions": [],
+    "regionalForms": [
+      "Hisuian Lilligant"
+    ]
+  },
+  "SANDILE": {
+    "evolutions": [
+      {
+        "id": "KROKOROK",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "KROKOROK": {
+    "evolutions": [
+      {
+        "id": "KROOKODILE",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "DARUMAKA": {
+    "evolutions": [
+      {
+        "id": "DARMANITAN",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": [
+      "Galarian Darumaka"
+    ]
+  },
+  "DARMANITAN": {
+    "evolutions": [],
+    "regionalForms": [
+      "Darmanitan (Galarian Standard)",
+      "Darmanitan (Galarian Zen)",
+      "Darmanitan (Zen Mode)"
+    ]
+  },
+  "DWEBBLE": {
+    "evolutions": [
+      {
+        "id": "CRUSTLE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SCRAGGY": {
+    "evolutions": [
+      {
+        "id": "SCRAFTY",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "YAMASK": {
+    "evolutions": [
+      {
+        "id": "COFAGRIGUS",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "RUNERIGUS",
+        "candies": 50,
+        "item": null,
+        "quest": "Win 10 raids",
+        "fromForm": "Galarian Yamask"
+      }
+    ],
+    "regionalForms": [
+      "Galarian Yamask"
+    ]
+  },
+  "TIRTOUGA": {
+    "evolutions": [
+      {
+        "id": "CARRACOSTA",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ARCHEN": {
+    "evolutions": [
+      {
+        "id": "ARCHEOPS",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TRUBBISH": {
+    "evolutions": [
+      {
+        "id": "GARBODOR",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ZORUA": {
+    "evolutions": [
+      {
+        "id": "ZOROARK",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": [
+      "Hisuian Zorua"
+    ]
+  },
+  "ZOROARK": {
+    "evolutions": [],
+    "regionalForms": [
+      "Hisuian Zoroark"
+    ]
+  },
+  "MINCCINO": {
+    "evolutions": [
+      {
+        "id": "CINCCINO",
+        "candies": 50,
+        "item": "Unova Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "GOTHITA": {
+    "evolutions": [
+      {
+        "id": "GOTHORITA",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "GOTHORITA": {
+    "evolutions": [
+      {
+        "id": "GOTHITELLE",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SOLOSIS": {
+    "evolutions": [
+      {
+        "id": "DUOSION",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "DUOSION": {
+    "evolutions": [
+      {
+        "id": "REUNICLUS",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "DUCKLETT": {
+    "evolutions": [
+      {
+        "id": "SWANNA",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "VANILLITE": {
+    "evolutions": [
+      {
+        "id": "VANILLISH",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "VANILLISH": {
+    "evolutions": [
+      {
+        "id": "VANILLUXE",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "DEERLING": {
+    "evolutions": [
+      {
+        "id": "SAWSBUCK",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": "Deerling (Autumn Form)"
+      }
+    ],
+    "regionalForms": []
+  },
+  "KARRABLAST": {
+    "evolutions": [
+      {
+        "id": "ESCAVALIER",
+        "candies": 200,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "FOONGUS": {
+    "evolutions": [
+      {
+        "id": "AMOONGUSS",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "FRILLISH": {
+    "evolutions": [
+      {
+        "id": "JELLICENT",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "JOLTIK": {
+    "evolutions": [
+      {
+        "id": "GALVANTULA",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "FERROSEED": {
+    "evolutions": [
+      {
+        "id": "FERROTHORN",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "KLINK": {
+    "evolutions": [
+      {
+        "id": "KLANG",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "KLANG": {
+    "evolutions": [
+      {
+        "id": "KLINKLANG",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TYNAMO": {
+    "evolutions": [
+      {
+        "id": "EELEKTRIK",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "EELEKTRIK": {
+    "evolutions": [
+      {
+        "id": "EELEKTROSS",
+        "candies": 100,
+        "item": "Unova Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ELGYEM": {
+    "evolutions": [
+      {
+        "id": "BEHEEYEM",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "LITWICK": {
+    "evolutions": [
+      {
+        "id": "LAMPENT",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "LAMPENT": {
+    "evolutions": [
+      {
+        "id": "CHANDELURE",
+        "candies": 100,
+        "item": "Unova Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "AXEW": {
+    "evolutions": [
+      {
+        "id": "FRAXURE",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "FRAXURE": {
+    "evolutions": [
+      {
+        "id": "HAXORUS",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CUBCHOO": {
+    "evolutions": [
+      {
+        "id": "BEARTIC",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SHELMET": {
+    "evolutions": [
+      {
+        "id": "ACCELGOR",
+        "candies": 200,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "STUNFISK": {
+    "evolutions": [],
+    "regionalForms": [
+      "Galarian Stunfisk"
+    ]
+  },
+  "MIENFOO": {
+    "evolutions": [
+      {
+        "id": "MIENSHAO",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "GOLETT": {
+    "evolutions": [
+      {
+        "id": "GOLURK",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PAWNIARD": {
+    "evolutions": [
+      {
+        "id": "BISHARP",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "BISHARP": {
+    "evolutions": [
+      {
+        "id": "KINGAMBIT",
+        "candies": 100,
+        "item": null,
+        "quest": "Defeat 15 Dark- or Steel-type Raid Bosses",
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "RUFFLET": {
+    "evolutions": [
+      {
+        "id": "BRAVIARY",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "BRAVIARY": {
+    "evolutions": [],
+    "regionalForms": [
+      "Hisuian Braviary"
+    ]
+  },
+  "VULLABY": {
+    "evolutions": [
+      {
+        "id": "MANDIBUZZ",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "DEINO": {
+    "evolutions": [
+      {
+        "id": "ZWEILOUS",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ZWEILOUS": {
+    "evolutions": [
+      {
+        "id": "HYDREIGON",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "LARVESTA": {
+    "evolutions": [
+      {
+        "id": "VOLCARONA",
+        "candies": 400,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TORNADUS": {
+    "evolutions": [],
+    "regionalForms": [
+      "Tornadus (Therian Forme)"
+    ]
+  },
+  "THUNDURUS": {
+    "evolutions": [],
+    "regionalForms": [
+      "Thundurus (Therian Forme)"
+    ]
+  },
+  "LANDORUS": {
+    "evolutions": [],
+    "regionalForms": [
+      "Landorus (Therian Forme)"
+    ]
+  },
+  "KYUREM": {
+    "evolutions": [],
+    "regionalForms": [
+      "Kyurem (Black Kyurem)",
+      "Kyurem (White Kyurem)"
+    ]
+  },
+  "MELOETTA": {
+    "evolutions": [],
+    "regionalForms": [
+      "Meloetta (Pirouette Forme)"
+    ]
+  },
+  "CHESPIN": {
+    "evolutions": [
+      {
+        "id": "QUILLADIN",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "QUILLADIN": {
+    "evolutions": [
+      {
+        "id": "CHESNAUGHT",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "FENNEKIN": {
+    "evolutions": [
+      {
+        "id": "BRAIXEN",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "BRAIXEN": {
+    "evolutions": [
+      {
+        "id": "DELPHOX",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "FROAKIE": {
+    "evolutions": [
+      {
+        "id": "FROGADIER",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "FROGADIER": {
+    "evolutions": [
+      {
+        "id": "GRENINJA",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "BUNNELBY": {
+    "evolutions": [
+      {
+        "id": "DIGGERSBY",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "FLETCHLING": {
+    "evolutions": [
+      {
+        "id": "FLETCHINDER",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "FLETCHINDER": {
+    "evolutions": [
+      {
+        "id": "TALONFLAME",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SCATTERBUG": {
+    "evolutions": [
+      {
+        "id": "SPEWPA",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SPEWPA": {
+    "evolutions": [
+      {
+        "id": "VIVILLON",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "LITLEO": {
+    "evolutions": [
+      {
+        "id": "PYROAR",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "PYROAR",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "FLABEBE": {
+    "evolutions": [
+      {
+        "id": "FLOETTE",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "FLOETTE": {
+    "evolutions": [
+      {
+        "id": "FLORGES",
+        "candies": 100,
+        "item": null,
+        "quest": "Earn a heart with your buddy",
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SKIDDO": {
+    "evolutions": [
+      {
+        "id": "GOGOAT",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PANCHAM": {
+    "evolutions": [
+      {
+        "id": "PANGORO",
+        "candies": 50,
+        "item": null,
+        "quest": "Catch 32 Dark-type Pokémon",
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ESPURR": {
+    "evolutions": [
+      {
+        "id": "MEOWSTIC",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "MEOWSTIC",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "HONEDGE": {
+    "evolutions": [
+      {
+        "id": "DOUBLADE",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "DOUBLADE": {
+    "evolutions": [
+      {
+        "id": "AEGISLASH",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "AEGISLASH": {
+    "evolutions": [],
+    "regionalForms": [
+      "Aegislash (Blade Forme)"
+    ]
+  },
+  "SPRITZEE": {
+    "evolutions": [
+      {
+        "id": "AROMATISSE",
+        "candies": 50,
+        "item": null,
+        "quest": "Use an Incense",
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SWIRLIX": {
+    "evolutions": [
+      {
+        "id": "SLURPUFF",
+        "candies": 50,
+        "item": null,
+        "quest": "Give your buddy 25 treats",
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "INKAY": {
+    "evolutions": [
+      {
+        "id": "MALAMAR",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "BINACLE": {
+    "evolutions": [
+      {
+        "id": "BARBARACLE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SKRELP": {
+    "evolutions": [
+      {
+        "id": "DRAGALGE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CLAUNCHER": {
+    "evolutions": [
+      {
+        "id": "CLAWITZER",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "HELIOPTILE": {
+    "evolutions": [
+      {
+        "id": "HELIOLISK",
+        "candies": 50,
+        "item": "Sun Stone",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TYRUNT": {
+    "evolutions": [
+      {
+        "id": "TYRANTRUM",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "AMAURA": {
+    "evolutions": [
+      {
+        "id": "AURORUS",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "GOOMY": {
+    "evolutions": [
+      {
+        "id": "SLIGGOO",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SLIGGOO": {
+    "evolutions": [
+      {
+        "id": "GOODRA",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": [
+      "Hisuian Sliggoo"
+    ]
+  },
+  "GOODRA": {
+    "evolutions": [],
+    "regionalForms": [
+      "Hisuian Goodra"
+    ]
+  },
+  "PHANTUMP": {
+    "evolutions": [
+      {
+        "id": "TREVENANT",
+        "candies": 200,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PUMPKABOO": {
+    "evolutions": [
+      {
+        "id": "GOURGEIST",
+        "candies": 200,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": [
+      "Pumpkaboo (Medium Variety)",
+      "Pumpkaboo (Large Variety)",
+      "Pumpkaboo (Jumbo Variety)"
+    ]
+  },
+  "GOURGEIST": {
+    "evolutions": [],
+    "regionalForms": [
+      "Gourgeist (Medium Variety)",
+      "Gourgeist (Large Variety)",
+      "Gourgeist (Jumbo Variety)"
+    ]
+  },
+  "BERGMITE": {
+    "evolutions": [
+      {
+        "id": "AVALUGG",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "AVALUGG": {
+    "evolutions": [],
+    "regionalForms": [
+      "Hisuian Avalugg"
+    ]
+  },
+  "NOIBAT": {
+    "evolutions": [
+      {
+        "id": "NOIVERN",
+        "candies": 400,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ZYGARDE": {
+    "evolutions": [],
+    "regionalForms": [
+      "Zygarde (Complete Forme)",
+      "Zygarde (10% Forme)",
+      "Zygarde (10% Forme)"
+    ]
+  },
+  "HOOPA": {
+    "evolutions": [],
+    "regionalForms": [
+      "Hoopa (Hoopa Unbound)"
+    ]
+  },
+  "ROWLET": {
+    "evolutions": [
+      {
+        "id": "DARTRIX",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "DARTRIX": {
+    "evolutions": [
+      {
+        "id": "DECIDUEYE",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "DECIDUEYE": {
+    "evolutions": [],
+    "regionalForms": [
+      "Hisuian Decidueye"
+    ]
+  },
+  "LITTEN": {
+    "evolutions": [
+      {
+        "id": "TORRACAT",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TORRACAT": {
+    "evolutions": [
+      {
+        "id": "INCINEROAR",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "POPPLIO": {
+    "evolutions": [
+      {
+        "id": "BRIONNE",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "BRIONNE": {
+    "evolutions": [
+      {
+        "id": "PRIMARINA",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PIKIPEK": {
+    "evolutions": [
+      {
+        "id": "TRUMBEAK",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TRUMBEAK": {
+    "evolutions": [
+      {
+        "id": "TOUCANNON",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "YUNGOOS": {
+    "evolutions": [
+      {
+        "id": "GUMSHOOS",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "GRUBBIN": {
+    "evolutions": [
+      {
+        "id": "CHARJABUG",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CHARJABUG": {
+    "evolutions": [
+      {
+        "id": "VIKAVOLT",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CRABRAWLER": {
+    "evolutions": [
+      {
+        "id": "CRABOMINABLE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ORICORIO": {
+    "evolutions": [],
+    "regionalForms": [
+      "Oricorio (Pa’u Style)",
+      "Oricorio (Pom-Pom Style)",
+      "Oricorio (Sensu Style)"
+    ]
+  },
+  "CUTIEFLY": {
+    "evolutions": [
+      {
+        "id": "RIBOMBEE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ROCKRUFF": {
+    "evolutions": [
+      {
+        "id": "LYCANROC",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "LYCANROC",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "LYCANROC": {
+    "evolutions": [],
+    "regionalForms": [
+      "Lycanroc (Dusk Form)",
+      "Lycanroc (Midnight Form)"
+    ]
+  },
+  "WISHIWASHI": {
+    "evolutions": [],
+    "regionalForms": [
+      "Wishiwashi (School Form)"
+    ]
+  },
+  "MAREANIE": {
+    "evolutions": [
+      {
+        "id": "TOXAPEX",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "MUDBRAY": {
+    "evolutions": [
+      {
+        "id": "MUDSDALE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "DEWPIDER": {
+    "evolutions": [
+      {
+        "id": "ARAQUANID",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "FOMANTIS": {
+    "evolutions": [
+      {
+        "id": "LURANTIS",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "MORELULL": {
+    "evolutions": [
+      {
+        "id": "SHIINOTIC",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SALANDIT": {
+    "evolutions": [
+      {
+        "id": "SALAZZLE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "STUFFUL": {
+    "evolutions": [
+      {
+        "id": "BEWEAR",
+        "candies": 400,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "BOUNSWEET": {
+    "evolutions": [
+      {
+        "id": "STEENEE",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "STEENEE": {
+    "evolutions": [
+      {
+        "id": "TSAREENA",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "WIMPOD": {
+    "evolutions": [
+      {
+        "id": "GOLISOPOD",
+        "candies": 400,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SANDYGAST": {
+    "evolutions": [
+      {
+        "id": "PALOSSAND",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TYPE_NULL": {
+    "evolutions": [
+      {
+        "id": "SILVALLY",
+        "candies": 50,
+        "item": null,
+        "quest": "Earn 20 hearts with your buddy",
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SILVALLY": {
+    "evolutions": [],
+    "regionalForms": [
+      "Silvally (Type: Bug)",
+      "Silvally (Type: Dark)",
+      "Silvally (Type: Dragon)",
+      "Silvally (Type: Electric)",
+      "Silvally (Type: Fairy)",
+      "Silvally (Type: Fighting)",
+      "Silvally (Type: Fire)",
+      "Silvally (Type: Flying)",
+      "Silvally (Type: Ghost)",
+      "Silvally (Type: Grass)",
+      "Silvally (Type: Ground)",
+      "Silvally (Type: Ice)",
+      "Silvally (Type: Poison)",
+      "Silvally (Type: Psychic)",
+      "Silvally (Type: Rock)",
+      "Silvally (Type: Steel)",
+      "Silvally (Type: Water)"
+    ]
+  },
+  "MINIOR": {
+    "evolutions": [],
+    "regionalForms": [
+      "Minior (Meteor Form)",
+      "Minior (Meteor Blue)",
+      "Minior (Meteor Green)",
+      "Minior (Meteor Indigo)",
+      "Minior (Meteor Orange)",
+      "Minior (Meteor Red)",
+      "Minior (Meteor Violet)",
+      "Minior (Meteor Yellow)"
+    ]
+  },
+  "JANGMO_O": {
+    "evolutions": [
+      {
+        "id": "HAKAMO_O",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "HAKAMO_O": {
+    "evolutions": [
+      {
+        "id": "KOMMO_O",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "COSMOG": {
+    "evolutions": [
+      {
+        "id": "COSMOEM",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "COSMOEM": {
+    "evolutions": [
+      {
+        "id": "SOLGALEO",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "LUNALA",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "NECROZMA": {
+    "evolutions": [],
+    "regionalForms": [
+      "Necrozma (Dawn Wings)",
+      "Necrozma (Dusk Mane)",
+      "Necrozma (Ultra Necrozma)"
+    ]
+  },
+  "POIPOLE": {
+    "evolutions": [
+      {
+        "id": "NAGANADEL",
+        "candies": 200,
+        "item": null,
+        "quest": "Catch 20 Dragon-type Pokémon",
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "MELTAN": {
+    "evolutions": [
+      {
+        "id": "MELMETAL",
+        "candies": 400,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "GROOKEY": {
+    "evolutions": [
+      {
+        "id": "THWACKEY",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "THWACKEY": {
+    "evolutions": [
+      {
+        "id": "RILLABOOM",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SCORBUNNY": {
+    "evolutions": [
+      {
+        "id": "RABOOT",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "RABOOT": {
+    "evolutions": [
+      {
+        "id": "CINDERACE",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SOBBLE": {
+    "evolutions": [
+      {
+        "id": "DRIZZILE",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "DRIZZILE": {
+    "evolutions": [
+      {
+        "id": "INTELEON",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SKWOVET": {
+    "evolutions": [
+      {
+        "id": "GREEDENT",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ROOKIDEE": {
+    "evolutions": [
+      {
+        "id": "CORVISQUIRE",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CORVISQUIRE": {
+    "evolutions": [
+      {
+        "id": "CORVIKNIGHT",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "BLIPBUG": {
+    "evolutions": [
+      {
+        "id": "DOTTLER",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "DOTTLER": {
+    "evolutions": [
+      {
+        "id": "ORBEETLE",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "NICKIT": {
+    "evolutions": [
+      {
+        "id": "THIEVUL",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "GOSSIFLEUR": {
+    "evolutions": [
+      {
+        "id": "ELDEGOSS",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "WOOLOO": {
+    "evolutions": [
+      {
+        "id": "DUBWOOL",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CHEWTLE": {
+    "evolutions": [
+      {
+        "id": "DREDNAW",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "YAMPER": {
+    "evolutions": [
+      {
+        "id": "BOLTUND",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ROLYCOLY": {
+    "evolutions": [
+      {
+        "id": "CARKOL",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CARKOL": {
+    "evolutions": [
+      {
+        "id": "COALOSSAL",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "APPLIN": {
+    "evolutions": [
+      {
+        "id": "APPLETUN",
+        "candies": 200,
+        "item": "Sweet Apple",
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "FLAPPLE",
+        "candies": 200,
+        "item": "Tart Apple",
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "DIPPLIN",
+        "candies": 200,
+        "item": "Syrupy Apple",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SILICOBRA": {
+    "evolutions": [
+      {
+        "id": "SANDACONDA",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ARROKUDA": {
+    "evolutions": [
+      {
+        "id": "BARRASKEWDA",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TOXEL": {
+    "evolutions": [
+      {
+        "id": "TOXTRICITY",
+        "candies": 400,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "TOXTRICITY",
+        "candies": 400,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SIZZLIPEDE": {
+    "evolutions": [
+      {
+        "id": "CENTISKORCH",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CLOBBOPUS": {
+    "evolutions": [
+      {
+        "id": "GRAPPLOCT",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SINISTEA": {
+    "evolutions": [
+      {
+        "id": "POLTEAGEIST",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "HATENNA": {
+    "evolutions": [
+      {
+        "id": "HATTREM",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "HATTREM": {
+    "evolutions": [
+      {
+        "id": "HATTERENE",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "IMPIDIMP": {
+    "evolutions": [
+      {
+        "id": "MORGREM",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "MORGREM": {
+    "evolutions": [
+      {
+        "id": "GRIMMSNARL",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "MILCERY": {
+    "evolutions": [
+      {
+        "id": "ALCREMIE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SNOM": {
+    "evolutions": [
+      {
+        "id": "FROSMOTH",
+        "candies": 400,
+        "item": null,
+        "quest": "Earn 10 hearts with your buddy",
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "EISCUE": {
+    "evolutions": [],
+    "regionalForms": [
+      "Eiscue (Noice Face)"
+    ]
+  },
+  "INDEEDEE": {
+    "evolutions": [],
+    "regionalForms": [
+      "Indeedee (Female)"
+    ]
+  },
+  "CUFANT": {
+    "evolutions": [
+      {
+        "id": "COPPERAJAH",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "DREEPY": {
+    "evolutions": [
+      {
+        "id": "DRAKLOAK",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "DRAKLOAK": {
+    "evolutions": [
+      {
+        "id": "DRAGAPULT",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ZACIAN": {
+    "evolutions": [],
+    "regionalForms": [
+      "Zacian (Crowned Sword)",
+      "Zacian (Hero of Many Battles)"
+    ]
+  },
+  "ZAMAZENTA": {
+    "evolutions": [],
+    "regionalForms": [
+      "Zamazenta (Crowned Shield)",
+      "Zamazenta (Hero of Many Battles)"
+    ]
+  },
+  "ETERNATUS": {
+    "evolutions": [],
+    "regionalForms": [
+      "Eternatus (Eternamax)"
+    ]
+  },
+  "KUBFU": {
+    "evolutions": [
+      {
+        "id": "URSHIFU",
+        "candies": 200,
+        "item": null,
+        "quest": "Defeat 30 Dark-type Pokémon in raids or Max Battles",
+        "fromForm": null
+      },
+      {
+        "id": "URSHIFU",
+        "candies": 200,
+        "item": null,
+        "quest": "Defeat 30 Water-type Pokémon in raids or Max Battles",
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "URSHIFU": {
+    "evolutions": [],
+    "regionalForms": [
+      "Urshifu (Rapid Strike Style)",
+      "Urshifu (Single Strike Style)"
+    ]
+  },
+  "CALYREX": {
+    "evolutions": [],
+    "regionalForms": [
+      "Calyrex (Ice Rider)"
+    ]
+  },
+  "ENAMORUS": {
+    "evolutions": [],
+    "regionalForms": [
+      "Enamorus (Therian Forme)"
+    ]
+  },
+  "SPRIGATITO": {
+    "evolutions": [
+      {
+        "id": "FLORAGATO",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "FLORAGATO": {
+    "evolutions": [
+      {
+        "id": "MEOWSCARADA",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "FUECOCO": {
+    "evolutions": [
+      {
+        "id": "CROCALOR",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CROCALOR": {
+    "evolutions": [
+      {
+        "id": "SKELEDIRGE",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "QUAXLY": {
+    "evolutions": [
+      {
+        "id": "QUAXWELL",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "QUAXWELL": {
+    "evolutions": [
+      {
+        "id": "QUAQUAVAL",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "LECHONK": {
+    "evolutions": [
+      {
+        "id": "OINKOLOGNE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "OINKOLOGNE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "OINKOLOGNE": {
+    "evolutions": [],
+    "regionalForms": [
+      "Oinkologne (Female)"
+    ]
+  },
+  "TAROUNTULA": {
+    "evolutions": [
+      {
+        "id": "SPIDOPS",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "NYMBLE": {
+    "evolutions": [
+      {
+        "id": "LOKIX",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PAWMI": {
+    "evolutions": [
+      {
+        "id": "PAWMO",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PAWMO": {
+    "evolutions": [
+      {
+        "id": "PAWMOT",
+        "candies": 100,
+        "item": null,
+        "quest": "Walk 25 km with your buddy",
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TANDEMAUS": {
+    "evolutions": [
+      {
+        "id": "MAUSHOLD",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      },
+      {
+        "id": "MAUSHOLD",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "FIDOUGH": {
+    "evolutions": [
+      {
+        "id": "DACHSBUN",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SMOLIV": {
+    "evolutions": [
+      {
+        "id": "DOLLIV",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "DOLLIV": {
+    "evolutions": [
+      {
+        "id": "ARBOLIVA",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "NACLI": {
+    "evolutions": [
+      {
+        "id": "NACLSTACK",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "NACLSTACK": {
+    "evolutions": [
+      {
+        "id": "GARGANACL",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CHARCADET": {
+    "evolutions": [
+      {
+        "id": "ARMAROUGE",
+        "candies": 50,
+        "item": null,
+        "quest": "Defeat 30 Psychic-type Pokémon",
+        "fromForm": null
+      },
+      {
+        "id": "CERULEDGE",
+        "candies": 50,
+        "item": null,
+        "quest": "Defeat 30 Ghost-type Pokémon",
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TADBULB": {
+    "evolutions": [
+      {
+        "id": "BELLIBOLT",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "WATTREL": {
+    "evolutions": [
+      {
+        "id": "KILOWATTREL",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "MASCHIFF": {
+    "evolutions": [
+      {
+        "id": "MABOSSTIFF",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "SHROODLE": {
+    "evolutions": [
+      {
+        "id": "GRAFAIAI",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "BRAMBLIN": {
+    "evolutions": [
+      {
+        "id": "BRAMBLEGHAST",
+        "candies": 50,
+        "item": null,
+        "quest": "Walk 20 km with your buddy",
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TOEDSCOOL": {
+    "evolutions": [
+      {
+        "id": "TOEDSCRUEL",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CAPSAKID": {
+    "evolutions": [
+      {
+        "id": "SCOVILLAIN",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "RELLOR": {
+    "evolutions": [
+      {
+        "id": "RABSCA",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "FLITTLE": {
+    "evolutions": [
+      {
+        "id": "ESPATHRA",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TINKATINK": {
+    "evolutions": [
+      {
+        "id": "TINKATUFF",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "TINKATUFF": {
+    "evolutions": [
+      {
+        "id": "TINKATON",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "WIGLETT": {
+    "evolutions": [
+      {
+        "id": "WUGTRIO",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "FINIZEN": {
+    "evolutions": [
+      {
+        "id": "PALAFIN",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "PALAFIN": {
+    "evolutions": [],
+    "regionalForms": [
+      "Palafin (Hero Form)"
+    ]
+  },
+  "VAROOM": {
+    "evolutions": [
+      {
+        "id": "REVAVROOM",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "GLIMMET": {
+    "evolutions": [
+      {
+        "id": "GLIMMORA",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "GREAVARD": {
+    "evolutions": [
+      {
+        "id": "HOUNDSTONE",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "CETODDLE": {
+    "evolutions": [
+      {
+        "id": "CETITAN",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "FRIGIBAX": {
+    "evolutions": [
+      {
+        "id": "ARCTIBAX",
+        "candies": 25,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "ARCTIBAX": {
+    "evolutions": [
+      {
+        "id": "BAXCALIBUR",
+        "candies": 100,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "GIMMIGHOUL": {
+    "evolutions": [
+      {
+        "id": "GHOLDENGO",
+        "candies": null,
+        "item": "Gimmighoul Coins",
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "DIPPLIN": {
+    "evolutions": [
+      {
+        "id": "HYDRAPPLE",
+        "candies": 400,
+        "item": null,
+        "quest": "Catch 7 Dragon-type Pokémon",
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  },
+  "POLTCHAGEIST": {
+    "evolutions": [
+      {
+        "id": "SINISTCHA",
+        "candies": 50,
+        "item": null,
+        "quest": null,
+        "fromForm": null
+      }
+    ],
+    "regionalForms": []
+  }
+}

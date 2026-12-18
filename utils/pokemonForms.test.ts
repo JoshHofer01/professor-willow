@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import bulbasaur from "@/test/fixtures/pokemon-bulbasaur.json";
 import charizard from "@/test/fixtures/pokemon-charizard.json";
 import { PokemonData, Stats } from "@/interfaces/interfaces";
-import { distinctForms, distinctTypings, typeNames } from "./pokemonForms";
+import { distinctForms, distinctTypings, formName, typeNames } from "./pokemonForms";
 
 const type = (name: string) => ({ type: `POKEMON_TYPE_${name.toUpperCase()}`, names: { English: name } });
 
@@ -103,5 +103,30 @@ describe("distinctTypings", () => {
       { types: ["Rock", "Ground"], names: ["Golem"] },
       { types: ["Rock", "Electric"], names: ["Alolan Golem"] },
     ]);
+  });
+});
+
+describe("formName", () => {
+  it("keeps the API's name when it differs from the base form's", () => {
+    expect(formName("GOLEM", "Golem", "GOLEM_ALOLA", "Alolan Golem")).toBe("Alolan Golem");
+    expect(formName("DIALGA", "Dialga", "DIALGA_ORIGIN", "Dialga (Origin Forme)")).toBe("Dialga (Origin Forme)");
+  });
+
+  it("names regional forms the API calls by the base name", () => {
+    // The live API names WOOPER_PALDEA just "Wooper".
+    expect(formName("WOOPER", "Wooper", "WOOPER_PALDEA", "Wooper")).toBe("Paldean Wooper");
+  });
+
+  it("names other same-named forms from their form id", () => {
+    expect(formName("WORMADAM", "Wormadam", "WORMADAM_TRASH", "Wormadam")).toBe("Wormadam (Trash)");
+    expect(formName("MINIOR", "Minior", "MINIOR_METEOR_BLUE", "Minior")).toBe("Minior (Meteor Blue)");
+    expect(formName("CALYREX", "Calyrex", "CALYREX_ICE_RIDER", undefined)).toBe("Calyrex (Ice Rider)");
+  });
+
+  it("gives distinctForms' tables different labels for same-named forms", () => {
+    const wooper = record("WOOPER", "Wooper", { attack: 75, defense: 66, stamina: 146 }, ["Water", "Ground"], {
+      WOOPER_PALDEA: { name: "Wooper", stats: { attack: 75, defense: 66, stamina: 146 }, types: ["Poison", "Ground"] },
+    });
+    expect(names(wooper)).toEqual(["Wooper", "Paldean Wooper"]);
   });
 });
