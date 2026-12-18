@@ -4,6 +4,7 @@ import { join, relative, sep } from "node:path";
 import { beforeEach, describe, expect, it } from "vitest";
 import { makeEvent } from "@/test/fixtures/events";
 import { json, mockFetch } from "@/test/mockFetch";
+import { pokedex, pokemonHref } from "@/utils/pokedex";
 import sitemap from "./sitemap";
 
 const SITE = "https://professorwillow.me";
@@ -11,6 +12,7 @@ const NOT_PUBLIC = new Set(["/settings"]);
 const EVENTS_URL =
   "https://raw.githubusercontent.com/bigfoott/ScrapedDuck/data/events.json";
 const EVENT_PAGE = /^\/events\/[^/]+$/;
+const POKEMON_PAGES = new Set(pokedex.map((pokemon) => pokemonHref(pokemon.id)));
 
 /** Static routes from app/**\/page.tsx, with route groups removed. */
 function staticRoutes() {
@@ -56,7 +58,7 @@ describe("sitemap", () => {
   it("only lists routes that exist", async () => {
     const routes = new Set(staticRoutes());
     for (const path of await sitemapPaths()) {
-      expect(routes.has(path) || EVENT_PAGE.test(path), path).toBe(true);
+      expect(routes.has(path) || EVENT_PAGE.test(path) || POKEMON_PAGES.has(path), path).toBe(true);
     }
   });
 
@@ -71,9 +73,22 @@ describe("sitemap", () => {
     expect(paths).toContain("/events/halloween-2026");
   });
 
-  it("still lists the static routes when the events feed is down", async () => {
+  it("lists a page for every Pokémon in the Pokédex index", async () => {
+    const paths = new Set(await sitemapPaths());
+    for (const page of POKEMON_PAGES) expect(paths.has(page), page).toBe(true);
+    expect(paths).toContain("/pokemon/charizard");
+    expect(paths).toContain("/pokemon/mr_mime");
+  });
+
+  it("leaves lastModified off the Pokémon pages", async () => {
+    const charizard = (await sitemap()).find((entry) => entry.url === `${SITE}/pokemon/charizard`);
+    expect(charizard).toMatchObject({ changeFrequency: "daily", priority: 0.6 });
+    expect(charizard).not.toHaveProperty("lastModified");
+  });
+
+  it("still lists the static routes and Pokémon pages when the events feed is down", async () => {
     mockFetch({ [EVENTS_URL]: new TypeError("fetch failed") });
     const paths = await sitemapPaths();
-    expect([...paths].sort()).toEqual(staticRoutes().sort());
+    expect([...paths].sort()).toEqual([...staticRoutes(), ...POKEMON_PAGES].sort());
   });
 });
