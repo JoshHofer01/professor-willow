@@ -1,3 +1,4 @@
+import { CalendarSubscribe } from "@/components/EventsGroup/CalendarSubscribe";
 import EventsOverview from "@/components/EventsGroup/EventsOverview";
 import PageContainer from "@/components/PageContainer";
 import { getEvents } from "@/utils/getEvents";
@@ -30,6 +31,7 @@ const EventsPage = async () => {
       description="Stay up to date with live, upcoming, and past events."
     >
       <EventsOverview events={events} />
+      <CalendarSubscribe />
     </PageContainer>
   );
 };
