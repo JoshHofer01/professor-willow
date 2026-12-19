@@ -25,17 +25,24 @@ import { Button } from "./shadcn/button";
 import { useDashboardEdit } from "./Dashboard/DashboardEditProvider";
 import { useDashboardHint } from "@/hooks/use-dashboard-hint";
 
-function SidebarPage({ page }: { page: PageProps }) {
-  const [open, setOpen] = useState(page.title === "Events");
-
+function SidebarPage({
+  page,
+  open,
+  onOpenChange,
+}: {
+  page: PageProps;
+  /** Whether this page's submenu is the one open. */
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   return (
-    <Collapsible open={open} onOpenChange={setOpen} className="group/collapsible">
+    <Collapsible open={open} onOpenChange={onOpenChange} className="group/collapsible">
       <SidebarMenuItem className="my-1">
         {/* A link, not a button: opening the page also toggles its submenu. */}
         <SidebarMenuButton asChild className="font-semibold">
           <Link
             href={page.href}
-            onClick={page.hasMenu ? () => setOpen((isOpen) => !isOpen) : undefined}
+            onClick={page.hasMenu ? () => onOpenChange(!open) : undefined}
           >
             <page.icon />
             <span>{page.title}</span>
@@ -105,6 +112,9 @@ function CustomizeDashboardButton() {
 }
 
 export function AppSidebar() {
+  // One submenu open at a time: two open at once overflow short screens.
+  const [openMenu, setOpenMenu] = useState<string | null>("Events");
+
   return (
     <Sidebar>
       <SidebarContent>
@@ -123,7 +133,14 @@ export function AppSidebar() {
                   {pages
                     .filter((page) => page.showsOnSidebar)
                     .map((page) => (
-                      <SidebarPage key={page.title} page={page} />
+                      <SidebarPage
+                        key={page.title}
+                        page={page}
+                        open={openMenu === page.title}
+                        onOpenChange={(open) =>
+                          setOpenMenu((current) => (open ? page.title : current === page.title ? null : current))
+                        }
+                      />
                     ))}
                 </SidebarMenu>
               </SidebarGroup>
