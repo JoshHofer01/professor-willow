@@ -47,6 +47,57 @@ describe("AppSidebar", () => {
     expect(screen.queryByRole("link", { name: "Max Battles" })).not.toBeInTheDocument();
   });
 
+  describe("one submenu at a time", () => {
+    const toggle = (menu: string) => screen.getByRole("button", { name: `Toggle ${menu} menu` });
+
+    it("closes Events when Raids opens", async () => {
+      const user = userEvent.setup();
+      renderSidebar();
+
+      await user.click(toggle("Raids"));
+
+      expect(screen.getByRole("link", { name: "Max Battles" })).toBeInTheDocument();
+      expect(screen.queryByRole("link", { name: "Live Events" })).not.toBeInTheDocument();
+      expect(toggle("Raids")).toHaveAttribute("aria-expanded", "true");
+      expect(toggle("Events")).toHaveAttribute("aria-expanded", "false");
+    });
+
+    it("closes Raids when Events opens again", async () => {
+      const user = userEvent.setup();
+      renderSidebar();
+
+      await user.click(toggle("Raids"));
+      await user.click(toggle("Events"));
+
+      expect(screen.getByRole("link", { name: "Live Events" })).toBeInTheDocument();
+      expect(screen.queryByRole("link", { name: "Max Battles" })).not.toBeInTheDocument();
+      expect(toggle("Events")).toHaveAttribute("aria-expanded", "true");
+      expect(toggle("Raids")).toHaveAttribute("aria-expanded", "false");
+    });
+
+    it("closes Events when the Raids page link opens its submenu", async () => {
+      const user = userEvent.setup();
+      renderSidebar();
+
+      await user.click(screen.getByRole("link", { name: "Raids" }));
+
+      expect(screen.getByRole("link", { name: "Max Battles" })).toBeInTheDocument();
+      expect(screen.queryByRole("link", { name: "Live Events" })).not.toBeInTheDocument();
+    });
+
+    it("leaves every submenu closed after closing the open one", async () => {
+      const user = userEvent.setup();
+      renderSidebar();
+
+      await user.click(toggle("Events"));
+
+      expect(screen.queryByRole("link", { name: "Live Events" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("link", { name: "Max Battles" })).not.toBeInTheDocument();
+      expect(toggle("Events")).toHaveAttribute("aria-expanded", "false");
+      expect(toggle("Raids")).toHaveAttribute("aria-expanded", "false");
+    });
+  });
+
   it("still toggles the submenu when the page link is clicked", async () => {
     const user = userEvent.setup();
     renderSidebar();
